@@ -26,8 +26,8 @@ function ToggleField({
   return (
     <div className="flex items-center justify-between gap-4 py-3.5">
       <div>
-        <p className="text-sm font-bold text-ink-heading">{title}</p>
-        <p className="mt-0.5 text-[13px] font-medium text-ink-secondary">
+        <p className="text-sm font-bold text-ink">{title}</p>
+        <p className="mt-0.5 text-[13px] font-medium text-ink/50">
           {description}
         </p>
       </div>
@@ -78,7 +78,7 @@ export function OverlaySettingsForm({
       <p className={SECTION_HEADING_CLASS}>02 · Como soa</p>
       <h2
         id="widgets-sound-heading"
-        className="mt-1.5 text-lg font-extrabold tracking-tight text-ink-heading"
+        className="mt-1.5 text-lg font-extrabold tracking-tight text-ink"
       >
         O som do alerta
       </h2>
@@ -112,10 +112,10 @@ export function OverlaySettingsForm({
 
         <div className="mt-6 flex max-w-sm flex-col gap-2">
           <div className="flex items-center justify-between">
-            <label className="text-[13px] font-medium text-ink-secondary">
+            <label className="text-[13px] font-medium text-ink/50">
               Volume do áudio
             </label>
-            <span className="text-sm font-bold text-ink-heading">
+            <span className="text-sm font-bold text-ink">
               {volumeValue}%
             </span>
           </div>
@@ -135,7 +135,7 @@ export function OverlaySettingsForm({
           />
         </div>
 
-        <div className="mt-6 divide-y divide-line/60 border-t border-line">
+        <div className="mt-6 divide-y divide-ink/10 border-t border-ink/10">
           <ToggleField
             title="Narrar nome e valor"
             description="O TTS diz quem doou e quanto antes de ler a mensagem."
@@ -173,10 +173,10 @@ export function OverlaySettingsForm({
           </ToggleField>
         </div>
 
-        <div className="mt-2 flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-2 flex flex-col gap-2 border-t border-ink/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <p
             aria-live="polite"
-            className={`text-xs font-semibold ${isDirty ? "text-ink-secondary" : "invisible"}`}
+            className={`text-xs font-semibold ${isDirty ? "text-ink/50" : "invisible"}`}
           >
             Alterações não salvas
           </p>

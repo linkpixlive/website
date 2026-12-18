@@ -49,16 +49,16 @@ export function FilterSearchField({
     <div className="flex flex-col gap-1.5 w-full">
       <label
         htmlFor={inputId}
-        className="text-[13px] font-medium text-ink-secondary"
+        className="text-[13px] font-medium text-ink/50"
       >
         {label}
       </label>
-      <div className="flex items-center w-full bg-card rounded-full border border-line-input focus-within:border-border-focus focus-within:ring-2 focus-within:ring-brand/30 transition-all overflow-hidden">
+      <div className="flex items-center w-full bg-card rounded-full border border-ink/15 focus-within:border-ink/30 focus-within:ring-2 focus-within:ring-ink/15 transition-all overflow-hidden">
         <Menu.Root modal={false}>
           <Menu.Trigger
             aria-label={`Tipo de busca: ${selectedOption?.label ?? ""}`}
             title="Alterar tipo de busca"
-            className="shrink-0 w-9 h-9 my-1 ml-1 rounded-full flex items-center justify-center text-chrome-icon hover:text-ink-heading hover:bg-tile transition-colors duration-150 outline-none cursor-pointer"
+            className="shrink-0 w-9 h-9 my-1 ml-1 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-ink/5 transition-colors duration-150 outline-none cursor-pointer"
           >
             <Icon name="filter" size={16} strokeWidth={1.9} />
           </Menu.Trigger>
@@ -81,7 +81,7 @@ export function FilterSearchField({
                   >
                     {option.label}
                     {option.value === value && (
-                      <span className="absolute inset-y-0 right-3 h-4 w-4 my-auto text-yellow-ink">
+                      <span className="absolute inset-y-0 right-3 h-4 w-4 my-auto text-ink">
                         <Icon name="check-circle" size={16} strokeWidth={2.3} />
                       </span>
                     )}
@@ -93,7 +93,7 @@ export function FilterSearchField({
         </Menu.Root>
 
         {selectedOption && (
-          <span className="shrink-0 pl-2 pr-1 text-[13px] font-bold text-ink-heading">
+          <span className="shrink-0 pl-2 pr-1 text-[13px] font-bold text-ink">
             {selectedOption.label}:
           </span>
         )}
@@ -110,7 +110,7 @@ export function FilterSearchField({
                 e.currentTarget.blur();
               }
             }}
-            className="w-full bg-transparent py-2.5 pr-4 pl-2 border-0 outline-none text-[13px] font-medium text-ink-body placeholder:text-ink-placeholder"
+            className="w-full bg-transparent py-2.5 pr-4 pl-2 border-0 outline-none text-[13px] font-medium text-ink/60 placeholder:text-muted"
           />
         </div>
       </div>

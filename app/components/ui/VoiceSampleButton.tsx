@@ -37,7 +37,7 @@ export function VoiceSampleButton({ src, voiceName }: VoiceSampleButtonProps) {
       onKeyDown={(event) => event.stopPropagation()}
       aria-label={isPlaying ? `Pausar amostra da voz ${voiceName}` : `Ouvir amostra da voz ${voiceName}`}
       title={isPlaying ? "Pausar amostra" : "Ouvir amostra"}
-      className="relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-wash hover:bg-wash-hover active:scale-95 transition-all duration-150 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+      className="relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ink/5 hover:bg-ink/10 active:scale-95 transition-all duration-150 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
     >
       <audio
         ref={audioRef}
@@ -52,7 +52,7 @@ export function VoiceSampleButton({ src, voiceName }: VoiceSampleButtonProps) {
         name={isPlaying ? "pause" : "play"}
         size={14}
         strokeWidth={2.3}
-        className="text-ink-heading"
+        className="text-ink"
       />
     </button>
   );

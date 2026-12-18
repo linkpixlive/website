@@ -19,7 +19,7 @@ export function MinAmountsSection({
       <p className={SECTION_HEADING_CLASS}>01 · O que chega</p>
       <h2
         id="donation-amounts-heading"
-        className="mt-1.5 text-lg font-extrabold tracking-tight text-ink-heading"
+        className="mt-1.5 text-lg font-extrabold tracking-tight text-ink"
       >
         Valores mínimos por tipo
       </h2>
@@ -30,7 +30,7 @@ export function MinAmountsSection({
         </div>
       )}
 
-      <div className="mt-5 divide-y divide-line/60 border-t border-line">
+      <div className="mt-5 divide-y divide-ink/10 border-t border-ink/10">
         <div className="py-4">
           <MoneyField
             label="Mensagem de texto"

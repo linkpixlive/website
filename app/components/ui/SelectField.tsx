@@ -41,26 +41,26 @@ export function SelectField({
         disabled={disabled}
         modal={false}
       >
-        <Select.Label className="text-[13px] font-medium text-ink-secondary">
+        <Select.Label className="text-[13px] font-medium text-ink/50">
           {label}
         </Select.Label>
         <Select.Trigger
           className={`
-              w-full bg-card rounded-full py-2.5 px-4 text-left text-sm font-medium text-ink-heading
-              border transition-colors duration-150 outline-none cursor-pointer flex items-center justify-between
+              w-full bg-field rounded-full py-2.5 px-4 text-left text-sm font-medium text-ink
+              transition-shadow duration-150 outline-none cursor-pointer flex items-center justify-between
               ${
                 error
-                  ? "border-error focus:border-error focus:ring-2 focus:ring-error/20"
-                  : "border-line-input focus:border-border-focus focus:ring-2 focus:ring-brand/30"
+                  ? "ring-2 ring-error-solid/30"
+                  : "focus:ring-2 focus:ring-ink/15"
               }
               ${disabled ? "opacity-50 cursor-not-allowed" : ""}
             `}
         >
           <Select.Value
             placeholder={placeholder}
-            className={!selectedOption ? "text-ink-placeholder" : "block truncate"}
+            className={!selectedOption ? "text-muted" : "block truncate"}
           />
-          <Select.Icon className="text-ink-secondary pointer-events-none shrink-0 ml-2">
+          <Select.Icon className="text-muted pointer-events-none shrink-0 ml-2">
             <Icon name="alt-arrow-down" size={16} strokeWidth={1.9} />
           </Select.Icon>
         </Select.Trigger>
@@ -76,7 +76,7 @@ export function SelectField({
               className={`max-h-60 min-w-[var(--anchor-width)] overflow-y-auto p-2 ${popupClasses}`}
             >
               {options.length === 0 ? (
-                <div className="py-2 px-3.5 text-[13px] font-medium text-ink-muted">
+                <div className="py-2 px-3.5 text-[13px] font-medium text-muted">
                   Nenhuma opção disponível
                 </div>
               ) : (
@@ -86,11 +86,11 @@ export function SelectField({
                     value={option.value}
                     className={`
                       ${MENU_ITEM_CLASS} px-3.5
-                      data-selected:font-bold data-selected:text-ink-heading
+                      data-selected:font-bold data-selected:text-ink
                     `}
                   >
                     <Select.ItemText className="block truncate">{option.label}</Select.ItemText>
-                    <Select.ItemIndicator className="absolute inset-y-0 right-3 h-4 w-4 my-auto text-yellow-ink">
+                    <Select.ItemIndicator className="absolute inset-y-0 right-3 h-4 w-4 my-auto text-ink">
                       <Icon name="check-circle" size={16} strokeWidth={2.3} />
                     </Select.ItemIndicator>
                   </Select.Item>

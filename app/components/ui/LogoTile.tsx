@@ -9,8 +9,8 @@ interface LogoTileProps {
 }
 
 const ICON_SRC = {
-  light: "/icon-dark.svg",
-  dark: "/icon.svg",
+  light: "/brand/icon-dark.svg",
+  dark: "/brand/icon.svg",
 } as const;
 
 function Wordmark({
@@ -32,8 +32,8 @@ function Wordmark({
         className={`h-8 w-auto select-none ${iconClassName}`}
       />
       <span
-        className={`font-display text-[22px] font-semibold leading-none tracking-tight ${
-          tone === "light" ? "text-white" : "text-shell"
+        className={`text-[19px] font-extrabold leading-none tracking-tight ${
+          tone === "light" ? "text-white" : "text-ink"
         } ${textClassName}`}
       >
         LinkPix

@@ -69,7 +69,7 @@ export function UnsavedChangesProvider({
         title="Alterações não salvas"
         size="sm"
       >
-        <p className="mb-5 text-sm leading-relaxed text-ink-secondary">
+        <p className="mb-5 text-sm leading-relaxed text-ink/50">
           Você possui alterações não salvas. Deseja sair sem salvar?
         </p>
         <ConfirmButtons

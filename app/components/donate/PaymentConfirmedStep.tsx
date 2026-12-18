@@ -23,10 +23,10 @@ export function PaymentConfirmedStep({
         <div className="relative flex items-center justify-center size-16">
           <span
             aria-hidden="true"
-            className="absolute inline-flex size-16 rounded-full bg-success/20 animate-confirmed-ring motion-reduce:animate-none"
+            className="absolute inline-flex size-16 rounded-full bg-success-solid/20 animate-confirmed-ring motion-reduce:animate-none"
           />
-          <span className="relative flex items-center justify-center size-16 rounded-full bg-success/10 animate-confirmed-pop motion-reduce:animate-none">
-            <Icon name="check-circle" size={32} strokeWidth={2.3} className="text-success" />
+          <span className="relative flex items-center justify-center size-16 rounded-full bg-success-solid/10 animate-confirmed-pop motion-reduce:animate-none">
+            <Icon name="check-circle" size={32} strokeWidth={2.3} className="text-success-solid" />
           </span>
         </div>
       }
@@ -34,13 +34,13 @@ export function PaymentConfirmedStep({
       description={
         <>
           Sua doação de{" "}
-          <span className="font-bold text-ink-heading">{formatCentsBRL(amount)}</span> para{" "}
-          <span className="font-bold text-ink-heading">{streamerName}</span> foi recebida.
+          <span className="font-bold text-ink">{formatCentsBRL(amount)}</span> para{" "}
+          <span className="font-bold text-ink">{streamerName}</span> foi recebida.
         </>
       }
     >
       {donation.message && (
-        <p className="text-[13px] font-medium text-ink-body bg-wash rounded-2xl px-4 py-3 max-w-[36ch] leading-relaxed">
+        <p className="text-[13px] font-medium text-ink/60 bg-ink/5 rounded-2xl px-4 py-3 max-w-[36ch] leading-relaxed">
           “{donation.message}”
         </p>
       )}

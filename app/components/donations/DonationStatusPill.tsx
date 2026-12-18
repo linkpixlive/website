@@ -13,16 +13,16 @@ const TONES: Record<
     pulse: true,
   },
   displayed: {
-    pill: "bg-success/10 text-success",
-    dot: "bg-success",
+    pill: "bg-success-solid/10 text-success-solid",
+    dot: "bg-success-solid",
     label: "Exibido",
   },
   queued: {
-    pill: "bg-warning/15 text-yellow-ink",
-    dot: "bg-warning",
+    pill: "bg-highlight/15 text-ink",
+    dot: "bg-highlight",
     label: "Na fila",
   },
-  test: { pill: "bg-wash text-ink-secondary", label: "Teste" },
+  test: { pill: "bg-ink/5 text-ink/50", label: "Teste" },
 };
 
 interface DonationStatusPillProps {

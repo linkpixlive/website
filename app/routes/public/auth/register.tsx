@@ -3,22 +3,29 @@ import { useForm } from "react-hook-form";
 import { Link, redirect, useNavigation, useSubmit } from "react-router";
 import { z } from "zod";
 import { authApi } from "~/api/modules/auth";
-import { AuthShell } from "~/components/auth/AuthShell";
+import { AuthModal } from "~/components/auth/AuthModal";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { FormField } from "~/components/ui/FormField";
 import { SubmitButton } from "~/components/ui/SubmitButton";
+import { LINK_INK_CLASS } from "~/components/ui/classes";
 import { useActionError } from "~/hooks/useActionError";
 import { registerInitSchema, registerSchema } from "~/validators/auth-validator";
+import { getPageBase } from "~/util/page-base";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/register";
 
 export function meta({}: Route.MetaArgs) {
-  return [{ title: "Criar conta — LinkPix" }];
+  return [{ title: pageTitle("Criar conta") }];
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const candidate = new URL(request.url).searchParams.get("username") ?? "";
+  const url = new URL(request.url);
+  const candidate = url.searchParams.get("username") ?? "";
   const parsed = registerSchema.shape.username.safeParse(candidate);
-  return { initialUsername: parsed.success ? parsed.data : "" };
+  return {
+    initialUsername: parsed.success ? parsed.data : "",
+    pageBase: getPageBase(request),
+  };
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -47,7 +54,8 @@ export async function action({ request }: Route.ActionArgs) {
 
 type RegisterFormValues = z.infer<typeof registerInitSchema>;
 
-export default function Register({ actionData }: Route.ComponentProps) {
+export default function Register({ loaderData, actionData }: Route.ComponentProps) {
+  const { initialUsername, pageBase } = loaderData;
   const submit = useSubmit();
   const navigation = useNavigation();
   const loading = navigation.state === "submitting";
@@ -70,11 +78,9 @@ export default function Register({ actionData }: Route.ComponentProps) {
   };
 
   return (
-    <AuthShell
-      eyebrow="Criar conta"
+    <AuthModal
       title="Comece a receber em minutos"
       lede="Informe seu e-mail para receber o código de confirmação."
-      aside={{ to: "/auth/login", label: "Entrar" }}
     >
       <form
         onSubmit={handleSubmit(onSubmit)}
@@ -82,6 +88,18 @@ export default function Register({ actionData }: Route.ComponentProps) {
         className="space-y-6"
       >
         {apiError && <AlertMessage variant="error" message={apiError} />}
+
+        {initialUsername && (
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[13px] font-medium text-ink/60">
+              Sua página
+            </span>
+            <div className="flex min-w-0 items-center rounded-full bg-field px-4 py-2.5 text-sm font-medium">
+              <span className="shrink-0 text-muted">{pageBase}</span>
+              <span className="truncate text-ink">{initialUsername}</span>
+            </div>
+          </div>
+        )}
 
         <FormField
           label="E-mail"
@@ -94,18 +112,17 @@ export default function Register({ actionData }: Route.ComponentProps) {
           autoFocus
         />
 
-        <SubmitButton loading={loading}>Continuar</SubmitButton>
+        <SubmitButton loading={loading}>
+          Continuar
+        </SubmitButton>
 
-        <p className="text-center text-sm font-medium text-ink-secondary">
+        <p className="text-center text-sm font-medium text-ink/40">
           Já tem uma conta?{" "}
-          <Link
-            to="/auth/login"
-            className="text-info hover:text-info-hover font-semibold underline transition-colors duration-150"
-          >
+          <Link to="/auth/login" className={LINK_INK_CLASS}>
             Entre aqui
           </Link>
         </p>
       </form>
-    </AuthShell>
+    </AuthModal>
   );
 }

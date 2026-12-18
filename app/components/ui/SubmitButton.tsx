@@ -39,11 +39,11 @@ export function SubmitButton({
       disabled={isDisabled}
       className={`
         w-full px-8 py-3 rounded-full text-sm font-bold whitespace-nowrap flex items-center justify-center gap-2
-        transition-all duration-150 outline-none focus-visible:ring-2 focus-visible:ring-brand/40
+        transition-all duration-150 outline-none focus-visible:ring-2
         ${
           isDisabled
-            ? "bg-primary-disabled cursor-not-allowed text-ink-muted"
-            : "bg-brand-button text-on-brand hover:bg-brand-hover active:scale-[0.98] cursor-pointer"
+            ? "bg-ink/15 text-ink/40 cursor-not-allowed"
+            : "bg-inverse text-on-inverse hover:bg-inverse/90 active:scale-[0.98] cursor-pointer focus-visible:ring-ink/20"
         }
         ${className}
       `}

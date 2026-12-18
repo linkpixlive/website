@@ -17,7 +17,7 @@ Alias `~/*` → `app/*`. SSR ligado (`react-router.config.ts`).
 
 ## Rotas
 
-Definidas em `app/routes.ts` (não por filesystem). `public/layout.tsx` = só tema; `private/layout.tsx` = `requireValidAuth` + shell (`bg-shell` + `bg-canvas p-4 sm:p-6 lg:p-7`) + `ErrorBoundary`. `/fila/popout` e `/overlay` (OBS) vivem fora do shell.
+Definidas em `app/routes.ts` (não por filesystem). `public/layout.tsx` = só tema; `private/layout.tsx` = `requireValidAuth` + shell (`bg-rail` + `bg-canvas p-4 pb-10 sm:p-6 lg:p-8`) + `ErrorBoundary`. `/fila/popout` e `/overlay` (OBS) vivem fora do shell. Login, cadastro, cadastro completo, esqueci-senha e verificação de e-mail são filhos da landing (modal); `reset-password` segue página própria.
 
 ## Nova página
 

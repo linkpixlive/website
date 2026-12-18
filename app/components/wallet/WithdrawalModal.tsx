@@ -206,53 +206,53 @@ export function WithdrawalModal({
       {success && receipt ? (
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-success-solid/10 text-success-solid">
               <Icon name="check-circle" size={20} strokeWidth={2} />
             </span>
-            <p className="text-sm font-medium text-ink-secondary">
+            <p className="text-sm font-medium text-ink/50">
               Seu saque foi registrado e será processado.
             </p>
           </div>
-          <dl className="divide-y divide-line/60">
+          <dl className="divide-y divide-ink/10">
             <div className="flex items-center justify-between gap-4 py-2.5">
-              <dt className="text-[13px] font-medium text-ink-secondary">
+              <dt className="text-[13px] font-medium text-ink/50">
                 Valor do saque
               </dt>
-              <dd className="text-sm font-bold text-ink-heading tabular-nums">
+              <dd className="text-sm font-bold text-ink tabular-nums">
                 {formatBRLReais(serverReceipt?.amount ?? receipt.amount)}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-4 py-2.5">
-              <dt className="text-[13px] font-medium text-ink-secondary">
+              <dt className="text-[13px] font-medium text-ink/50">
                 Taxa ({feePercentage}%)
               </dt>
-              <dd className="text-sm font-semibold text-error tabular-nums">
+              <dd className="text-sm font-semibold text-error-solid tabular-nums">
                 -{formatBRLReais(serverReceipt?.feeAmount ?? receipt.fee)}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-4 py-2.5">
-              <dt className="text-[13px] font-medium text-ink-secondary">
+              <dt className="text-[13px] font-medium text-ink/50">
                 Destino
               </dt>
-              <dd className="min-w-0 truncate font-mono text-[13px] font-medium text-ink-body">
+              <dd className="min-w-0 truncate font-mono text-[13px] font-medium text-ink/60">
                 {receipt.dest}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-4 py-2.5">
-              <dt className="text-sm font-bold text-ink-heading">
+              <dt className="text-sm font-bold text-ink">
                 Você receberá
               </dt>
-              <dd className="text-base font-extrabold text-ink-heading tabular-nums">
+              <dd className="text-base font-extrabold text-ink tabular-nums">
                 {formatBRLReais(serverReceipt?.netAmount ?? receipt.net)}
               </dd>
             </div>
           </dl>
-          <p className="flex items-center gap-1.5 text-[12px] font-medium text-ink-secondary">
+          <p className="flex items-center gap-1.5 text-[12px] font-medium text-ink/50">
             <Icon
               name="clock-circle"
               size={14}
               strokeWidth={1.9}
-              className="text-ink-muted shrink-0"
+              className="text-muted shrink-0"
             />
             O valor cai na chave selecionada em até 1 dia útil.
           </p>
@@ -269,9 +269,9 @@ export function WithdrawalModal({
       <form onSubmit={handleFormSubmit} className="space-y-4">
         {step === "details" ? (
           <>
-            <p className="text-[13px] font-medium text-ink-secondary">
+            <p className="text-[13px] font-medium text-ink/50">
               Disponível:{" "}
-              <strong className="font-bold text-ink-heading tabular-nums">
+              <strong className="font-bold text-ink tabular-nums">
                 {formatBRLReais(available)}
               </strong>
             </p>
@@ -310,36 +310,36 @@ export function WithdrawalModal({
           </>
         ) : (
           <>
-            <dl className="divide-y divide-line/60">
+            <dl className="divide-y divide-ink/10">
               <div className="flex items-center justify-between gap-4 py-2.5">
-                <dt className="text-[13px] font-medium text-ink-secondary">
+                <dt className="text-[13px] font-medium text-ink/50">
                   Valor do saque
                 </dt>
-                <dd className="text-sm font-bold text-ink-heading tabular-nums">
+                <dd className="text-sm font-bold text-ink tabular-nums">
                   {formatBRLReais(Number(amountWatch))}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-2.5">
-                <dt className="text-[13px] font-medium text-ink-secondary">
+                <dt className="text-[13px] font-medium text-ink/50">
                   Taxa ({feePercentage}%)
                 </dt>
-                <dd className="text-sm font-semibold text-error tabular-nums">
+                <dd className="text-sm font-semibold text-error-solid tabular-nums">
                   -{formatBRLReais(feeAmount)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-2.5">
-                <dt className="text-[13px] font-medium text-ink-secondary">
+                <dt className="text-[13px] font-medium text-ink/50">
                   Destino
                 </dt>
-                <dd className="min-w-0 truncate font-mono text-[13px] font-medium text-ink-body">
+                <dd className="min-w-0 truncate font-mono text-[13px] font-medium text-ink/60">
                   {selectedKey ? getPixDisplayName(selectedKey, true) : "—"}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-2.5">
-                <dt className="text-sm font-bold text-ink-heading">
+                <dt className="text-sm font-bold text-ink">
                   Você receberá
                 </dt>
-                <dd className="text-base font-extrabold text-ink-heading tabular-nums">
+                <dd className="text-base font-extrabold text-ink tabular-nums">
                   {formatBRLReais(netAmount)}
                 </dd>
               </div>
@@ -366,7 +366,7 @@ export function WithdrawalModal({
               />
             )}
 
-            <div className="flex gap-3 pt-4 border-t border-line">
+            <div className="flex gap-3 pt-4 border-t border-ink/10">
               <Button
                 type="button"
                 variant="secondary"

@@ -8,10 +8,11 @@ import {
   useSubmit,
 } from "react-router";
 import { authApi } from "~/api/modules/auth";
-import { AuthShell } from "~/components/auth/AuthShell";
+import { AuthModal } from "~/components/auth/AuthModal";
 import { OtpField } from "~/components/auth/OtpField";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { Spinner } from "~/components/ui/Spinner";
+import { LINK_INK_CLASS } from "~/components/ui/classes";
 import { useActionError } from "~/hooks/useActionError";
 import { useCountdown } from "~/hooks/useCountdown";
 import { createAuthCookie } from "~/util/session.server";
@@ -19,12 +20,13 @@ import {
   registerInitSchema,
   verifyEmailSchema,
 } from "~/validators/auth-validator";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/verify-email";
 
 const RESEND_COOLDOWN_MS = 60_000;
 
 export function meta({}: Route.MetaArgs) {
-  return [{ title: "Verificar e-mail — LinkPix" }];
+  return [{ title: pageTitle("Verificar e-mail") }];
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -139,13 +141,12 @@ export default function VerifyEmail({ actionData }: Route.ComponentProps) {
   if (!email) return null; // Avoid flicker before redirect
 
   return (
-    <AuthShell
-      eyebrow="Quase lá"
+    <AuthModal
       title="Digite o código"
       lede={
         <>
           Enviamos 6 dígitos para{" "}
-          <span className="font-semibold text-ink-heading">{email}</span>.
+          <span className="font-semibold text-ink">{email}</span>.
         </>
       }
     >
@@ -166,13 +167,13 @@ export default function VerifyEmail({ actionData }: Route.ComponentProps) {
 
         {loading && (
           <div className="flex justify-center">
-            <Spinner size="md" tone="brand" />
+            <Spinner size="md" />
           </div>
         )}
 
         <div className="text-center">
           {resendCooldown ? (
-            <p className="text-sm font-medium text-ink-secondary">
+            <p className="text-sm font-medium text-ink/40">
               Reenviar código em {countdown.formatted}
             </p>
           ) : (
@@ -180,18 +181,18 @@ export default function VerifyEmail({ actionData }: Route.ComponentProps) {
               type="button"
               onClick={handleResend}
               disabled={resending}
-              className="text-sm font-semibold text-info hover:text-info-hover underline transition-colors duration-150 disabled:opacity-60"
+              className={`text-sm disabled:opacity-60 ${LINK_INK_CLASS}`}
             >
               {resending ? "Reenviando..." : "Reenviar código"}
             </button>
           )}
           {resendError && (
-            <p className="mt-2 text-[13px] font-medium text-error">
+            <p className="mt-2 text-[13px] font-medium text-error-solid">
               {resendError}
             </p>
           )}
         </div>
       </div>
-    </AuthShell>
+    </AuthModal>
   );
 }

@@ -25,10 +25,10 @@ export function ConfirmationShell({
       {icon}
 
       <div className="flex flex-col gap-1">
-        <h2 className="text-lg font-extrabold tracking-tight text-ink-heading">
+        <h2 className="text-lg font-extrabold tracking-tight text-ink">
           {title}
         </h2>
-        <p className="text-[13px] font-medium text-ink-secondary leading-snug max-w-[34ch]">
+        <p className="text-[13px] font-medium text-ink/50 leading-snug max-w-[34ch]">
           {description}
         </p>
       </div>
@@ -43,19 +43,19 @@ export function WaitingState() {
     <ConfirmationShell
       icon={
         <div className="relative flex items-center justify-center size-16">
-          <span className="absolute inline-flex size-16 rounded-full bg-success/10 animate-ping" />
-          <span className="relative flex items-center justify-center size-16 rounded-full bg-success/10">
-            <Icon name="clock-circle" size={28} strokeWidth={2} className="text-success" />
+          <span className="absolute inline-flex size-16 rounded-full bg-success-solid/10 animate-ping" />
+          <span className="relative flex items-center justify-center size-16 rounded-full bg-success-solid/10">
+            <Icon name="clock-circle" size={28} strokeWidth={2} className="text-success-solid" />
           </span>
         </div>
       }
       title="Aguardando confirmação…"
       description="Assim que o pagamento do Pix for confirmado, sua doação aparece aqui."
     >
-      <div className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
+      <div className="flex items-center gap-2 text-xs font-semibold text-muted">
         <span className="relative flex size-2">
-          <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 animate-ping" />
-          <span className="relative inline-flex size-2 rounded-full bg-success" />
+          <span className="absolute inline-flex h-full w-full rounded-full bg-success-solid opacity-60 animate-ping" />
+          <span className="relative inline-flex size-2 rounded-full bg-success-solid" />
         </span>
         Consultando o pagamento…
       </div>
@@ -80,7 +80,7 @@ export function ClosedState({
           name="danger-circle"
           size={32}
           strokeWidth={1.9}
-          className="text-error"
+          className="text-error-solid"
         />
       }
       title={view.status === "expired" ? "Pagamento não concluído" : "Doação não processada"}

@@ -31,10 +31,10 @@ export function AmountPresetPills({
             onClick={() => !disabled && onSelect(cents)}
             className={cn(
               "h-8 px-3 inline-flex items-center rounded-full text-xs font-bold border transition-all duration-150 cursor-pointer outline-none active:scale-95",
-              "focus-visible:ring-2 focus-visible:ring-brand/40",
+              "focus-visible:ring-2 focus-visible:ring-ink/20",
               isSelected
-                ? "bg-brand-button text-on-brand border-transparent shadow-sm"
-                : "bg-wash text-ink-body border-line hover:bg-wash-hover",
+                ? "bg-inverse text-on-inverse border-transparent shadow-sm"
+                : "bg-ink/5 text-ink/60 border-ink/10 hover:bg-ink/10",
               disabled && "opacity-50 cursor-not-allowed",
             )}
             aria-pressed={isSelected}

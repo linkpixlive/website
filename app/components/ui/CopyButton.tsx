@@ -39,7 +39,7 @@ export function CopyButton({
         type="button"
         onClick={() => void copy(text)}
         className={cn(
-          "w-full flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-wash hover:bg-wash-hover text-xs font-bold text-ink-body transition-colors duration-150 cursor-pointer outline-none active:scale-[0.98]",
+          "w-full flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-ink/5 hover:bg-ink/10 text-xs font-bold text-ink/60 transition-colors duration-150 cursor-pointer outline-none active:scale-[0.98]",
           className,
         )}
       >
@@ -57,8 +57,8 @@ export function CopyButton({
         className={cn(
           "w-11 h-11 rounded-full border shadow-xs transition-colors duration-150 cursor-pointer outline-none shrink-0 active:scale-95",
           copied
-            ? "bg-success/10 border-success/20 text-success"
-            : "bg-card hover:bg-tile border-line text-chrome-icon",
+            ? "bg-success-solid/10 border-success-solid/20 text-success-solid"
+            : "bg-card hover:bg-ink/5 border-ink/10 text-muted",
           className,
         )}
       >
@@ -73,7 +73,7 @@ export function CopyButton({
       onClick={() => void copy(text)}
       aria-label={title}
       className={cn(
-        "shrink-0 p-1 rounded-full text-chrome-icon hover:bg-wash transition-colors duration-150 outline-none cursor-pointer active:scale-95",
+        "shrink-0 p-1 rounded-full text-muted hover:bg-ink/5 transition-colors duration-150 outline-none cursor-pointer active:scale-95",
         className,
       )}
     >

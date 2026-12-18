@@ -17,8 +17,8 @@ export function ErrorState({
 }: ErrorStateProps) {
   return (
     <div role="alert" className="flex flex-col items-start gap-1 py-6">
-      <p className="text-sm font-bold text-ink-heading">{title}</p>
-      <p className="text-sm leading-relaxed text-ink-secondary">{message}</p>
+      <p className="text-sm font-bold text-ink">{title}</p>
+      <p className="text-sm leading-relaxed text-ink/50">{message}</p>
       {onRetry && (
         <Button
           type="button"

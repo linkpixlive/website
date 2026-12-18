@@ -109,19 +109,20 @@ export function DatePicker({
 
   return (
     <div className={`flex flex-col gap-1.5 w-full ${className}`}>
-      <span className="text-[13px] font-medium text-ink-secondary">{label}</span>
+      <span className="text-[13px] font-medium text-ink/50">{label}</span>
       <Popover.Root open={open} onOpenChange={setOpen}>
         <Popover.Trigger
           disabled={disabled}
           className={`
-                w-full bg-card rounded-full py-2.5 pl-10 pr-4 text-left text-sm font-medium text-ink-heading
-                border transition-colors duration-150 outline-none cursor-pointer flex items-center relative min-w-0
+                w-full bg-field rounded-full py-2.5 pl-10 pr-4 text-left text-sm font-medium text-ink
+                transition-shadow duration-150 outline-none cursor-pointer flex items-center relative min-w-0
+                focus-visible:ring-2 focus-visible:ring-ink/20
                 ${
                   error
-                    ? "border-error focus:border-error focus:ring-2 focus:ring-error/20"
+                    ? "ring-2 ring-error-solid/30"
                     : open
-                    ? "border-border-focus ring-2 ring-brand/30"
-                    : "border-line-input hover:border-ink-muted"
+                    ? "ring-2 ring-ink/15"
+                    : "hover:ring-2 hover:ring-ink/10"
                 }
                 ${disabled ? "opacity-50 cursor-not-allowed" : ""}
               `}
@@ -130,11 +131,11 @@ export function DatePicker({
             name="calendar"
             size={16}
             strokeWidth={1.9}
-            className="absolute left-4 text-ink-secondary pointer-events-none shrink-0"
+            className="absolute left-4 text-muted pointer-events-none shrink-0"
           />
           <span
             className={`block flex-1 min-w-0 truncate whitespace-nowrap ${
-              !value ? "text-ink-placeholder" : ""
+              !value ? "text-muted" : ""
             }`}
           >
             {formatDateLabel(value)}
@@ -152,17 +153,17 @@ export function DatePicker({
                   <button
                     type="button"
                     onClick={handlePrevMonth}
-                    className="p-1.5 rounded-full hover:bg-wash text-chrome-icon transition-colors duration-150 cursor-pointer active:scale-95"
+                    className="p-1.5 rounded-full hover:bg-ink/5 text-muted transition-colors duration-150 cursor-pointer active:scale-95"
                   >
                     <Icon name="alt-arrow-left" size={16} strokeWidth={2} />
                   </button>
-                  <span className="text-sm font-bold text-ink-heading">
+                  <span className="text-sm font-bold text-ink">
                     {MONTHS[viewMonth]} {viewYear}
                   </span>
                   <button
                     type="button"
                     onClick={handleNextMonth}
-                    className="p-1.5 rounded-full hover:bg-wash text-chrome-icon transition-colors duration-150 cursor-pointer active:scale-95"
+                    className="p-1.5 rounded-full hover:bg-ink/5 text-muted transition-colors duration-150 cursor-pointer active:scale-95"
                   >
                     <Icon name="alt-arrow-right" size={16} strokeWidth={2} />
                   </button>
@@ -191,10 +192,10 @@ export function DatePicker({
                           w-8 h-8 mx-auto my-0.5 inline-flex items-center justify-center rounded-full text-xs font-medium transition-colors duration-100 cursor-pointer active:scale-95
                           ${
                             isSelected(cell.date)
-                              ? "bg-brand-button text-on-brand font-extrabold"
+                              ? "bg-inverse text-on-inverse font-extrabold"
                               : cell.isCurrentMonth
-                              ? "text-ink-body hover:bg-wash"
-                              : "text-ink-label opacity-50 hover:bg-wash/60"
+                              ? "text-ink/60 hover:bg-ink/5"
+                              : "text-muted opacity-50 hover:bg-ink/5"
                           }
                         `}
                     >
@@ -211,7 +212,7 @@ export function DatePicker({
                       onChange(null);
                       setOpen(false);
                     }}
-                    className="mt-3 text-xs font-semibold text-error hover:text-error-hover text-center py-1 border-t border-line pt-2 cursor-pointer"
+                    className="mt-3 text-xs font-semibold text-error-solid hover:text-error-solid/70 text-center py-1 border-t border-ink/10 pt-2 cursor-pointer"
                   >
                     Limpar Data
                   </button>

@@ -6,9 +6,9 @@ import { formatBRLReais, formatTimestamp } from "~/util/currency";
 import { displayMaskedKey, getPixDisplayName, getTypeName, maskTransactionId } from "./pix-key-format";
 
 const STATUS_DOT: Record<string, string> = {
-  pending: "bg-warning",
+  pending: "bg-ink/40",
   processing: "bg-info",
-  success: "bg-success",
+  success: "bg-success-solid",
   failed: "bg-error-solid",
 };
 
@@ -49,24 +49,24 @@ export function WithdrawalHistoryList({
   }
 
   return (
-    <ul className="divide-y divide-line/60">
+    <ul className="divide-y divide-ink/10">
       {items.map((item) => (
         <li key={item.id} className="flex items-center justify-between gap-4 py-4">
           <div className="flex min-w-0 items-start gap-3">
             <span
-              className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${STATUS_DOT[item.status] ?? "bg-ink-label"}`}
+              className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${STATUS_DOT[item.status] ?? "bg-muted"}`}
               aria-hidden="true"
             />
             <div className="min-w-0">
-              <p className="text-[15px] font-extrabold tabular-nums tracking-tight text-ink-heading">
+              <p className="text-[15px] font-semibold tabular-nums tracking-tight text-ink">
                 {formatBRLReais(item.netAmount)}
               </p>
-              <p className="mt-0.5 truncate text-[13px] font-medium text-ink-secondary">
+              <p className="mt-0.5 truncate text-[13px] font-medium text-ink/50">
                 {showFull ? getPixDisplayName(item, true) : displayMaskedKey(item.keyMasked)}
                 {item.keyType ? ` · ${getTypeName(item.keyType)}` : ""} ·{" "}
                 {formatShortDate(item.createdAt)} às {formatTimestamp(item.createdAt)}
               </p>
-              <p className="font-mono text-[11px] text-ink-muted">
+              <p className="font-mono text-[11px] text-muted">
                 {showFull ? item.id : maskTransactionId(item.id)}
               </p>
             </div>

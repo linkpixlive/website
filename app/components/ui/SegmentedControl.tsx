@@ -30,16 +30,16 @@ export function SegmentedControl<T extends string>({
     <Tabs.Root value={value} onValueChange={(next) => onChange(next as T)}>
       <Tabs.List
         aria-label={label}
-        className="inline-flex items-center gap-1 rounded-full border border-line bg-card p-1"
+        className="inline-flex items-center gap-1 rounded-full border border-ink/10 bg-card p-1"
       >
         {options.map((opt) => (
           <Tabs.Tab
             key={opt.value}
             value={opt.value}
             className={cn(
-              "rounded-full outline-none transition-all duration-150 cursor-pointer active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand/40",
+              "rounded-full outline-none transition-all duration-150 cursor-pointer active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ink/20",
               SIZES[size].button,
-              "text-ink-secondary hover:text-ink-heading",
+              "text-ink/50 hover:text-ink",
               "data-active:bg-inverse data-active:text-on-inverse data-active:shadow-xs data-active:hover:text-on-inverse",
             )}
           >

@@ -43,7 +43,6 @@ export function DonationsView({
   const {
     queue,
     isPaused,
-    isOnline,
     liveItems,
     liveTotal,
     actionLoading,
@@ -91,29 +90,7 @@ export function DonationsView({
     <div>
       <PageHeader
         title="Doações"
-        subtitle={
-          isPaused ? (
-            <span
-              aria-live="polite"
-              className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-warning/15 px-3 py-1 text-xs font-bold whitespace-nowrap text-yellow-ink"
-            >
-              <Icon name="pause" size={14} strokeWidth={2.5} />
-              Fila pausada, retome para exibir os alertas
-            </span>
-          ) : isOnline === false ? (
-            <span
-              aria-live="polite"
-              className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-warning/15 px-3 py-1 text-xs font-bold whitespace-nowrap text-yellow-ink"
-            >
-              <Icon name="widget" size={14} strokeWidth={2.5} />
-              Overlay offline, as doações não entram na fila
-            </span>
-          ) : queue.length > 0 ? (
-            `No ar · ${queue.length} na fila`
-          ) : (
-            "Acompanhe e gerencie suas doações."
-          )
-        }
+        subtitle="Acompanhe e gerencie suas doações."
         actions={
           <>
             <Button
@@ -138,7 +115,7 @@ export function DonationsView({
               />
               {isPaused ? "Retomar fila" : "Pausar fila"}
             </Button>
-            <Button variant="inverse" size="sm" onClick={handleOpenPopup}>
+            <Button variant="secondary" size="sm" onClick={handleOpenPopup}>
               <Icon name="square-arrow-right-up" size={16} strokeWidth={2} />
               Abrir popup
             </Button>
@@ -150,15 +127,15 @@ export function DonationsView({
         <div
           role="status"
           aria-live="polite"
-          className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-warning/30 bg-warning/15 px-4 py-3 animate-slide-down"
+          className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-highlight/50 bg-highlight/15 px-4 py-3 animate-slide-down"
         >
           <Icon
             name="pause"
             size={18}
             strokeWidth={2.2}
-            className="shrink-0 text-yellow-ink"
+            className="shrink-0 text-ink"
           />
-          <p className="min-w-0 flex-1 text-[13px] font-bold text-yellow-ink">
+          <p className="min-w-0 flex-1 text-[13px] font-bold text-ink">
             Fila pausada — os alertas não estão sendo exibidos na live.
           </p>
           <Button
@@ -173,12 +150,12 @@ export function DonationsView({
         </div>
       )}
 
-      <section aria-label="Histórico de doações" className="mt-8 border-t border-line pt-6">
+      <section aria-label="Histórico de doações" className="mt-8 border-t border-ink/10 pt-6">
         <div className="flex flex-wrap items-center justify-between gap-3 min-h-[40px]">
-          <h2 className="flex items-center gap-2 text-base font-bold text-ink-heading">
+          <h2 className="flex items-center gap-2 text-base font-bold text-ink">
             Histórico
             {displayTotal > 0 && (
-              <span className="rounded-full bg-wash px-2 py-0.5 text-[11px] font-extrabold text-ink-secondary">
+              <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[11px] font-extrabold text-ink/50">
                 {displayTotal}
               </span>
             )}

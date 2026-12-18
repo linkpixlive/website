@@ -93,12 +93,12 @@ export function DonationFormInner({
           label="Seu nome (opcional)"
           {...register("name")}
           error={errors.name?.message}
-          placeholder="Opcional: como quer aparecer no alerta?"
+          placeholder="Como quer aparecer no alerta?"
           disabled={loading}
         />
 
         <div className="flex flex-col gap-1.5 w-full">
-          <label htmlFor="donation-message" className="text-[13px] font-medium text-ink-secondary">
+          <label htmlFor="donation-message" className="text-[13px] font-medium text-ink/60">
             Mensagem
           </label>
           <AutoGrowTextarea
@@ -113,7 +113,7 @@ export function DonationFormInner({
             maxRows={6}
             className={
               messageError
-                ? "border-error focus:border-error focus:ring-2 focus:ring-error/20"
+                ? "border-error-solid focus:border-error-solid focus:ring-2 focus:ring-error-solid/20"
                 : undefined
             }
           />
@@ -121,7 +121,7 @@ export function DonationFormInner({
         </div>
 
         <div className="-mt-2 flex flex-col gap-2">
-          <label htmlFor="donation-amount" className="text-[13px] font-medium text-ink-secondary">
+          <label htmlFor="donation-amount" className="text-[13px] font-medium text-ink/60">
             Valor
           </label>
           <CurrencyInput
@@ -131,6 +131,11 @@ export function DonationFormInner({
             minCents={minCents}
             error={amountError}
           />
+          {minCents > 0 && (
+            <p className="text-xs font-medium text-muted">
+              Valor mínimo: {formatCentsBRL(minCents)}
+            </p>
+          )}
           <AmountPresetPills
             presets={amountPresets}
             selectedValue={watchedAmount}

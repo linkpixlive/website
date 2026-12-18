@@ -64,10 +64,10 @@ export function DeactivateAccountModal({
         {actionError && <AlertMessage variant="error" message={actionError} />}
 
         <div className="space-y-2">
-          <p className="text-[13px] font-bold text-ink-heading">
+          <p className="text-[13px] font-bold text-ink">
             Isso vai acontecer na hora:
           </p>
-          <ul className="list-disc space-y-1 pl-5 text-[13px] font-medium leading-relaxed text-ink-secondary">
+          <ul className="list-disc space-y-1 pl-5 text-[13px] font-medium leading-relaxed text-ink/50">
             <li>Widgets e links param de funcionar.</li>
             <li>Todas as sessões são encerradas.</li>
             <li>Para voltar, basta fazer login de novo.</li>

@@ -1,4 +1,5 @@
 import { useLoaderData, useNavigate } from "react-router";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/donation-confirmation";
 import { LogoTile } from "~/components/ui/LogoTile";
 import { AlertMessage } from "~/components/ui/AlertMessage";
@@ -14,7 +15,7 @@ import { normalizeUsername } from "~/util/username";
 import { useDonationStatus } from "~/hooks/useDonationStatus";
 
 export function meta() {
-  return [{ title: "Confirmação da doação — LinkPix" }];
+  return [{ title: pageTitle("Confirmação da doação") }];
 }
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -63,10 +64,10 @@ export default function DonationConfirmationPage() {
       <main className="flex flex-1 items-center justify-center px-4 py-6 sm:py-10">
         <div className="w-full max-w-md flex flex-col items-center gap-5">
           <div className="flex flex-col items-center text-center gap-2 py-10 animate-fade-in">
-            <h1 className="text-lg font-extrabold tracking-tight text-ink-heading">
+            <h1 className="text-lg font-extrabold tracking-tight text-ink">
               Doação não encontrada
             </h1>
-            <p className="text-[13px] font-medium text-ink-muted leading-relaxed max-w-[36ch]">
+            <p className="text-[13px] font-medium text-muted leading-relaxed max-w-[36ch]">
               Não encontramos esta doação. Confira o link ou faça uma nova doação.
             </p>
           </div>
@@ -82,7 +83,7 @@ export default function DonationConfirmationPage() {
   return (
     <main className="flex flex-1 items-center justify-center px-4 py-6 sm:py-10">
       <div className="w-full max-w-md flex flex-col gap-5 animate-fade-in">
-        <div className="rounded-[28px] bg-card border border-line overflow-hidden">
+        <div className="rounded-[28px] bg-card border border-ink/10 overflow-hidden">
           <div className="p-5">
             {effectiveStatus === "pending" && connectionLost && (
               <div className="mb-4">

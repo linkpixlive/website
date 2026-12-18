@@ -16,9 +16,9 @@ interface StatusPageProps {
 }
 
 const eyebrowStyles: Record<StatusTone, string> = {
-  neutral: "text-ink-label",
+  neutral: "text-muted",
   reconnect: "text-info",
-  failure: "text-error",
+  failure: "text-error-solid",
 };
 
 export function StatusPage({
@@ -39,10 +39,10 @@ export function StatusPage({
       >
         {eyebrow}
       </p>
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-balance text-ink-heading sm:text-4xl">
+      <h1 className="mt-3 text-3xl font-medium tracking-[-1.6px] text-balance text-ink sm:text-4xl">
         {title}
       </h1>
-      <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">{body}</p>
+      <p className="mt-3 text-[15px] leading-relaxed text-ink/50">{body}</p>
       <div className="mt-7 flex flex-col items-stretch gap-3 sm:items-start">
         <Button type="button" onClick={onPrimary} className="min-h-12 w-full sm:w-auto">
           {primaryLabel}
@@ -59,8 +59,8 @@ export function StatusPage({
       </div>
       {reassurance && (
         <>
-          <hr className="my-7 border-line" />
-          <p className="text-[13px] leading-relaxed text-ink-muted">
+          <hr className="my-7 border-ink/10" />
+          <p className="text-[13px] leading-relaxed text-muted">
             LinkPix · {reassurance}
           </p>
         </>

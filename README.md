@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="/public/icon.svg" alt="Logo LinkPix" />
+  <img src="/public/brand/icon.svg" alt="Logo LinkPix" />
 </p>
 
 <p align="center">
@@ -133,7 +133,6 @@ Socket.IO (/overlay) ──► alerta visual + áudio TTS na live
 │   ├── types/                  # Tipos client-only
 │   ├── util/                   # Sessão/cookie no servidor e utilitários gerais
 │   ├── validators/             # Schemas Zod com mensagens de erro em pt-BR
-│   ├── fonts/                  # Fontes do design system (Satoshi e GT Maru)
 │   ├── routes.ts               # Definição central de rotas (não usa filesystem routing)
 │   ├── app.css                 # Tokens do design system (@theme do Tailwind) e fontes
 │   └── root.tsx                # Raiz da aplicação (providers globais e ErrorBoundary)

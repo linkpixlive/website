@@ -34,7 +34,7 @@ export default function PrivateLayoutRoute() {
   const [railCollapsed, setRailCollapsed] = useState(readStoredRailCollapsed);
   return (
     <ToastProvider>
-      <div className="min-h-dvh w-full overflow-x-clip bg-shell text-ink-heading lg:flex lg:h-dvh lg:overflow-hidden">
+      <div className="min-h-dvh w-full overflow-x-clip bg-rail lg:flex lg:h-dvh lg:overflow-hidden">
         {/* Desktop rail / Mobile drawer */}
         <Sidebar
           isOpen={isSidebarOpen}

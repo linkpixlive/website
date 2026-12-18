@@ -76,7 +76,7 @@ export function AudioPlayer({
 
   if (hasError || !isSafeMediaUrl(src)) {
     return (
-      <div className="flex items-center gap-2 rounded-2xl border bg-card border-line px-4 py-3 text-ink-muted">
+      <div className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-card px-4 py-3 text-muted">
         <Icon
           name="danger-circle"
           size={16}
@@ -93,7 +93,7 @@ export function AudioPlayer({
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className="flex min-w-0 items-center gap-2.5 rounded-2xl border bg-card border-line px-2.5 py-2">
+    <div className="flex min-w-0 items-center gap-2.5 rounded-2xl border border-ink/10 bg-card px-2.5 py-2">
       <audio
         ref={audioRef}
         src={src}
@@ -116,7 +116,7 @@ export function AudioPlayer({
         type="button"
         onClick={handleToggle}
         aria-label={isPlaying ? "Pausar áudio" : "Reproduzir áudio"}
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-inverse text-on-inverse transition-all duration-150 cursor-pointer outline-none hover:bg-inverse-hover focus-visible:ring-2 focus-visible:ring-brand/40 active:scale-[0.98]"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-inverse text-on-inverse transition-all duration-150 cursor-pointer outline-none hover:bg-inverse/90 focus-visible:ring-2 focus-visible:ring-ink/20 active:scale-[0.98]"
       >
         <Icon
           name={isPlaying ? "pause" : "play"}
@@ -125,7 +125,7 @@ export function AudioPlayer({
           className={isPlaying ? undefined : "translate-x-px"}
         />
       </button>
-      <span className="text-[11px] font-semibold text-ink-label tabular-nums whitespace-nowrap">
+      <span className="text-[11px] font-semibold text-muted tabular-nums whitespace-nowrap">
         {formatTime(currentTime)}
       </span>
       <input
@@ -136,14 +136,14 @@ export function AudioPlayer({
         value={duration > 0 ? Math.min(currentTime, duration) : 0}
         onChange={(e) => handleSeek(Number(e.currentTarget.value))}
         aria-label="Posição do áudio"
-        className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-brand/40
-          [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-ink-heading
-          [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:w-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-ink-heading"
+        className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink/20
+          [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-ink
+          [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:w-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-ink"
         style={{
-          background: `linear-gradient(to right, var(--color-ink-body-strong) ${progress}%, var(--color-line) ${progress}%)`,
+          background: `linear-gradient(to right, var(--color-ink) ${progress}%, color-mix(in srgb, var(--color-ink) 12%, transparent) ${progress}%)`,
         }}
       />
-      <span className="text-[11px] font-semibold text-ink-label tabular-nums whitespace-nowrap">
+      <span className="text-[11px] font-semibold text-muted tabular-nums whitespace-nowrap">
         {formatTime(duration)}
       </span>
       <button
@@ -152,7 +152,7 @@ export function AudioPlayer({
         disabled={downloading}
         title="Baixar áudio"
         aria-label={downloading ? "Baixando áudio" : "Baixar áudio"}
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-wash text-ink-body transition-colors duration-150 outline-none hover:bg-wash-hover focus-visible:ring-2 focus-visible:ring-brand/40 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink/60 transition-colors duration-150 outline-none hover:bg-ink/10 focus-visible:ring-2 focus-visible:ring-ink/20 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
       >
         {downloading ? (
           <span className="h-4 w-4 rounded-full border-2 border-current/30 border-t-current animate-spin" />

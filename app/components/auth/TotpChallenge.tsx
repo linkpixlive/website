@@ -2,6 +2,7 @@ import { useSubmit } from "react-router";
 import { OtpField } from "./OtpField";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { Spinner } from "~/components/ui/Spinner";
+import { LINK_INK_CLASS } from "~/components/ui/classes";
 
 interface TotpChallengeProps {
   credentials: { email: string; password: string };
@@ -47,16 +48,12 @@ export function TotpChallenge({
 
       {loading && (
         <div className="flex justify-center">
-          <Spinner size="md" tone="brand" />
+          <Spinner size="md" />
         </div>
       )}
 
-      <div className="text-center text-sm font-medium text-ink-secondary">
-        <button
-          type="button"
-          onClick={onBack}
-          className="text-info hover:text-info-hover font-semibold underline transition-colors duration-150"
-        >
+      <div className="text-center text-sm font-medium text-ink/40">
+        <button type="button" onClick={onBack} className={LINK_INK_CLASS}>
           Voltar para o login
         </button>
       </div>

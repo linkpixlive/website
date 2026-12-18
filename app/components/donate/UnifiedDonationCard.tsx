@@ -40,15 +40,15 @@ export function UnifiedDonationCard({
   return (
     <div
       className={cn(
-        "rounded-[28px] bg-card border border-line overflow-hidden animate-fade-in",
+        "rounded-[28px] bg-card border border-ink/10 overflow-hidden animate-fade-in",
         className,
       )}
     >
-      <div className="px-5 pt-5">
+      <div className="px-5 pt-5 sm:px-6 sm:pt-6">
         <StreamerProfileCard profile={profile} />
       </div>
 
-      <div className="p-5 pt-5">
+      <div className="p-5 pt-5 sm:p-6 sm:pt-5">
         {error && (
           <div className="mb-4">
             <AlertMessage variant="error" message={error} />

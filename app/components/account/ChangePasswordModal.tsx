@@ -115,8 +115,8 @@ export function ChangePasswordModal({
 
         {has2fa && (
           <>
-            <div aria-hidden="true" className="h-px bg-line" />
-            <p className="text-xs font-medium leading-relaxed text-ink-muted">
+            <div aria-hidden="true" className="h-px bg-ink/15" />
+            <p className="text-xs font-medium leading-relaxed text-muted">
               Etapa final · com a proteção ativa, pedimos o código atual do
               app para provar que é você.
             </p>

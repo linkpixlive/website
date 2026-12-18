@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { useLoaderData } from "react-router";
+import { getPageBase } from "~/util/page-base";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/profile";
 import { PageHeader } from "~/components/dashboard/PageHeader";
 import { useCurrentUser } from "~/components/dashboard/ProfilePopover";
@@ -17,7 +20,7 @@ import { getAuthToken } from "~/util/session.server";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Perfil — LinkPix" },
+    { title: pageTitle("Perfil") },
     {
       name: "description",
       content: "Gerencie sua foto, nome e username públicos",
@@ -31,6 +34,10 @@ function isUploadableFile(
   return (
     typeof File !== "undefined" && value instanceof File && value.size > 0
   );
+}
+
+export async function loader({ request }: Route.LoaderArgs) {
+  return { pageBase: getPageBase(request) };
 }
 
 export async function action({
@@ -176,6 +183,7 @@ async function uploadPhotoAction(
 }
 
 export default function Profile() {
+  const { pageBase } = useLoaderData<typeof loader>();
   const user = useCurrentUser();
   const [name, setName] = useState(user?.name ?? "");
   const [username, setUsername] = useState(user?.username ?? "");
@@ -198,9 +206,10 @@ export default function Profile() {
         displayName={displayName}
         displayUsername={displayUsername}
         photoUrl={photoUrl}
+        pageBase={pageBase}
       />
 
-      <div className="my-8 h-px bg-line" aria-hidden="true" />
+      <div className="my-8 h-px bg-ink/15" aria-hidden="true" />
 
       <div className="max-w-2xl">
         <ProfileEditForm
@@ -209,6 +218,7 @@ export default function Profile() {
           setName={setName}
           username={username}
           setUsername={setUsername}
+          pageBase={pageBase}
         />
       </div>
     </div>

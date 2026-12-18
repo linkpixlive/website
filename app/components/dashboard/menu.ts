@@ -23,5 +23,3 @@ export const menuItems: MenuItem[] = [
 export function getPublicPageUrl(username: string): string {
   return `/${username}`;
 }
-
-export const PUBLIC_PAGE_BASE = "linkpix.com.br/";

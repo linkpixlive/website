@@ -16,11 +16,13 @@ import type { ChartMode } from "~/components/dashboard/RevenueAreaChart";
 import { SummaryCard } from "~/components/dashboard/SummaryCard";
 import { requireValidAuth } from "~/util/auth.server";
 import { getAuthToken } from "~/util/session.server";
+import { DEMO_HOME } from "~/mocks/dashboard-demo";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/dashboard";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Visão geral — LinkPix" },
+    { title: pageTitle("Visão geral") },
     {
       name: "description",
       content: "Visão geral de doações, carteira e status da conta",
@@ -38,7 +40,18 @@ interface HomeLoaderData extends HomePageData {
   checklist: AccountChecklist | null;
 }
 
-export function buildChecklist(data: HomePageData): AccountChecklist {
+interface ChecklistSource {
+  pixKeys: readonly unknown[];
+  rules: {
+    minTextAmount: number;
+    minAudioAmount: number;
+    aiModeration: boolean;
+    customRules?: string | null;
+  } | null;
+  account: { has2fa?: boolean; verifiedEmail?: boolean | null } | null;
+}
+
+export function buildChecklist(data: ChecklistSource): AccountChecklist {
   const { pixKeys, rules, account } = data;
   return {
     pixCount: pixKeys.length,
@@ -63,6 +76,22 @@ export async function loader({
   const token = getAuthToken(request);
   const url = new URL(request.url);
   const range = parseRange(url.searchParams.get("range"));
+
+  // shortcut: modo demo para prints de marketing (?demo=1); remover quando não for mais usar
+  if (import.meta.env.DEV && url.searchParams.get("demo") === "1") {
+    return {
+      token,
+      range: "7",
+      stats: DEMO_HOME.stats,
+      insights: DEMO_HOME.insights,
+      pixKeys: [],
+      rules: null,
+      overlay: null,
+      account: null,
+      recent: DEMO_HOME.recent,
+      checklist: buildChecklist(DEMO_HOME),
+    };
+  }
 
   const page = await getHomePage(token, range);
   const checklist = buildChecklist(page);
@@ -114,7 +143,7 @@ export default function Home() {
           />
           <RecentDonationsCard items={recent} token={token} />
         </div>
-        <aside className="flex min-w-0 flex-col gap-8 lg:border-l lg:border-line lg:pl-8">
+        <aside className="flex min-w-0 flex-col gap-8 lg:border-l lg:border-ink/10 lg:pl-8">
           <AccountStatusCard checklist={checklist} />
           <InsightsCard stats={insights} />
         </aside>

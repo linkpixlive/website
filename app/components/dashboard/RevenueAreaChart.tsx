@@ -32,11 +32,11 @@ function ChartTooltip({
   if (!active || !payload?.length || !label) return null;
   const raw = Number(payload[0]?.value ?? 0);
   return (
-    <div className="rounded-2xl border border-line bg-card px-3 py-2 shadow-lg">
-      <p className="text-[11px] font-semibold text-ink-label">
+    <div className="rounded-[16px] border border-ink/10 bg-card px-3 py-2 shadow-pop">
+      <p className="text-[11px] font-semibold text-muted">
         {formatLongDate(label)}
       </p>
-      <p className="text-sm font-extrabold text-ink-heading">
+      <p className="text-sm font-semibold text-ink">
         {mode === "amount" ? formatBRLReais(raw) : `${raw} ${raw === 1 ? "doação" : "doações"}`}
       </p>
     </div>
@@ -59,18 +59,18 @@ export function RevenueAreaChart({ series, mode }: RevenueAreaChartProps) {
         aria-label={mode === "amount" ? "Evolução do valor recebido por dia" : "Evolução da quantidade de doações por dia"}
       >
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={series} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} barCategoryGap="28%">
+          <BarChart data={series} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} barCategoryGap="14%">
             <XAxis
               dataKey="date"
               tickFormatter={formatShortDate}
-              tick={{ fontSize: 11, fill: "var(--color-ink-label)", fontWeight: 600 }}
+              tick={{ fontSize: 11, fill: "var(--color-muted)", fontWeight: 600 }}
               axisLine={false}
               tickLine={false}
               minTickGap={28}
             />
             <YAxis
               width={48}
-              tick={{ fontSize: 11, fill: "var(--color-ink-label)", fontWeight: 600 }}
+              tick={{ fontSize: 11, fill: "var(--color-muted)", fontWeight: 600 }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v: number) =>
@@ -83,7 +83,7 @@ export function RevenueAreaChart({ series, mode }: RevenueAreaChartProps) {
             />
             <Tooltip
               content={<ChartTooltip mode={mode} />}
-              cursor={{ fill: "var(--color-line)", opacity: 0.35 }}
+              cursor={{ fill: "var(--color-ink)", opacity: 0.06 }}
             />
             <Bar dataKey={dataKey} radius={[6, 6, 0, 0]}>
               {series.map((p) => (
@@ -91,8 +91,8 @@ export function RevenueAreaChart({ series, mode }: RevenueAreaChartProps) {
                   key={p.date}
                   fill={
                     maxPoint && maxPoint[dataKey] > 0 && p.date === maxPoint.date
-                      ? "var(--color-brand-button)"
-                      : "var(--color-ink-heading)"
+                      ? "var(--color-highlight)"
+                      : "var(--color-ink)"
                   }
                 />
               ))}
@@ -101,7 +101,7 @@ export function RevenueAreaChart({ series, mode }: RevenueAreaChartProps) {
         </ResponsiveContainer>
       </div>
       {!hasData && (
-        <p className="mt-2 text-xs font-medium text-ink-muted">
+        <p className="mt-2 text-xs font-medium text-muted">
           Sem doações pagas neste período — o gráfico preenche assim que a primeira cair.
         </p>
       )}

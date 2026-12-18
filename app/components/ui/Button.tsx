@@ -7,8 +7,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?:
     | "primary"
     | "secondary"
-    | "ghost"
-    | "inverse"
+    | "on-ink"
     | "danger"
     | "danger-soft"
     | "success";
@@ -28,7 +27,7 @@ export function Button({
   const isDisabled = disabled || loading;
 
   const baseStyles =
-    "inline-flex items-center justify-center font-bold transition-all duration-150 rounded-full outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-brand/40";
+    "inline-flex items-center justify-center font-semibold transition-all duration-150 rounded-full outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-ink/20";
 
   const sizeStyles = {
     sm: "px-4 h-10 text-xs gap-1.5",
@@ -37,26 +36,23 @@ export function Button({
 
   const variantStyles = {
     primary: isDisabled
-      ? "bg-primary-disabled text-ink-muted cursor-not-allowed"
-      : "bg-brand-button text-on-brand hover:bg-brand-hover active:scale-[0.98]",
+      ? "bg-ink/15 text-ink/40 cursor-not-allowed"
+      : "bg-inverse text-on-inverse hover:bg-inverse/90 active:scale-[0.98]",
     secondary: isDisabled
-      ? "bg-wash text-ink-label cursor-not-allowed"
-      : "bg-wash text-ink-body hover:bg-wash-hover active:scale-[0.98]",
-    ghost: isDisabled
-      ? "bg-wash text-ink-label cursor-not-allowed"
-      : "bg-wash text-ink-body hover:bg-wash-hover active:scale-[0.98]",
-    inverse: isDisabled
-      ? "bg-inverse/50 text-on-inverse/60 cursor-not-allowed"
-      : "bg-inverse text-on-inverse hover:bg-inverse-hover active:scale-[0.98]",
+      ? "bg-ink/5 text-muted cursor-not-allowed"
+      : "bg-ink/5 text-ink/60 hover:bg-ink/10 active:scale-[0.98]",
+    "on-ink": isDisabled
+      ? "bg-on-inverse/40 text-inverse/40 cursor-not-allowed"
+      : "bg-on-inverse text-inverse hover:bg-on-inverse/90 active:scale-[0.98]",
     danger: isDisabled
-      ? "bg-error-solid/40 text-white cursor-not-allowed"
-      : "bg-error-solid text-white hover:bg-error-solid-hover active:scale-[0.98]",
+      ? "bg-error-fill/40 text-white cursor-not-allowed"
+      : "bg-error-fill text-white hover:bg-error-fill-hover active:scale-[0.98]",
     "danger-soft": isDisabled
-      ? "bg-wash text-ink-label cursor-not-allowed"
-      : "bg-error/10 text-error border border-error/20 hover:bg-error/15 active:scale-[0.98]",
+      ? "bg-ink/5 text-muted cursor-not-allowed"
+      : "bg-error-solid/10 text-error-solid border border-error-solid/20 hover:bg-error-solid/15 active:scale-[0.98]",
     success: isDisabled
-      ? "bg-success-solid/40 text-white cursor-not-allowed"
-      : "bg-success-solid text-white hover:bg-success-solid-hover active:scale-[0.98]",
+      ? "bg-success-fill/40 text-white cursor-not-allowed"
+      : "bg-success-fill text-white hover:bg-success-fill-hover active:scale-[0.98]",
   };
 
   return (

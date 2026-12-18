@@ -91,8 +91,8 @@ export const AutoGrowTextarea = forwardRef<HTMLTextAreaElement, AutoGrowTextarea
           placeholder={placeholder}
           maxLength={maxLength}
           className={cn(
-            "w-full bg-card border rounded-2xl px-4 py-2.5 text-sm font-medium text-ink-heading placeholder:text-ink-placeholder outline-none transition-all duration-120 ease-out resize-none",
-            "border-line-input focus:border-border-focus focus:ring-2 focus:ring-brand/30",
+            "w-full bg-field rounded-2xl px-4 py-2.5 text-sm font-medium text-ink placeholder:text-muted outline-none transition-all duration-120 ease-out resize-none",
+            "focus:ring-2 focus:ring-ink/15",
             disabled && "opacity-50 cursor-not-allowed",
             className,
           )}
@@ -106,7 +106,7 @@ export const AutoGrowTextarea = forwardRef<HTMLTextAreaElement, AutoGrowTextarea
         />
         {showCounter && maxLength && (
           <div className="flex items-center justify-end mt-1.5">
-            <span className="text-[11px] font-medium text-ink-label">
+            <span className="text-[11px] font-medium text-muted">
               {counter}/{maxLength}
             </span>
           </div>

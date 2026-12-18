@@ -1,8 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router";
 import { Icon } from "~/components/ui/Icon";
-import { NovidadesModal } from "~/components/novidades/NovidadesModal";
-import { useNovidades } from "~/components/novidades/releases";
 import { SidebarNav } from "./SidebarNav";
 import { StreamerFooter } from "./StreamerFooter";
 
@@ -18,12 +16,12 @@ function BrandMark({ compact }: { compact?: boolean }) {
     <Link
       to="/dashboard"
       aria-label="LinkPix"
-      className={`flex w-full items-center pt-1 pb-4 outline-none transition-[padding-left,padding-right,gap] duration-300 focus-visible:ring-2 focus-visible:ring-brand/40 ${
+      className={`flex w-full items-center pt-1 pb-4 outline-none transition-[padding-left,padding-right,gap] duration-300 focus-visible:ring-2 focus-visible:ring-ink/20 ${
         compact ? "gap-0 pr-0 pl-[calc((88px-32px-23px)/2)]" : "gap-2.5 px-2"
       }`}
     >
       <img
-        src="/icon-dark.svg"
+        src="/brand/icon-dark.svg"
         alt=""
         aria-hidden="true"
         draggable={false}
@@ -56,7 +54,7 @@ function CollapseToggle({
       aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
       aria-expanded={!collapsed}
       title={collapsed ? "Expandir menu" : "Recolher menu"}
-      className={`mt-1 flex w-full cursor-pointer items-center rounded-2xl py-2.5 text-[13px] font-bold text-ink-muted outline-none transition-[padding-left,padding-right,gap,background-color,color] duration-300 hover:bg-white/5 hover:text-white focus-visible:ring-2 focus-visible:ring-brand/40 ${
+      className={`mt-1 flex w-full cursor-pointer items-center rounded-2xl py-2.5 text-[13px] font-semibold text-white/40 outline-none transition-[padding-left,padding-right,gap,background-color,color] duration-300 hover:bg-white/5 hover:text-white focus-visible:ring-2 focus-visible:ring-white/20 ${
         collapsed ? "gap-0 pr-0 pl-[calc((88px-32px-16px)/2)]" : "gap-3 px-4"
       }`}
     >
@@ -83,19 +81,6 @@ function CollapseToggle({
 }
 
 export function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }: SidebarProps) {
-  const [novidadesOpen, setNovidadesOpen] = useState(false);
-  const { hasUnseen: hasUnseenNovidades, markAllSeen } = useNovidades();
-
-  function handleCloseNovidades() {
-    setNovidadesOpen(false);
-    markAllSeen();
-  }
-
-  const footerNovidadesProps = {
-    onOpenNovidades: () => setNovidadesOpen(true),
-    hasUnseenNovidades,
-  };
-
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -114,19 +99,19 @@ export function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }: Sideba
     <>
       {/* Desktop rail */}
       <aside
-        className={`hidden h-dvh shrink-0 flex-col bg-shell p-4 transition-[width] duration-300 lg:flex ${
+        className={`hidden h-dvh shrink-0 flex-col bg-rail p-4 transition-[width] duration-300 lg:flex ${
           collapsed ? "w-[88px] items-center" : "w-60"
         }`}
       >
         <BrandMark compact={collapsed} />
         <SidebarNav compact={collapsed} />
-        <StreamerFooter compact={collapsed} {...footerNovidadesProps} />
+        <StreamerFooter compact={collapsed} />
         <CollapseToggle collapsed={collapsed} onToggle={onToggleCollapse} />
       </aside>
 
       {/* Mobile / tablet drawer (empurra o conteúdo, sem backdrop) */}
       <div
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col bg-shell p-4 transition-transform duration-300 ease-out lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col bg-rail p-4 transition-transform duration-300 ease-out lg:hidden ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         inert={!isOpen}
@@ -134,7 +119,7 @@ export function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }: Sideba
       >
         <div className="flex items-center gap-2.5 px-2 pt-1 pb-4">
           <img
-            src="/icon-dark.svg"
+            src="/brand/icon-dark.svg"
             alt=""
             aria-hidden="true"
             draggable={false}
@@ -147,16 +132,14 @@ export function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }: Sideba
             type="button"
             onClick={onClose}
             aria-label="Fechar menu"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink-muted outline-none transition-colors duration-150 hover:bg-white/5 hover:text-white active:scale-95"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-white/40 outline-none transition-colors duration-150 hover:bg-white/5 hover:text-white active:scale-95"
           >
             <Icon name="close-circle" size={20} strokeWidth={1.9} />
           </button>
         </div>
         <SidebarNav onNavigate={onClose} />
-        <StreamerFooter onNavigate={onClose} {...footerNovidadesProps} />
+        <StreamerFooter onNavigate={onClose} />
       </div>
-
-      <NovidadesModal isOpen={novidadesOpen} onClose={handleCloseNovidades} />
     </>
   );
 }

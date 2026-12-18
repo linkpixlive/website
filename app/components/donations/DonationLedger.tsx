@@ -26,7 +26,7 @@ export function DonationLedger({
   const now = useNow();
   if (loading) {
     return (
-      <div className="flex flex-col divide-y divide-line" aria-label="Carregando doações">
+      <div className="flex flex-col divide-y divide-ink/10" aria-label="Carregando doações">
         {[1, 2, 3].map((i) => (
           <div key={i} className="py-4">
             <div className="flex items-center justify-between gap-3">
@@ -55,7 +55,7 @@ export function DonationLedger({
       {groupHistoryByDate(items).map((group) => (
         <section key={group.key} aria-label={group.label}>
           <h3 className={SECTION_HEADING_CLASS}>{group.label}</h3>
-          <ul className="mt-1 divide-y divide-line">
+          <ul className="mt-1 divide-y divide-ink/10">
             {group.items.map((item) => (
               <DonationLedgerRow
                 key={item.id}

@@ -22,7 +22,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
 
     return (
       <div className="flex flex-col gap-1.5 w-full">
-        <label htmlFor={inputId} className="text-[13px] font-medium text-ink-secondary">
+        <label htmlFor={inputId} className="text-[13px] font-medium text-ink/60">
           {label}
         </label>
         <div className="relative flex items-center">
@@ -31,7 +31,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
               name={icon}
               size={16}
               strokeWidth={1.9}
-              className="absolute left-4 text-ink-secondary pointer-events-none"
+              className="absolute left-4 pointer-events-none text-ink/40"
             />
           )}
           <input
@@ -42,14 +42,10 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
             disabled={disabled}
             aria-invalid={error ? true : undefined}
             className={`
-              w-full bg-card rounded-full py-2.5 text-sm font-medium text-ink-heading placeholder:text-ink-placeholder
-              border transition-colors duration-150 outline-none
+              w-full rounded-full py-2.5 text-sm font-medium transition-colors duration-150 outline-none
               ${icon ? "pl-10" : "pl-4"} pr-11
-              ${
-                error
-                  ? "border-error focus:border-error focus:ring-2 focus:ring-error/20"
-                  : "border-line-input focus:border-border-focus focus:ring-2 focus:ring-brand/30"
-              }
+              bg-field text-ink placeholder:text-muted
+              ${error ? "ring-2 ring-error-solid/30" : "focus:ring-2 focus:ring-ink/15"}
               ${disabled ? "opacity-50 cursor-not-allowed" : ""}
               ${className || ""}
             `}
@@ -58,7 +54,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
             type="button"
             onClick={() => setShowPassword(!showPassword)}
             disabled={disabled}
-            className="absolute right-4 text-chrome-icon hover:text-ink-heading active:scale-95 transition-all duration-150 cursor-pointer outline-none"
+            className="absolute right-4 text-ink/40 hover:text-ink transition-all duration-150 cursor-pointer outline-none active:scale-95"
             aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
           >
             <Icon name={showPassword ? "eye-closed" : "eye"} size={16} strokeWidth={1.9} />
@@ -69,12 +65,12 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
           <div className="flex items-center gap-2 mt-1">
             <div className="flex flex-1 gap-1">
               {[1, 2, 3, 4].map((level) => {
-                let bgColor = "bg-wash";
+                let bgColor = "bg-ink/10";
                 if (strengthScore >= level) {
-                  if (strengthScore === 1) bgColor = "bg-error";
-                  else if (strengthScore === 2) bgColor = "bg-warning";
-                  else if (strengthScore === 3) bgColor = "bg-warning";
-                  else bgColor = "bg-success";
+                  if (strengthScore === 1) bgColor = "bg-error-solid";
+                  else if (strengthScore === 2) bgColor = "bg-highlight";
+                  else if (strengthScore === 3) bgColor = "bg-highlight";
+                  else bgColor = "bg-success-solid";
                 }
                 return (
                   <div
@@ -84,7 +80,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
                 );
               })}
             </div>
-            <span className="text-xs font-medium text-ink-muted w-10 text-right">
+            <span className="text-xs font-medium w-10 text-right text-muted">
               {STRENGTH_LABELS[strengthScore]}
             </span>
           </div>

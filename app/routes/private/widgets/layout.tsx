@@ -1,11 +1,12 @@
 import { NavLink, Outlet, useLocation } from "react-router";
 import { useLayoutEffect, useRef, useState } from "react";
 import { PageHeader } from "~/components/dashboard/PageHeader";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/layout";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Integrações — LinkPix" },
+    { title: pageTitle("Integrações") },
     {
       name: "description",
       content: "Configure alertas, widgets e regras de doação da sua transmissão",
@@ -68,7 +69,7 @@ export default function WidgetsLayout() {
       <nav
         ref={navRef}
         aria-label="Seções de integrações"
-        className="relative inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-card p-1"
+        className="relative inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-ink/10 bg-card p-1"
       >
         <span
           aria-hidden="true"
@@ -88,7 +89,7 @@ export default function WidgetsLayout() {
               `relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-bold transition-colors duration-150 outline-none ${
                 isActive
                   ? "text-on-inverse"
-                  : "text-ink-secondary hover:text-ink-heading"
+                  : "text-ink/50 hover:text-ink"
               }`
             }
           >

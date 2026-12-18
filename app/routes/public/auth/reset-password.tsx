@@ -9,13 +9,15 @@ import { PasswordField } from "~/components/auth/PasswordField";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { FormField } from "~/components/ui/FormField";
 import { SubmitButton } from "~/components/ui/SubmitButton";
+import { LINK_INK_CLASS } from "~/components/ui/classes";
 import { useActionError } from "~/hooks/useActionError";
 import { resetPasswordSchema } from "~/validators/auth-validator";
 import { getPasswordStrength } from "~/validators/password";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/reset-password";
 
 export function meta({}: Route.MetaArgs) {
-  return [{ title: "Redefinir senha — LinkPix" }];
+  return [{ title: pageTitle("Redefinir senha") }];
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -86,10 +88,7 @@ export default function ResetPassword({ actionData }: Route.ComponentProps) {
         <div className="space-y-6">
           <AlertMessage variant="error" message="Token de redefinição ausente." />
           <div className="text-center">
-            <Link
-              to="/auth/forgot-password"
-              className="text-[13px] font-semibold text-info hover:text-info-hover transition-colors duration-150"
-            >
+            <Link to="/auth/forgot-password" className={`text-[13px] ${LINK_INK_CLASS}`}>
               Solicitar novo link
             </Link>
           </div>
@@ -150,7 +149,9 @@ export default function ResetPassword({ actionData }: Route.ComponentProps) {
         />
 
         <div className="mt-6">
-          <SubmitButton loading={loading}>Redefinir senha</SubmitButton>
+          <SubmitButton loading={loading}>
+            Redefinir senha
+          </SubmitButton>
         </div>
       </form>
     </AuthShell>

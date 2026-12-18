@@ -2,8 +2,8 @@ import { Icon } from "./Icon";
 import { cn } from "~/util/cn";
 
 const SIZES = {
-  sm: "p-1 rounded-full text-chrome-icon hover:bg-wash transition-colors duration-150 cursor-pointer outline-none active:scale-95 shrink-0",
-  lg: "w-11 h-11 rounded-full bg-card hover:bg-tile border border-line shadow-xs text-chrome-icon transition-colors duration-150 cursor-pointer outline-none shrink-0 active:scale-95",
+  sm: "p-1 rounded-full text-muted hover:bg-ink/5 hover:text-ink transition-colors duration-150 cursor-pointer outline-none active:scale-95 shrink-0",
+  lg: "w-11 h-11 rounded-full bg-card hover:bg-ink/5 border border-ink/10 shadow-xs text-muted transition-colors duration-150 cursor-pointer outline-none shrink-0 active:scale-95",
 } as const;
 
 interface EyeToggleButtonProps {

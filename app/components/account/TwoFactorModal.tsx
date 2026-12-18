@@ -45,10 +45,10 @@ function TwoFactorDisableForm({
       className="space-y-4"
     >
       {error && <AlertMessage variant="error" message={error} />}
-      <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-label">
+      <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
         Etapa única · prova dupla
       </p>
-      <p className="text-[13px] font-medium text-ink-secondary leading-relaxed">
+      <p className="text-[13px] font-medium text-ink/50 leading-relaxed">
         Para desligar a proteção, prove senha e código atual do app — as duas
         coisas, uma vez só.
       </p>
@@ -97,14 +97,14 @@ function TwoFactorSetupView({
   if (setupPayload) {
     return (
       <div className="space-y-4">
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-label">
+        <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
           Etapa 2 de 2 · vincule o app
         </p>
-        <p className="text-[13px] font-medium text-ink-secondary leading-relaxed">
+        <p className="text-[13px] font-medium text-ink/50 leading-relaxed">
           Aponte a câmera do seu app autenticador para o código abaixo.
         </p>
 
-        <div className="rounded-2xl bg-wash border border-line p-5 grid place-items-center">
+        <div className="rounded-2xl bg-ink/5 border border-ink/10 p-5 grid place-items-center">
           <QRCodeSVG
             value={setupPayload.otpauthUrl}
             size={168}
@@ -116,8 +116,8 @@ function TwoFactorSetupView({
 
         <div className="space-y-1.5">
           <span className={SECTION_HEADING_CLASS}>Chave manual</span>
-          <div className="flex items-center gap-2 rounded-xl bg-wash border border-line px-3 py-2">
-            <code className="flex-1 min-w-0 text-xs font-mono font-semibold text-ink-body break-all">
+          <div className="flex items-center gap-2 rounded-xl bg-ink/5 border border-ink/10 px-3 py-2">
+            <code className="flex-1 min-w-0 text-xs font-mono font-semibold text-ink/60 break-all">
               {setupPayload.secret}
             </code>
             <CopyButton
@@ -129,7 +129,7 @@ function TwoFactorSetupView({
                   name="check-circle"
                   size={16}
                   strokeWidth={2}
-                  className="text-success"
+                  className="text-success-solid"
                 />
               }
             >
@@ -159,10 +159,10 @@ function TwoFactorSetupView({
     >
       {setupError && <AlertMessage variant="error" message={setupError} />}
 
-      <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-label">
+      <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
         Etapa 1 de 2 · prove que é você
       </p>
-      <p className="text-[13px] font-medium text-ink-secondary leading-relaxed">
+      <p className="text-[13px] font-medium text-ink/50 leading-relaxed">
         Confirme sua senha para gerar o código de configuração do app
         autenticador.
       </p>

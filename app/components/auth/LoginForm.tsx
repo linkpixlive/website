@@ -6,6 +6,7 @@ import { PasswordField } from "./PasswordField";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { FormField } from "~/components/ui/FormField";
 import { SubmitButton } from "~/components/ui/SubmitButton";
+import { LINK_INK_CLASS } from "~/components/ui/classes";
 import { loginSchema } from "~/validators/auth-validator";
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -55,25 +56,21 @@ export function LoginForm({ loading, apiError, onClearError, onSubmit }: LoginFo
           disabled={loading}
         />
         <div className="flex justify-end">
-          <Link
-            to="/auth/forgot-password"
-            className="text-[13px] font-semibold text-info hover:text-info-hover transition-colors duration-150"
-          >
+          <Link to="/auth/forgot-password" className={`text-[13px] ${LINK_INK_CLASS}`}>
             Esqueceu a senha?
           </Link>
         </div>
       </div>
 
       <div className="mt-6">
-        <SubmitButton loading={loading}>Entrar</SubmitButton>
+        <SubmitButton loading={loading}>
+          Entrar
+        </SubmitButton>
       </div>
 
-      <p className="pt-2 text-center text-sm font-medium text-ink-secondary">
+      <p className="pt-2 text-center text-sm font-medium text-ink/40">
         Novo no LinkPix?{" "}
-        <Link
-          to="/auth/register"
-          className="text-info hover:text-info-hover font-semibold underline transition-colors duration-150"
-        >
+        <Link to="/auth/register" className={LINK_INK_CLASS}>
           Criar conta
         </Link>
       </p>

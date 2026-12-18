@@ -46,7 +46,7 @@ export function WalletHero({ balances, loading = false, minAmount, onWithdraw, o
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-muted">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted">
               Saldo disponível
             </p>
             <EyeToggleButton
@@ -61,21 +61,21 @@ export function WalletHero({ balances, loading = false, minAmount, onWithdraw, o
           ) : (
             <p
               aria-live="polite"
-              className="mt-2 text-5xl font-extrabold tracking-tight tabular-nums text-ink-heading sm:text-6xl"
+              className="mt-2 text-5xl font-medium tracking-[-2.4px] tabular-nums text-ink sm:text-6xl"
             >
               {display(balances.available)}
             </p>
           )}
           <div className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-[13px]">
             {secondaryRows.map((row) => (
-              <p key={row.key} className="text-ink-secondary">
+              <p key={row.key} className="text-ink/50">
                 <span className="inline-flex items-center gap-1">
                   {row.label}
                   <Popover.Root>
                     <Popover.Trigger
                       aria-label={`O que significa saldo ${row.label.toLowerCase()}?`}
                       title={`O que significa saldo ${row.label.toLowerCase()}?`}
-                      className="cursor-pointer rounded-full p-0.5 text-ink-muted outline-none transition-colors duration-150 hover:text-ink-heading"
+                      className="cursor-pointer rounded-full p-0.5 text-muted outline-none transition-colors duration-150 hover:text-ink"
                     >
                       <Icon name="info-circle" size={14} strokeWidth={1.9} />
                     </Popover.Trigger>
@@ -87,7 +87,7 @@ export function WalletHero({ balances, loading = false, minAmount, onWithdraw, o
                         className="z-50"
                       >
                         <Popover.Popup className={`max-w-60 p-3 ${popupClasses}`}>
-                          <p className="text-xs font-medium leading-relaxed text-ink-secondary">
+                          <p className="text-xs font-medium leading-relaxed text-ink/50">
                             {row.hint}
                           </p>
                         </Popover.Popup>
@@ -95,19 +95,19 @@ export function WalletHero({ balances, loading = false, minAmount, onWithdraw, o
                     </Popover.Portal>
                   </Popover.Root>
                 </span>{" "}
-                <strong className="font-bold text-ink-heading tabular-nums">
+                <strong className="font-bold text-ink tabular-nums">
                   {loading ? "R$ ••••" : display(row.value)}
                 </strong>
               </p>
             ))}
           </div>
           <div
-            className="mt-4 flex h-1 w-full max-w-md overflow-hidden rounded-full bg-line"
+            className="mt-4 flex h-1 w-full max-w-md overflow-hidden rounded-full bg-ink/10"
             aria-hidden="true"
           >
-            <span className="h-full rounded-full bg-success" style={{ width: `${availPct}%` }} />
-            <span className="h-full bg-pending" style={{ width: `${pendPct}%` }} />
-            <span className="h-full bg-ink-muted/50" style={{ width: `${blockedPct}%` }} />
+            <span className="h-full rounded-full bg-success-solid" style={{ width: `${availPct}%` }} />
+            <span className="h-full bg-highlight" style={{ width: `${pendPct}%` }} />
+            <span className="h-full bg-muted/50" style={{ width: `${blockedPct}%` }} />
           </div>
         </div>
         <div className="flex flex-col gap-2 md:items-end md:pb-1">
@@ -128,7 +128,7 @@ export function WalletHero({ balances, loading = false, minAmount, onWithdraw, o
               Solicitar saque
             </Button>
           </div>
-          <p className="text-[12px] font-medium text-ink-secondary md:text-right">
+          <p className="text-[12px] font-medium text-ink/50 md:text-right">
             Mínimo {formatBRLReais(minAmount)} · cai em até 1 dia útil
           </p>
         </div>

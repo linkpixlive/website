@@ -26,15 +26,15 @@ export function InsightsCard({ stats }: InsightsCardProps) {
         Insights
       </span>
       {!stats || (!hasPeak && stats.modeAmount === null) ? (
-        <p className="mt-2 text-sm font-medium text-ink-secondary leading-relaxed">
+        <p className="mt-2 text-sm font-medium text-ink/50 leading-relaxed">
           Sem dados suficientes ainda. O padrão aparece após as primeiras doações.
         </p>
       ) : (
         <div className="mt-2 flex flex-col gap-2">
           {hasPeak && (
-            <p className="text-[13px] font-medium text-ink-secondary leading-relaxed">
+            <p className="text-[13px] font-medium text-ink/50 leading-relaxed">
               Seu pico de doações nos últimos 30 dias foi{" "}
-              <strong className="font-bold text-ink-heading">
+              <strong className="font-bold text-ink">
                 {day}
                 {date !== null ? ` (${date})` : ""}, por volta {hourPrep}{" "}
                 {hour}
@@ -48,9 +48,9 @@ export function InsightsCard({ stats }: InsightsCardProps) {
             </p>
           )}
           {stats.modeAmount !== null && (
-            <p className="text-[13px] font-medium text-ink-secondary leading-relaxed">
+            <p className="text-[13px] font-medium text-ink/50 leading-relaxed">
               O valor mais frequente foi{" "}
-              <strong className="font-bold text-ink-heading">
+              <strong className="font-bold text-ink">
                 {formatBRLReais(stats.modeAmount)}
               </strong>
               {". "}

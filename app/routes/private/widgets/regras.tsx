@@ -12,11 +12,12 @@ import { ModerationSection } from "~/components/widgets/ModerationSection";
 import { useFetcherFeedback } from "~/hooks/useFetcherFeedback";
 import { donationSettingsSchema } from "~/validators/donation-settings-validator";
 import { getAuthToken } from "~/util/session.server";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/regras";
 
 export function meta() {
   return [
-    { title: "Regras — Integrações — LinkPix" },
+    { title: pageTitle("Regras") },
     {
       name: "description",
       content: "Defina valores mínimos, mensagem e moderação das doações",
@@ -123,7 +124,7 @@ export default function DonationSettingsPage() {
         onDirtyChange={() => setDirty(true)}
       />
 
-      <div aria-hidden="true" className="my-8 border-t border-line" />
+      <div aria-hidden="true" className="my-8 border-t border-ink/10" />
 
       <ModerationSection
         settings={settings}
@@ -132,10 +133,10 @@ export default function DonationSettingsPage() {
         onDirtyChange={() => setDirty(true)}
       />
 
-        <div className="mt-2 flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-2 flex flex-col gap-2 border-t border-ink/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <p
             aria-live="polite"
-            className={`text-xs font-semibold ${dirty ? "text-ink-secondary" : "invisible"}`}
+            className={`text-xs font-semibold ${dirty ? "text-ink/50" : "invisible"}`}
           >
             Alterações não salvas
           </p>

@@ -4,11 +4,12 @@ import { useForm } from "react-hook-form";
 import { Link, redirect, useNavigation, useSubmit } from "react-router";
 import { z } from "zod";
 import { authApi } from "~/api/modules/auth";
-import { AuthShell } from "~/components/auth/AuthShell";
+import { AuthModal } from "~/components/auth/AuthModal";
 import { PasswordField } from "~/components/auth/PasswordField";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { FormField } from "~/components/ui/FormField";
 import { SubmitButton } from "~/components/ui/SubmitButton";
+import { LINK_INK_CLASS } from "~/components/ui/classes";
 import { useActionError } from "~/hooks/useActionError";
 import { formatCpf } from "~/util/cpf";
 import {
@@ -18,10 +19,11 @@ import {
 } from "~/validators/auth-validator";
 import { getPasswordStrength } from "~/validators/password";
 import { createAuthCookie } from "~/util/session.server";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/register-complete";
 
 export function meta({}: Route.MetaArgs) {
-  return [{ title: "Finalize seu cadastro — LinkPix" }];
+  return [{ title: pageTitle("Finalize seu cadastro") }];
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -189,18 +191,14 @@ export default function RegisterComplete({
   const emailConfirmationError = apiError?.includes("Confirme seu e-mail");
 
   return (
-    <AuthShell
-      eyebrow="Criar conta"
+    <AuthModal
       title="Finalize seu cadastro"
       lede={
         <>
           E-mail confirmado:{" "}
-          <span className="font-semibold text-ink-heading">{loaderData.email}</span>{" "}
+          <span className="font-semibold text-ink">{loaderData.email}</span>{" "}
           ·{" "}
-          <Link
-            to="/auth/register"
-            className="font-semibold text-info hover:text-info-hover underline transition-colors duration-150"
-          >
+          <Link to="/auth/register" className={LINK_INK_CLASS}>
             usar outro e-mail
           </Link>
         </>
@@ -216,12 +214,12 @@ export default function RegisterComplete({
         className="space-y-6"
       >
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-ink-muted">Etapa {step} de 3</p>
+          <p className="text-xs font-semibold text-muted">Etapa {step} de 3</p>
           <div className="flex gap-1.5" aria-hidden="true">
             {[1, 2, 3].map((i) => (
               <span
                 key={i}
-                className={`h-1 flex-1 rounded-full ${i <= step ? "bg-ink-heading" : "bg-line"}`}
+                className={`h-1 flex-1 rounded-full ${i <= step ? "bg-ink" : "bg-ink/10"}`}
               />
             ))}
           </div>
@@ -236,10 +234,7 @@ export default function RegisterComplete({
 
         {emailConfirmationError && (
           <div className="text-center">
-            <Link
-              to="/auth/register"
-              className="text-[13px] font-semibold text-info hover:text-info-hover underline transition-colors duration-150"
-            >
+            <Link to="/auth/register" className={`text-[13px] ${LINK_INK_CLASS}`}>
               Começar novamente
             </Link>
           </div>
@@ -297,7 +292,7 @@ export default function RegisterComplete({
                 disabled={loading}
               />
               {!errors.cpf?.message && (
-                <p className="text-xs font-medium text-ink-muted">
+                <p className="text-xs font-medium text-muted">
                   Usado para liberar seus saques via Pix.
                 </p>
               )}
@@ -311,7 +306,7 @@ export default function RegisterComplete({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="text-[13px] font-semibold text-info hover:text-info-hover transition-colors duration-150"
+                  className={`text-[13px] ${LINK_INK_CLASS}`}
                 >
                   Voltar
                 </button>
@@ -343,12 +338,14 @@ export default function RegisterComplete({
             />
 
             <div className="mt-6 space-y-3">
-              <SubmitButton loading={loading}>Criar conta</SubmitButton>
+              <SubmitButton loading={loading}>
+                Criar conta
+              </SubmitButton>
               <div className="text-center">
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="text-[13px] font-semibold text-info hover:text-info-hover transition-colors duration-150"
+                  className={`text-[13px] ${LINK_INK_CLASS}`}
                 >
                   Voltar
                 </button>
@@ -357,6 +354,6 @@ export default function RegisterComplete({
           </div>
         )}
       </form>
-    </AuthShell>
+    </AuthModal>
   );
 }

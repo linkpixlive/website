@@ -27,24 +27,24 @@ export function RecentDonationRow({ item, token }: RecentDonationRowProps) {
   return (
     <li className="py-3">
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="min-w-0 truncate text-sm font-bold text-ink-heading">
+        <h3 className="min-w-0 truncate text-sm font-semibold text-ink">
           {item.name}
         </h3>
-        <span className="shrink-0 text-sm font-extrabold text-ink-heading">
+        <span className="shrink-0 text-sm font-semibold text-ink">
           {formatBRLReais(item.amount)}
         </span>
       </div>
 
       <div className="mt-0.5 flex items-center gap-2">
         {date && (
-          <span className="text-[11px] font-semibold text-ink-label">{date}</span>
+          <span className="text-[11px] font-semibold text-muted">{date}</span>
         )}
         {item.voiceUrl && isSafeMediaUrl(item.voiceUrl) && (
           <button
             type="button"
             onClick={() => setAudioOpen((v) => !v)}
             aria-expanded={audioOpen}
-            className="inline-flex items-center gap-1 rounded-full bg-card border border-line px-2 py-0.5 text-[11px] font-bold text-ink-secondary hover:text-ink-heading transition-colors duration-150 cursor-pointer outline-none active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/40"
+            className="inline-flex items-center gap-1 rounded-full bg-field px-2 py-0.5 text-[11px] font-semibold text-ink/60 hover:text-ink transition-colors duration-150 cursor-pointer outline-none active:scale-95 focus-visible:ring-2 focus-visible:ring-ink/20"
           >
             <Icon name="play" size={12} strokeWidth={2.3} />
             {audioOpen ? "Ocultar áudio" : "Ouvir áudio"}
@@ -53,7 +53,7 @@ export function RecentDonationRow({ item, token }: RecentDonationRowProps) {
       </div>
 
       {item.message && (
-        <p className="mt-1 truncate text-xs font-medium text-ink-secondary">
+        <p className="mt-1 truncate text-xs font-medium text-ink/50">
           {item.message}
         </p>
       )}

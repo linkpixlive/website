@@ -75,19 +75,19 @@ export function PixKeysModal({
       size="sm"
     >
       <div className="space-y-4">
-        <div className="flex items-start gap-2.5 bg-error/5 border border-error/20 rounded-2xl p-3.5">
+        <div className="flex items-start gap-2.5 bg-error-solid/5 border border-error-solid/20 rounded-2xl p-3.5">
           <Icon
             name="danger-circle"
             size={16}
             strokeWidth={2}
-            className="text-error shrink-0 mt-0.5"
+            className="text-error-solid shrink-0 mt-0.5"
           />
           <div className="min-w-0">
-            <p className="text-[13px] font-semibold text-ink-body leading-snug">
+            <p className="text-[13px] font-semibold text-ink leading-snug">
               Excluir esta chave Pix permanentemente?
             </p>
             {confirmingKey && (
-              <p className="mt-1 text-xs text-ink-secondary font-mono font-medium break-all">
+              <p className="mt-1 text-xs text-ink/50 font-mono font-medium break-all">
                 {confirmingKey.alias
                   ? `${confirmingKey.alias} • ${getPixDisplayName(confirmingKey, true)}`
                   : getPixDisplayName(confirmingKey, true)}

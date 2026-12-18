@@ -35,14 +35,14 @@ export function PaymentStep({
       {paymentFailed ? (
         <ConfirmationShell
           kicker="Pagamento"
-          icon={<Icon name="danger-circle" size={32} strokeWidth={1.9} className="text-error" />}
+          icon={<Icon name="danger-circle" size={32} strokeWidth={1.9} className="text-error-solid" />}
           title="Não conseguimos confirmar o pagamento"
           description="Houve um problema ao processar sua doação. Se você pagou, fale com o streamer — ou gere um novo QR Code para tentar novamente."
         />
       ) : isExpired ? (
         <ConfirmationShell
           kicker="Pagamento"
-          icon={<Icon name="danger-circle" size={32} strokeWidth={1.9} className="text-error" />}
+          icon={<Icon name="danger-circle" size={32} strokeWidth={1.9} className="text-error-solid" />}
           title="QR Code expirado"
           description="O tempo para pagamento acabou. Gere um novo QR Code para concluir sua doação."
         />
@@ -52,14 +52,14 @@ export function PaymentStep({
             Pagamento
           </span>
           {/* QR exige fundo claro fixo para leitura em ambos os temas. */}
-          <div className="inline-block rounded-2xl border border-line bg-white p-4">
+          <div className="inline-block rounded-2xl border border-ink/10 bg-white p-4">
             <QRCodeSVG value={payment.pix} size={180} fgColor="#11151e" bgColor="#ffffff" />
           </div>
 
-          <div className="flex items-center gap-1.5 text-sm font-semibold text-ink-body">
-            <Icon name="clock-circle" size={16} strokeWidth={2} className="text-ink-secondary" />
+          <div className="flex items-center gap-1.5 text-sm font-semibold text-ink/60">
+            <Icon name="clock-circle" size={16} strokeWidth={2} className="text-ink/50" />
             Expira em{" "}
-            <span className="font-bold text-ink-heading tabular-nums">{formatted}</span>
+            <span className="font-bold text-ink tabular-nums">{formatted}</span>
           </div>
 
           <CopyButton
@@ -67,12 +67,12 @@ export function PaymentStep({
             text={payment.pix}
             copiedChildren={
               <>
-                <Icon name="check-circle" size={16} strokeWidth={2.3} className="text-success" />
-                <span className="text-success">Copiado!</span>
+                <Icon name="check-circle" size={16} strokeWidth={2.3} className="text-success-solid" />
+                <span className="text-success-solid">Copiado!</span>
               </>
             }
           >
-            <Icon name="copy" size={16} strokeWidth={1.9} className="text-chrome-icon" />
+            <Icon name="copy" size={16} strokeWidth={1.9} className="text-muted" />
             Copiar código Pix (copia e cola)
           </CopyButton>
         </>

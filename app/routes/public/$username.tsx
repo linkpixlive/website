@@ -1,6 +1,7 @@
 import { useLoaderData, useParams } from "react-router";
 import type { Route } from "./+types/$username";
 import { createDonation, getStreamerByUsername, listVoices } from "~/api/modules/public-donations";
+import { pageTitle } from "~/util/page-title";
 import { normalizeUsername } from "~/util/username";
 import { UnifiedDonationCard } from "~/components/donate/UnifiedDonationCard";
 import { DonationFooter } from "~/components/donate/DonationFooter";
@@ -9,9 +10,11 @@ import type { DonationFormValues } from "~/validators/donation-validator";
 export function meta({ loaderData }: Route.MetaArgs) {
   return [
     {
-      title: loaderData?.streamer
-        ? `Doar para ${loaderData.streamer.name} — LinkPix`
-        : "Página não encontrada — LinkPix",
+      title: pageTitle(
+        loaderData?.streamer
+          ? `Doar para ${loaderData.streamer.name}`
+          : "Página não encontrada",
+      ),
     },
   ];
 }

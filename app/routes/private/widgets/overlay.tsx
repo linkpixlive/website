@@ -9,11 +9,12 @@ import { useFetcherFeedback } from "~/hooks/useFetcherFeedback";
 import type { TtsVoice } from "~/types/donation";
 import { getAuthToken } from "~/util/session.server";
 import { overlaySchema } from "~/validators/overlay-validator";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/overlay";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Overlay — Integrações — LinkPix" },
+    { title: pageTitle("Overlay") },
     {
       name: "description",
       content: "Configure o overlay de alertas da sua transmissão",

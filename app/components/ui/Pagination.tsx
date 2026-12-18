@@ -11,7 +11,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex items-center justify-between gap-4 mt-6 py-3 border-t border-line">
+    <div className="flex items-center justify-between gap-4 mt-6 py-3 border-t border-ink/10">
       <div className="flex-1 flex justify-between sm:hidden">
         <Button
           variant="secondary"
@@ -22,7 +22,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
           <Icon name="alt-arrow-left" size={16} strokeWidth={2} />
           Anterior
         </Button>
-        <span className="text-[13px] font-medium text-ink-secondary self-center">
+        <span className="text-[13px] font-medium text-ink/50 self-center">
           {page} de {totalPages}
         </span>
         <Button
@@ -37,9 +37,9 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
       </div>
       <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
         <div>
-          <p className="text-[13px] font-medium text-ink-secondary">
-            Página <span className="font-bold text-ink-heading">{page}</span> de{" "}
-            <span className="font-bold text-ink-heading">{totalPages}</span>
+          <p className="text-[13px] font-medium text-ink/50">
+            Página <span className="font-bold text-ink">{page}</span> de{" "}
+            <span className="font-bold text-ink">{totalPages}</span>
           </p>
         </div>
         <div className="flex gap-2">

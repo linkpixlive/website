@@ -27,7 +27,7 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
 
     return (
       <div className="flex flex-col gap-1.5 w-full">
-        <label htmlFor={inputId} className="text-[13px] font-medium text-ink-secondary">
+        <label htmlFor={inputId} className="text-[13px] font-medium text-ink/60">
           {label}
         </label>
         <div className="relative flex items-center">
@@ -36,14 +36,14 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
               name={icon}
               size={16}
               strokeWidth={1.9}
-              className="absolute left-4 text-ink-secondary pointer-events-none"
+              className="absolute left-4 pointer-events-none text-ink/40"
             />
           )}
           {showPrefix && (
             <span
               ref={prefixRef}
               aria-hidden="true"
-              className="pointer-events-none absolute left-4 whitespace-nowrap text-sm font-medium text-ink-placeholder/60"
+              className="pointer-events-none absolute left-4 whitespace-nowrap text-sm font-medium text-muted"
             >
               {prefix}
             </span>
@@ -60,15 +60,15 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
                 : style
             }
             className={`
-              w-full bg-card rounded-full py-2.5 text-sm font-medium text-ink-heading placeholder:text-ink-placeholder
-              border transition-colors duration-150 outline-none
+              w-full rounded-full py-2.5 text-sm font-medium transition-colors duration-150 outline-none
+              bg-field text-ink placeholder:text-muted
               ${icon ? "pl-10 pr-4" : ""}
               ${showPrefix ? "pr-4" : ""}
               ${!icon && !showPrefix ? "px-4" : ""}
               ${
                 error
-                  ? "border-error focus:border-error focus:ring-2 focus:ring-error/20"
-                  : "border-line-input focus:border-border-focus focus:ring-2 focus:ring-brand/30"
+                  ? "ring-2 ring-error-solid/30"
+                  : "focus:ring-2 focus:ring-ink/15"
               }
               ${disabled ? "opacity-50 cursor-not-allowed" : ""}
               ${className || ""}

@@ -8,11 +8,12 @@ import { DEFAULT_HISTORY_DAYS } from "~/util/history-filters";
 import { getAuthToken } from "~/util/session.server";
 import { getPageParam } from "~/util/search-params";
 import { requireValidAuth } from "~/util/auth.server";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/queue-popout";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Doações — Ao Vivo — LinkPix" },
+    { title: pageTitle("Doações | Ao vivo") },
     {
       name: "description",
       content: "Acompanhe e gerencie as doações em tempo real",
@@ -54,7 +55,7 @@ export default function QueuePopout() {
 
   return (
     <ToastProvider>
-      <div className="min-h-screen bg-canvas text-text-primary">
+      <div className="min-h-screen bg-canvas text-ink">
         <div className="mx-auto w-full max-w-7xl p-4 sm:p-6">
           <DonationsView loaderData={data} liveEnabled />
         </div>

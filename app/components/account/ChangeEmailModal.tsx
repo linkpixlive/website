@@ -124,10 +124,10 @@ export function ChangeEmailModal({
             <AlertMessage variant="error" message={confirmError} />
           )}
 
-          <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-label">
+          <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
             Etapa 2 de 2 · confirmação
           </p>
-          <p className="text-[13px] font-medium leading-relaxed text-ink-secondary">
+          <p className="text-[13px] font-medium leading-relaxed text-ink/50">
             Enviamos um código de 6 dígitos para o novo endereço. Informe o
             código para concluir a alteração.
           </p>
@@ -159,15 +159,15 @@ export function ChangeEmailModal({
           <AlertMessage variant="error" message={requestError} />
         )}
 
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-label">
+        <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
           Etapa 1 de 2 · provas
         </p>
         {currentEmail && (
-          <div className="rounded-2xl bg-wash px-4 py-3">
+          <div className="rounded-2xl bg-ink/5 px-4 py-3">
             <span className={`block ${SECTION_HEADING_CLASS}`}>
               E-mail atual
             </span>
-            <p className="mt-0.5 text-[13px] font-semibold text-ink-body">
+            <p className="mt-0.5 text-[13px] font-semibold text-ink/60">
               {currentEmail}
             </p>
           </div>
@@ -203,7 +203,7 @@ export function ChangeEmailModal({
           />
         )}
 
-        <p className="text-xs font-medium leading-relaxed text-ink-muted">
+        <p className="text-xs font-medium leading-relaxed text-muted">
           Enviaremos um código de verificação para o novo endereço e todas as
           outras sessões serão encerradas.
         </p>

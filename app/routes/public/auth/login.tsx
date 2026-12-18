@@ -5,11 +5,12 @@ import {
   authApi,
   type Login2faPayload,
 } from "~/api/modules/auth";
-import { AuthShell } from "~/components/auth/AuthShell";
+import { AuthModal } from "~/components/auth/AuthModal";
 import { LoginForm } from "~/components/auth/LoginForm";
 import { TotpChallenge } from "~/components/auth/TotpChallenge";
 import { createAuthCookie, getAuthToken } from "~/util/session.server";
 import { loginSchema } from "~/validators/auth-validator";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/login";
 
 export function loader({ request }: Route.LoaderArgs) {
@@ -18,7 +19,7 @@ export function loader({ request }: Route.LoaderArgs) {
 }
 
 export function meta({}: Route.MetaArgs) {
-  return [{ title: "Entrar — LinkPix" }];
+  return [{ title: pageTitle("Entrar") }];
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -116,13 +117,12 @@ export default function Login({ actionData }: Route.ComponentProps) {
 
   if (step === "totp" && nonce && credentials) {
     return (
-      <AuthShell
-        eyebrow="Segurança"
+      <AuthModal
         title="Digite o código"
         lede={
           <>
             Código de 6 dígitos do seu app autenticador para{" "}
-            <span className="font-semibold text-ink-heading">{credentials.email}</span>.
+            <span className="font-semibold text-ink">{credentials.email}</span>.
           </>
         }
       >
@@ -134,16 +134,14 @@ export default function Login({ actionData }: Route.ComponentProps) {
           onClearError={() => setApiError(null)}
           onBack={handleBack}
         />
-      </AuthShell>
+      </AuthModal>
     );
   }
 
   return (
-    <AuthShell
-      eyebrow="Entrar"
+    <AuthModal
       title="Bem-vindo de volta"
       lede="Entre para ver seu saldo e seus alertas."
-      aside={{ to: "/auth/register", label: "Criar conta" }}
     >
       <LoginForm
         loading={loading}
@@ -151,6 +149,6 @@ export default function Login({ actionData }: Route.ComponentProps) {
         onClearError={() => setApiError(null)}
         onSubmit={onSubmit}
       />
-    </AuthShell>
+    </AuthModal>
   );
 }

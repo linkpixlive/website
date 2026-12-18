@@ -37,14 +37,14 @@ export function VoiceOptionAvatar({
         alt=""
         aria-hidden="true"
         onError={() => setFailed(true)}
-        className={`${box} object-cover border border-line shrink-0`}
+        className={`${box} object-cover border border-ink/10 shrink-0`}
       />
     );
   }
 
   return (
-    <span className={`flex items-center justify-center ${box} bg-wash shrink-0`}>
-      <Icon name="tuning" size={icon} strokeWidth={1.9} className="text-ink-secondary" />
+    <span className={`flex items-center justify-center ${box} bg-ink/5 shrink-0`}>
+      <Icon name="tuning" size={icon} strokeWidth={1.9} className="text-ink/50" />
     </span>
   );
 }
@@ -82,21 +82,21 @@ export function VoicePickerModal({
               className={`
                 relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 outline-none cursor-pointer
                 transition-colors duration-150
-                hover:bg-wash focus-visible:ring-2 focus-visible:ring-brand/40
-                ${selected ? "bg-wash" : ""}
+                hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-ink/20
+                ${selected ? "bg-ink/5" : ""}
               `}
             >
               <VoiceOptionAvatar imageUrl={option.imageUrl} size="md" />
               <span className="flex-1 min-w-0">
                 <span
                   className={`block truncate text-[13px] ${
-                    selected ? "font-bold text-ink-heading" : "font-semibold text-ink-body"
+                    selected ? "font-bold text-ink" : "font-semibold text-ink/60"
                   }`}
                 >
                   {option.label}
                 </span>
                 {option.tag && (
-                  <span className="block truncate text-xs font-medium text-ink-muted">
+                  <span className="block truncate text-xs font-medium text-muted">
                     {option.tag}
                   </span>
                 )}
@@ -105,7 +105,7 @@ export function VoicePickerModal({
                 <VoiceSampleButton src={option.sampleUrl} voiceName={option.label} />
               )}
               {selected && (
-                <span className="shrink-0 h-4 w-4 text-yellow-ink" aria-hidden="true">
+                <span className="shrink-0 h-4 w-4 text-ink" aria-hidden="true">
                   <Icon name="check-circle" size={16} strokeWidth={2.3} />
                 </span>
               )}

@@ -33,7 +33,18 @@ import {
   MAX_WITHDRAWAL_AMOUNT,
   pixKeySchema,
 } from "~/validators/wallet-validator";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/wallet";
+
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: pageTitle("Carteira") },
+    {
+      name: "description",
+      content: "Saldo, chaves Pix e histórico de saques",
+    },
+  ];
+}
 
 type ServerReceipt = {
   amount: number;
@@ -324,16 +335,16 @@ export default function WalletPage() {
         />
       </div>
 
-        <section aria-label="Extrato de saques" className="mt-8 border-t border-line pt-6">
+        <section aria-label="Extrato de saques" className="mt-8 border-t border-ink/10 pt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-base font-bold text-ink-heading">
+            <h2 className="text-base font-semibold text-ink">
               Extrato de saques{" "}
-              <span className="ml-1 rounded-full bg-wash px-2 py-0.5 text-[11px] font-extrabold text-ink-secondary">
+              <span className="ml-1 rounded-full bg-ink/5 px-2 py-0.5 text-[11px] font-extrabold text-muted">
                 {withdrawals.meta.total}
               </span>
             </h2>
             <div className="flex items-center gap-1.5">
-              <span className="text-[12px] font-semibold text-ink-secondary">
+              <span className="text-[12px] font-semibold text-ink/50">
                 {showFullKeys ? "Ocultar chaves" : "Revelar chaves"}
               </span>
               <EyeToggleButton

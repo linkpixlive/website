@@ -17,6 +17,7 @@ import {
   deactivateAccountSchema,
   setup2faSchema,
 } from "~/validators/account-validator";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/conta";
 
 const FALLBACK_SETTINGS: AccountSettings = {
@@ -30,7 +31,7 @@ const FALLBACK_SETTINGS: AccountSettings = {
 
 export function meta() {
   return [
-    { title: "Conta — LinkPix" },
+    { title: pageTitle("Conta") },
     {
       name: "description",
       content: "Senha, e-mail e segunda camada — o cofre da sua operação.",

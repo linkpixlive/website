@@ -16,12 +16,12 @@ export function Switch({ checked, onChange, disabled, label }: SwitchProps) {
       aria-label={label}
       className={`
         relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-150 cursor-pointer outline-none shrink-0 active:scale-95
-        focus-visible:ring-2 focus-visible:ring-brand/40 disabled:opacity-50 disabled:cursor-not-allowed
-        ${checked ? "bg-brand-button" : "bg-line"}
+        focus-visible:ring-2 focus-visible:ring-ink/20 disabled:opacity-50 disabled:cursor-not-allowed
+        ${checked ? "bg-ink" : "bg-ink/15"}
       `}
     >
       <BaseSwitch.Thumb
-        className={`inline-block h-4 w-4 rounded-full bg-white shadow-2xs transition-transform duration-150 ${
+        className={`inline-block h-4 w-4 rounded-full bg-canvas shadow-2xs transition-transform duration-150 ${
           checked ? "translate-x-6" : "translate-x-1"
         }`}
       />
@@ -49,10 +49,10 @@ export function ToggleRow({
   return (
     <div className="flex items-center gap-3 rounded-xl py-2.5">
       <span className="flex-1 min-w-0">
-        <span className="block text-[13px] font-semibold text-ink-body leading-tight">
+        <span className="block text-[13px] font-semibold text-ink/60 leading-tight">
           {label}
         </span>
-        <span className="block text-xs font-medium text-ink-muted mt-0.5">
+        <span className="block text-xs font-medium text-muted mt-0.5">
           {description}
         </span>
       </span>

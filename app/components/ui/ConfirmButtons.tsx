@@ -21,7 +21,7 @@ export function ConfirmButtons({
         type={onConfirm ? "button" : "submit"}
         onClick={onConfirm}
         disabled={loading}
-        className="w-full px-3 py-2.5 rounded-full bg-error-solid text-white text-[11px] font-bold hover:bg-error-solid-hover active:scale-[0.98] transition-all duration-150 cursor-pointer outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full px-3 py-2.5 rounded-full bg-error-fill text-white text-[11px] font-bold hover:bg-error-fill-hover active:scale-[0.98] transition-all duration-150 cursor-pointer outline-none disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {loading && loadingLabel ? loadingLabel : confirmLabel}
       </button>
@@ -29,7 +29,7 @@ export function ConfirmButtons({
         type="button"
         onClick={onCancel}
         disabled={loading}
-        className="w-full px-3 py-2.5 rounded-full bg-wash text-[11px] font-bold text-ink-body hover:bg-wash-hover active:scale-[0.98] transition-all duration-150 cursor-pointer outline-none disabled:opacity-60"
+        className="w-full px-3 py-2.5 rounded-full bg-ink/5 text-[11px] font-bold text-ink/60 hover:bg-ink/10 active:scale-[0.98] transition-all duration-150 cursor-pointer outline-none disabled:opacity-60"
       >
         {cancelLabel}
       </button>

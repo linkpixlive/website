@@ -2,12 +2,13 @@ import { Outlet, useLocation } from "react-router";
 import { Icon } from "~/components/ui/Icon";
 import { RouteErrorState } from "~/components/ui/ErrorState";
 import { useTheme } from "~/contexts/useTheme";
+import { isLightOnlyRoute } from "~/contexts/ThemeProvider";
 import { roundButtonClasses } from "~/components/ui/header-styles";
 
 export default function PublicLayoutRoute() {
   const { theme, toggleTheme } = useTheme();
   const { pathname } = useLocation();
-  const showThemeToggle = pathname !== "/";
+  const showThemeToggle = !isLightOnlyRoute(pathname);
 
   return (
     <div className="min-h-dvh flex flex-col relative">

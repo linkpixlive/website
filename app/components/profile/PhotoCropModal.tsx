@@ -67,7 +67,7 @@ export function PhotoCropModal({
         />
       )}
 
-      <div className="relative h-72 w-full overflow-hidden rounded-2xl bg-shell sm:h-80">
+      <div className="relative h-72 w-full overflow-hidden rounded-2xl bg-rail sm:h-80">
         <Cropper
           image={imageSrc}
           crop={crop}
@@ -86,7 +86,7 @@ export function PhotoCropModal({
       </div>
 
       <div className="mt-4 flex items-center gap-3">
-        <span className="text-xs font-bold text-ink-secondary shrink-0">
+        <span className="text-xs font-bold text-ink/50 shrink-0">
           Zoom
         </span>
         <input
@@ -98,14 +98,14 @@ export function PhotoCropModal({
           disabled={busy}
           aria-label="Zoom da foto"
           onChange={(e) => setZoom(Number(e.target.value))}
-          className="w-full accent-[var(--color-brand)]"
+          className="w-full accent-[var(--color-ink)]"
         />
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-2">
         <Button
           type="button"
-          variant="ghost"
+          variant="secondary"
           size="sm"
           disabled={busy}
           onClick={onChooseAnother}

@@ -1,128 +1,46 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@font-face {
-  font-family: "Satoshi";
-  src: url("./fonts/Satoshi-Variable.woff2") format("woff2-variations");
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Pesos estáticos: cada face declara o peso exato; sem faces sintéticas. */
-@font-face {
-  font-family: "GT Maru";
-  src: url("./fonts/GTMaruRegular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "GT Maru";
-  src: url("./fonts/GTMaruMedium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "GT Maru";
-  src: url("./fonts/GTMaruBold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "GT Maru";
-  src: url("./fonts/GTMaruBlack.ttf") format("truetype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 @theme {
-  /* ── Tokens do layout.md (extraídos do protótipo /novo) ────────────
-     Marca azul (#AEC6E8) em ativos/identidade; amarelo (#F5D85D) só no
-     CTA primário e no badge pendente. Creme #FBF8EF no canvas e nos
-     preenchimentos aninhados. */
-  --color-background: #111111; /* shell */
-  --color-surface: #111111; /* inset dark */
-  --color-surface-hover: #242424; /* ~white/5 solid on inset */
-  --color-border: #2a2a2a; /* ~white/10 solid on dark */
-  --color-border-focus: #aec6e8;
-
-  --color-primary: #f5d85d;
-  --color-primary-hover: #eac93f;
-  --color-primary-active: #d9b62e;
-  --color-primary-disabled: #e8e4db;
-
-  --color-secondary: #fbf8ef; /* == wash */
-
-  --color-text-heading: #ffffff;
-  --color-text-primary: #8f887c;
-  --color-text-secondary: #8f887c;
-  --color-text-muted: #8f887c;
-
-  --color-success: #4c5e27;
-  --color-success-hover: #3b4a1e;
-  --color-success-solid: #4c5e27; /* preenchimento sólido, texto branco */
-  --color-success-solid-hover: #3b4a1e;
-  --color-info: #2b4b7a;
-  --color-info-hover: #1f3a5f;
-  --color-warning: #d9a400;
-  --color-error: #a02a2a;
-  --color-error-hover: #7a1f1f;
-  --color-error-solid: #a02a2a; /* preenchimento sólido, texto branco */
-  --color-error-solid-hover: #7a1f1f;
-
-  /* ── Shell (dark chrome, igual nos dois temas) ───────────────────── */
-  --color-shell: #111111;
-  --color-inset-dark: #111111;
-  --color-media-void: #1e232d;
-  --color-inverse: #111111;
-  --color-inverse-hover: #000000;
-  --color-on-inverse: #fbf8ef; /* texto no botão escuro */
-  --color-hero: #111111; /* cartão-escuro de destaque (igual nos temas) */
-  --color-on-hero: #fbf8ef; /* texto sobre o hero — fixo nos temas */
-
-  /* ── Canvas (superfícies creme) ──────────────────────────────────── */
-  --color-canvas: #fbf8ef;
+  /* ── Superfícies ─────────────────────────────────────────────────── */
+  --color-canvas: #fcfcfc;
   --color-card: #ffffff;
-  --color-wash: #fbf8ef;
-  --color-tile: #fbf8ef;
+  --color-surface: #f1f1f1;
+  --color-field: #f5f5f5;
 
-  /* ── Marca azul (ativos/identidade) + amarelo (só CTA/pendente) ──── */
-  --color-brand: #aec6e8;
-  --color-brand-button: #f5d85d;
-  --color-brand-hover: #eac93f;
-  --color-yellow-ink: #d9a400;
-  --color-yellow-wash: #f5d85d;
-  --color-on-brand: #111111; /* texto sobre azul/amarelo — fixo nos temas */
-  --color-pending: #f5d85d; /* badge pendente, igual nos dois temas */
-  --color-on-pending: #111111;
+  /* ── Tinta ───────────────────────────────────────────────────────── */
+  --color-ink: #111216;
+  --color-muted: #a4a4a5;
 
-  /* ── Ink scale ───────────────────────────────────────────────────── */
-  --color-ink-heading: #111111;
-  --color-ink-body: #6b6558;
-  --color-ink-body-strong: #111111;
-  --color-ink-secondary: #6b6558;
-  --color-ink-muted: #8f887c;
-  --color-ink-label: #8f887c;
-  --color-ink-placeholder: #8f887c;
-  --color-chrome-icon: #6b6558;
+  /* ── Superfícies fixas e sólidos de ação ─────────────────────────── */
+  --color-rail: #111216;
+  --color-inverse: #111216;
+  --color-on-inverse: #ffffff;
+  --color-on-light: #111216;
 
-  /* ── Hairlines ───────────────────────────────────────────────────── */
-  --color-line: #e8e4db;
-  --color-line-input: #9a8b6f; /* borda de controle: ≥3:1 no branco (WCAG 1.4.11) */
-  --color-danger-wash: #fad9d9; /* hover da linha destrutiva no menu */
-  --color-wash-hover: #eee7d4; /* um passo para dentro da superfície */
+  /* ── Semânticas ──────────────────────────────────────────────────── */
+  --color-info: #007aff;
+  --color-highlight: #fed130;
+  --color-success-solid: #4c5e27;
+  --color-error-solid: #a02a2a;
+  --color-success-fill: #4c5e27;
+  --color-success-fill-hover: #3b4a1e;
+  --color-error-fill: #a02a2a;
+  --color-error-fill-hover: #7a1f1f;
+
+  /* ── Layout ──────────────────────────────────────────────────────── */
+  --spacing-header: 81px;
+  --spacing-section: 160px;
+  --container-page: 1248px;
+
+  /* ── Shadows ─────────────────────────────────────────────────────── */
+  --shadow-pop: 0 16px 40px rgb(0 0 0 / 0.12);
+  --shadow-modal: 0 24px 60px rgb(0 0 0 / 0.18);
 
   /* ── Typography ──────────────────────────────────────────────────── */
-  --font-sans: "Satoshi", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "GT Maru", "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 
   /* ── Motion (short, ease-out) ────────────────────────────────────── */
   --animate-fade-in: fade-in 0.2s ease-out;
@@ -134,6 +52,8 @@
   --animate-confirmed-pop: confirmed-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-confirmed-ring: confirmed-ring 0.9s ease-out 0.05s both;
   --animate-audio-play: audio-play 4s linear;
+  --animate-echo-out: echo-out 5s ease-in forwards;
+  --animate-equalizer: equalizer 0.9s ease-in-out infinite;
 
   @keyframes fade-in {
     from {
@@ -152,6 +72,22 @@
     to {
       opacity: 1;
       transform: scale(1);
+    }
+  }
+
+  @keyframes echo-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes equalizer {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
     }
   }
 
@@ -229,64 +165,238 @@
 }
 
 /* ── Dark theme ────────────────────────────────────────────────────────
-    Mesmos princípios do /novo, sem inversão mecânica: o canvas funde no
-    marrom-escuro (#1D1913), cards sobem para #292420 e o rail segue #111111
-    nos dois temas. Utilities resolvem var(--color-*) em runtime, então a
-    troca desses tokens re-tema o app inteiro sem variantes dark:. */
+   Só os tokens que invertem mudam. Superfícies sólidas (rail, fills
+   semânticos, chips claros) ficam fixas para manter o contraste. */
 
 .dark {
   color-scheme: dark;
 
-  /* Legacy token names */
-  --color-secondary: #1d1913;
-  --color-text-muted: #8c8271;
+  --color-canvas: #0c0d10;
+  --color-card: #141519;
+  --color-surface: #1a1b1f;
+  --color-field: #1e1f24;
 
-  /* Canvas (creme → superfícies escuras) */
-  --color-canvas: #1d1913;
-  --color-card: #292420;
-  --color-wash: #1d1913;
-  --color-tile: #1d1913;
+  --color-ink: #f3f3f4;
+  --color-muted: #8d8e93;
 
-  /* Ações escuras viram claras no botão primário escuro */
-  --color-inverse: #f6f5ee;
-  --color-inverse-hover: #ffffff;
-  --color-on-inverse: #111111;
+  --color-rail: #08090b;
+  --color-inverse: #f3f3f4;
+  --color-on-inverse: #111216;
 
-  /* Inset escuro aprofunda no dark */
-  --color-inset-dark: #0c0a07;
+  --color-info: #5aa7ff;
+  --color-success-solid: #a9c47a;
+  --color-error-solid: #e79a9a;
+}
 
-  /* Hero de destaque aprofunda junto */
-  --color-hero: #0c0a07;
+/* Fundo escuro atrás do main arredondado: o footer fixo aparece no scroll.
+   A mesma textura do footer vai no fundo para não criar emenda de tom no
+   arredondamento (o canto revela o body, o resto revela o footer). */
+/* Altura do footer fixo da landing, compartilhada com a margem da main. */
+:root {
+  --landing-footer-height: min(720px, 100dvh);
+}
 
-  /* Ink scale vira clara */
-  --color-ink-heading: #f6f5ee;
-  --color-ink-body: #b7ab97;
-  --color-ink-body-strong: #f6f5ee;
-  --color-ink-secondary: #b7ab97;
-  --color-ink-muted: #8c8271;
-  --color-ink-label: #8c8271;
-  --color-ink-placeholder: #8c8271;
-  --color-chrome-icon: #b7ab97;
+@media (min-width: 48rem) {
+  :root {
+    --landing-footer-height: min(420px, 100dvh);
+  }
+}
 
-  /* Semânticas (texto/preenchimento suave; sólidos não mudam) */
-  --color-success: #c2d197;
-  --color-success-hover: #a4b56c;
-  --color-info: #aec6e8;
-  --color-info-hover: #d3e2f7;
-  --color-warning: #f5d85d;
-  --color-error: #f0a6a6;
-  --color-error-hover: #f0a6a6;
-  --color-yellow-wash: #f5d85d;
-  --color-yellow-ink: #f5d85d;
+body:has(.landing-root),
+html:has(.landing-root) {
+  background-color: var(--color-ink);
+}
 
-  /* Hairlines viram sussurros quentes */
-  --color-line: #3b342a;
-  --color-line-input: #8c8271; /* == ink-muted: ≥3:1 no card */
-  --color-danger-wash: #472425;
-  --color-wash-hover: #2e2820;
+body:has(.landing-root),
+.landing-footer,
+.landing-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
+}
 
-  /* Preenchimento primário desabilitado apaga no card escuro */
-  --color-primary-disabled: #3b342a;
+/* Assets decorativos da landing não devem ser selecionáveis/arrastáveis. */
+.landing-root img,
+.landing-root svg {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Reveal no scroll: escondido por padrão, `useScrollReveal` marca `is-revealed`.
+   Sem JS, o <noscript> da landing anula o estado oculto. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Entrada do header da landing em cascata no load (delays inline). */
+@keyframes landing-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.landing-enter {
+  animation: landing-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-enter {
+    animation: none;
+  }
+}
+
+/* Dropdown do menu mobile: cresce em altura (0fr -> 1fr) ao abrir. */
+@keyframes landing-menu-in {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+.landing-menu-in {
+  animation: landing-menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-menu-in {
+    animation: none;
+  }
+}
+
+.landing-hero-gradient {
+  background-color: #f3e7f5;
+  background-image:
+    radial-gradient(50% 65% at 20% 15%, #e3b8ee 0%, transparent 65%),
+    radial-gradient(55% 70% at 85% 20%, #c3c6f8 0%, transparent 65%),
+    radial-gradient(55% 65% at 10% 90%, #fbe7d2 0%, transparent 65%),
+    radial-gradient(55% 65% at 80% 85%, #d9f2ea 0%, transparent 65%);
+  background-size: 200% 200%;
+  animation: landing-hero-gradient-shift 20s ease-in-out infinite;
+}
+
+/* Mobile: container 16:9 com imagem quase quadrada; gradiente vertical. */
+@media (max-width: 639px) {
+  .landing-hero-gradient {
+    background-image:
+      radial-gradient(75% 45% at 50% 5%, #e3b8ee 0%, transparent 65%),
+      radial-gradient(70% 40% at 15% 55%, #c3c6f8 0%, transparent 65%),
+      radial-gradient(70% 40% at 85% 45%, #d9f2ea 0%, transparent 65%),
+      radial-gradient(75% 45% at 50% 95%, #fbe7d2 0%, transparent 65%);
+    background-size: 200% 260%;
+    animation-name: landing-hero-gradient-shift-vertical;
+  }
+}
+
+@keyframes landing-hero-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  16% {
+    background-position: 38% 82%;
+  }
+  33% {
+    background-position: 82% 28%;
+  }
+  49% {
+    background-position: 18% 12%;
+  }
+  66% {
+    background-position: 92% 68%;
+  }
+  83% {
+    background-position: 42% 92%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes landing-hero-gradient-shift-vertical {
+  0% {
+    background-position: 50% 0%;
+  }
+  20% {
+    background-position: 78% 34%;
+  }
+  40% {
+    background-position: 22% 56%;
+  }
+  60% {
+    background-position: 82% 78%;
+  }
+  80% {
+    background-position: 30% 92%;
+  }
+  100% {
+    background-position: 50% 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero-gradient {
+    animation: none;
+  }
+}
+
+html:has(.landing-root) {
+  scroll-behavior: smooth;
+  /* âncoras do header param abaixo do header fixo, com respiro */
+  scroll-padding-top: calc(var(--spacing-header) + 32px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing-root) {
+    scroll-behavior: auto;
+  }
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+}
+
+details[open]::details-content {
+  block-size: auto;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    transition:
+      block-size 0.3s ease,
+      content-visibility 0.35s allow-discrete;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
+  }
 }
 
 html {
@@ -294,7 +404,7 @@ html {
 }
 
 body {
-  @apply bg-canvas text-ink-body font-sans antialiased;
+  @apply bg-canvas text-ink font-sans antialiased;
 }
 
 ::selection {
@@ -330,9 +440,8 @@ body {
   }
 }
 
-/* ── Range slider com preenchimento primário ─────────────────────────
-   A parte consumida usa --color-brand-button; o restante, --color-wash.
-   Tokens resolvem em runtime, então acompanha light/dark sem variantes. */
+/* ── Range slider com preenchimento de tinta ─────────────────────────
+   A parte consumida usa --color-ink; o restante, --color-ink/10. */
 
 .slider-primary {
   -webkit-appearance: none;
@@ -349,9 +458,9 @@ body {
   border-radius: 9999px;
   background: linear-gradient(
     to right,
-    var(--color-brand-button) 0%,
-    var(--color-brand-button) var(--slider-fill, 50%),
-    var(--color-wash-hover) var(--slider-fill, 50%)
+    var(--color-ink) 0%,
+    var(--color-ink) var(--slider-fill, 50%),
+    color-mix(in oklab, var(--color-ink) 10%, transparent) var(--slider-fill, 50%)
   );
 }
 
@@ -362,30 +471,30 @@ body {
   width: 16px;
   margin-top: -5px;
   border-radius: 9999px;
-  background: #ffffff;
-  border: 1px solid var(--color-line-input);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  background: var(--color-card);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 20%, transparent);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 12%, transparent);
 }
 
 .slider-primary::-moz-range-track {
   height: 6px;
   border-radius: 9999px;
-  background: var(--color-wash-hover);
+  background: color-mix(in oklab, var(--color-ink) 10%, transparent);
 }
 
 .slider-primary::-moz-range-progress {
   height: 6px;
   border-radius: 9999px;
-  background: var(--color-brand-button);
+  background: var(--color-ink);
 }
 
 .slider-primary::-moz-range-thumb {
   height: 14px;
   width: 14px;
   border-radius: 9999px;
-  background: #ffffff;
-  border: 1px solid var(--color-line-input);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  background: var(--color-card);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 20%, transparent);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 12%, transparent);
 }
 
 .slider-primary:disabled {
@@ -394,11 +503,11 @@ body {
 }
 
 .slider-primary:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px rgb(245 216 93 / 0.35);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-ink) 15%, transparent);
 }
 
 .slider-primary:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 4px rgb(245 216 93 / 0.35);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-ink) 15%, transparent);
 }
 
 /* ── Dense-panel scrollbars ─────────────────────────────────────────── */
@@ -414,17 +523,17 @@ body {
     background: transparent;
   }
   &::-webkit-scrollbar-thumb {
-    background: #e8e4db;
+    background: #e5e5e5;
     border-radius: 9999px;
   }
   &::-webkit-scrollbar-thumb:hover {
-    background: #d6cdb5;
+    background: #cfcfcf;
   }
 
   .dark &::-webkit-scrollbar-thumb {
-    background: #3b342a;
+    background: #2a2b30;
   }
   .dark &::-webkit-scrollbar-thumb:hover {
-    background: #4a4234;
+    background: #3a3b40;
   }
 }

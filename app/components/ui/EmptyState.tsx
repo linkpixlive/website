@@ -9,11 +9,11 @@ interface EmptyStateProps {
 export function EmptyState({ title, description, className }: EmptyStateProps) {
   return (
     <div className={cn("py-10 text-center", className)}>
-      <h3 className="text-lg font-extrabold tracking-tight text-ink-heading">
+      <h3 className="text-lg font-extrabold tracking-tight text-ink">
         {title}
       </h3>
       {description && (
-        <p className="mx-auto mt-1 max-w-xs text-sm font-medium leading-relaxed text-ink-secondary">
+        <p className="mx-auto mt-1 max-w-xs text-sm font-medium leading-relaxed text-ink/50">
           {description}
         </p>
       )}

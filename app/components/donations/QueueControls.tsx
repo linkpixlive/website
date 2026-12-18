@@ -31,7 +31,7 @@ export function QueueControls({
             type="button"
             onClick={onSkip}
             disabled={skipLoading}
-            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-card px-3 text-xs font-bold text-ink-secondary transition-colors outline-none hover:bg-tile hover:text-ink-heading focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-ink/10 bg-card px-3 text-xs font-bold text-ink/50 transition-colors outline-none hover:bg-ink/5 hover:text-ink focus-visible:ring-2 focus-visible:ring-ink/20 disabled:cursor-wait disabled:opacity-60"
           >
             <Icon name="skip-next" size={16} strokeWidth={2} />
             {skipLoading ? "Pulando…" : "Pular"}
@@ -41,7 +41,7 @@ export function QueueControls({
             type="button"
             onClick={onClear}
             disabled={clearLoading}
-            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-card px-3 text-xs font-bold text-error/80 transition-colors outline-none hover:bg-danger-wash/40 hover:text-error focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-ink/10 bg-card px-3 text-xs font-bold text-error-solid/80 transition-colors outline-none hover:bg-error-solid/10 hover:text-error-solid focus-visible:ring-2 focus-visible:ring-ink/20 disabled:cursor-wait disabled:opacity-60"
           >
             <Icon name="trash-bin-minimalistic" size={16} strokeWidth={2} />
             {clearLoading ? "Limpando…" : "Limpar"}

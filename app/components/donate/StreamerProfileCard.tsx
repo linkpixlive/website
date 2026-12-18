@@ -16,15 +16,15 @@ function StreamerProfileCard({ profile, className }: StreamerProfileCardProps) {
           <img
             src={profile.profileImageUrl}
             alt={`Foto de ${profile.name}`}
-            className="size-[56px] rounded-full object-cover border-2 border-line"
+            className="size-[56px] rounded-full object-cover border-2 border-ink/10"
           />
         ) : (
-          <span className="size-[56px] rounded-full object-cover border-2 border-line bg-media-void flex items-center justify-center overflow-hidden">
-            <Icon name="user" size={28} strokeWidth={1.9} className="text-white" />
+          <span className="size-[56px] rounded-full object-cover border-2 border-ink/10 bg-inverse flex items-center justify-center overflow-hidden">
+            <Icon name="user" size={28} strokeWidth={1.9} className="text-on-inverse" />
           </span>
         )}
         {profile.overlayActive && (
-          <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-solid text-white text-[10px] font-extrabold uppercase tracking-wide whitespace-nowrap">
+          <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-fill text-white text-[10px] font-extrabold uppercase tracking-wide whitespace-nowrap">
             <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
             Ao vivo
           </span>
@@ -33,7 +33,7 @@ function StreamerProfileCard({ profile, className }: StreamerProfileCardProps) {
 
       <div className="flex flex-col items-start gap-0.5 min-w-0">
         <div className="flex items-center gap-1.5 min-w-0">
-          <h1 className="text-base font-extrabold tracking-tight text-ink-heading truncate">
+          <h1 className="text-base font-extrabold tracking-tight text-ink truncate">
             {profile.name}
           </h1>
           {profile.verified && (
@@ -47,7 +47,7 @@ function StreamerProfileCard({ profile, className }: StreamerProfileCardProps) {
             </span>
           )}
         </div>
-        <p className="text-[13px] font-medium text-ink-muted truncate">@{profile.username}</p>
+        <p className="text-[13px] font-medium text-muted truncate">@{profile.username}</p>
       </div>
     </div>
   );

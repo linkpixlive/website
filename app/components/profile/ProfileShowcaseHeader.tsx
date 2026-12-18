@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useFetcher } from "react-router";
-import { PUBLIC_PAGE_BASE } from "~/components/dashboard/menu";
 import {
   getUserInitials,
   type LayoutUser,
@@ -19,11 +18,13 @@ export function ProfileShowcaseHeader({
   displayName,
   displayUsername,
   photoUrl,
+  pageBase,
 }: {
   user: LayoutUser;
   displayName: string;
   displayUsername: string;
   photoUrl: string | null;
+  pageBase: string;
 }) {
   const photoFetcher = useFetcher<ProfileActionResult>();
   const uploading = photoFetcher.state === "submitting";
@@ -72,12 +73,12 @@ export function ProfileShowcaseHeader({
             <img
               src={photoUrl}
               alt="Foto de perfil do streamer"
-              className="h-24 w-24 rounded-full object-cover border border-line"
+              className="h-24 w-24 rounded-full object-cover border border-ink/10"
             />
           ) : (
             <span
               aria-hidden="true"
-              className="grid h-24 w-24 place-items-center rounded-full bg-brand text-2xl font-extrabold text-on-brand"
+              className="grid h-24 w-24 place-items-center rounded-full bg-inverse text-2xl font-extrabold text-on-inverse"
             >
               {getUserInitials(displayName || user.name)}
             </span>
@@ -88,21 +89,21 @@ export function ProfileShowcaseHeader({
             aria-label="Trocar foto de perfil"
             disabled={uploading}
             onClick={openPicker}
-            className="absolute -bottom-1 -right-1 grid h-8 w-8 place-items-center rounded-full bg-inverse text-on-inverse shadow-xs outline-none transition-all hover:bg-inverse-hover active:scale-95 disabled:opacity-60 cursor-pointer focus-visible:ring-2 focus-visible:ring-brand/40"
+            className="absolute -bottom-1 -right-1 grid h-8 w-8 place-items-center rounded-full bg-inverse text-on-inverse shadow-xs outline-none transition-all hover:bg-inverse/90 active:scale-95 disabled:opacity-60 cursor-pointer focus-visible:ring-2 focus-visible:ring-ink/20"
           >
             <Icon name="camera-add" size={15} strokeWidth={2} />
           </button>
         </span>
         <div className="min-w-0">
-          <p className="truncate text-xl sm:text-2xl font-extrabold tracking-tight leading-tight text-ink-heading">
+          <p className="truncate text-xl sm:text-2xl font-extrabold tracking-tight leading-tight text-ink">
             {displayName || user.name}
           </p>
-          <p className="truncate text-sm font-medium text-ink-muted mt-1">
+          <p className="truncate text-sm font-medium text-muted mt-1">
             {displayUsername ? `@${displayUsername}` : user.email}
           </p>
           {displayUsername && (
-            <p className="truncate font-mono text-xs text-ink-muted mt-0.5">
-              {PUBLIC_PAGE_BASE}
+            <p className="truncate font-mono text-xs text-muted mt-0.5">
+              {pageBase}
               {displayUsername}
             </p>
           )}
@@ -140,7 +141,7 @@ export function ProfileShowcaseHeader({
               </Button>
               <Button
                 type="button"
-                variant="ghost"
+                variant="secondary"
                 size="sm"
                 disabled={uploading}
                 onClick={() => setConfirmingRemove(false)}
@@ -151,7 +152,7 @@ export function ProfileShowcaseHeader({
           ) : (
             <Button
               type="button"
-              variant="ghost"
+              variant="secondary"
               size="sm"
               disabled={uploading}
               onClick={() => setConfirmingRemove(true)}
@@ -177,7 +178,7 @@ export function ProfileShowcaseHeader({
         </div>
       )}
 
-      <p className="mt-3 text-xs font-medium leading-relaxed text-ink-muted">
+      <p className="mt-3 text-xs font-medium leading-relaxed text-muted">
         JPG, PNG ou WebP · até 10 MB · você ajusta o enquadramento antes de
         salvar.
       </p>

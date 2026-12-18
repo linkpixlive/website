@@ -24,11 +24,11 @@ export function FilterShell({
         <button
           type="button"
           onClick={onToggleOpen}
-          className="flex items-center gap-2 text-[13px] font-semibold text-ink-body hover:text-ink-heading cursor-pointer outline-none"
+          className="flex items-center gap-2 text-[13px] font-semibold text-ink/60 hover:text-ink cursor-pointer outline-none"
         >
-          <Icon name="filter" size={16} strokeWidth={1.9} className="text-chrome-icon" />
+          <Icon name="filter" size={16} strokeWidth={1.9} className="text-muted" />
           {isOpen ? "Ocultar filtros" : "Filtros"}
-          {hasActiveFilters && <span className="w-2 h-2 rounded-full bg-brand" />}
+          {hasActiveFilters && <span className="w-2 h-2 rounded-full bg-ink" />}
         </button>
         {hasActiveFilters && !isOpen && (
           <button
@@ -53,7 +53,7 @@ export function FilterShell({
           <button
             type="button"
             onClick={onClearFilters}
-            className="hidden md:block self-end pb-2.5 text-xs font-semibold text-info hover:text-info-hover underline cursor-pointer outline-none"
+            className={`hidden md:block self-end pb-2.5 text-xs font-semibold ${LINK_CLASS} cursor-pointer outline-none`}
           >
             Limpar filtros
           </button>

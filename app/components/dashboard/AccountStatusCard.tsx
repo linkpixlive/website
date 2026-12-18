@@ -28,7 +28,7 @@ export function AccountStatusCard({ checklist }: AccountStatusCardProps) {
         <span className={SECTION_HEADING_CLASS}>
           Status da conta
         </span>
-        <p className="mt-3 text-sm font-medium text-ink-secondary">
+        <p className="mt-3 text-sm font-medium text-ink/50">
           Não foi possível carregar o status agora. Tente recarregar a página.
         </p>
       </section>
@@ -86,22 +86,22 @@ export function AccountStatusCard({ checklist }: AccountStatusCardProps) {
         <span className={SECTION_HEADING_CLASS}>
           Status da conta
         </span>
-        <span className="text-[11px] font-semibold text-ink-label shrink-0">
+        <span className="text-[11px] font-semibold text-muted shrink-0">
           {doneCount} de {rows.length} prontos
         </span>
       </div>
 
       {allDone ? (
-        <div className="flex items-center gap-2.5 rounded-2xl bg-success/10 px-4 py-3 mt-3">
-          <Icon name="check-circle" size={18} strokeWidth={2} className="text-success shrink-0" />
-          <p className="text-[13px] font-bold text-success leading-snug">
+        <div className="flex items-center gap-2.5 rounded-2xl bg-success-solid/10 px-4 py-3 mt-3">
+          <Icon name="check-circle" size={18} strokeWidth={2} className="text-success-solid shrink-0" />
+          <p className="text-[13px] font-bold text-success-solid leading-snug">
             Tudo pronto para receber. Boa live!
           </p>
         </div>
       ) : (
         <>
           <div
-            className="mt-3 h-1 overflow-hidden rounded-full bg-wash"
+            className="mt-3 h-1 overflow-hidden rounded-full bg-ink/10"
             role="progressbar"
             aria-valuenow={doneCount}
             aria-valuemin={0}
@@ -109,11 +109,11 @@ export function AccountStatusCard({ checklist }: AccountStatusCardProps) {
             aria-label={`${doneCount} de ${rows.length} itens prontos`}
           >
             <div
-              className="h-full rounded-full bg-ink-heading transition-all duration-200"
+              className="h-full rounded-full bg-ink transition-all duration-200"
               style={{ width: `${(doneCount / rows.length) * 100}%` }}
             />
           </div>
-          <ul className="mt-1 divide-y divide-line/60">
+          <ul className="mt-1 divide-y divide-ink/10">
             {rows.map((row) => (
               <li key={row.key}>
                 <Link
@@ -121,10 +121,10 @@ export function AccountStatusCard({ checklist }: AccountStatusCardProps) {
                   className="flex w-full items-center gap-3 py-2.5 text-left transition-colors duration-150 outline-none group"
                 >
                   <span className="flex-1 min-w-0">
-                    <span className="block text-[13px] font-semibold text-ink-body leading-tight">
+                    <span className="block text-[13px] font-semibold text-ink leading-tight">
                       {row.title}
                     </span>
-                    <span className="block text-xs font-medium text-ink-muted mt-0.5 truncate">
+                    <span className="block text-xs font-medium text-muted mt-0.5 truncate">
                       {row.description}
                     </span>
                   </span>
@@ -133,7 +133,7 @@ export function AccountStatusCard({ checklist }: AccountStatusCardProps) {
                       name="check-circle"
                       size={18}
                       strokeWidth={2}
-                      className="text-success shrink-0"
+                      className="text-success-solid shrink-0"
                       aria-label="Pronto"
                     />
                   ) : (
@@ -141,7 +141,7 @@ export function AccountStatusCard({ checklist }: AccountStatusCardProps) {
                       name="alt-arrow-right"
                       size={16}
                       strokeWidth={1.9}
-                      className="text-ink-label shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                      className="text-muted shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-label="Resolver"
                     />
                   )}

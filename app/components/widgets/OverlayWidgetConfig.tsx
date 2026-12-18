@@ -41,7 +41,7 @@ export function OverlayWidgetConfig({
         onTestAlert={() => postIntent("testAlert")}
       />
 
-      <div aria-hidden="true" className="my-8 border-t border-line" />
+      <div aria-hidden="true" className="my-8 border-t border-ink/10" />
 
       <OverlaySettingsForm
         widget={widget}

@@ -30,10 +30,10 @@ function DeltaPill({ value, label }: { value: number | null; label: string }) {
   }
   const tone =
     value !== null && value > 0
-      ? "bg-success/10 text-success"
+      ? "bg-success-solid/10 text-success-solid"
       : value !== null && value < 0
-        ? "bg-error/10 text-error"
-        : "bg-wash text-ink-secondary";
+        ? "bg-error-solid/10 text-error-solid"
+        : "bg-ink/5 text-muted";
   return (
     <span
       title={label}
@@ -81,7 +81,7 @@ export function SummaryCard({ stats, mode, onModeChange, range, onRangeChange, l
       ) : (
         <>
           <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-2">
-            <p className="text-[40px] sm:text-[48px] leading-none font-extrabold tracking-tight text-ink-heading">
+            <p className="text-[44px] leading-none font-medium tracking-[-2.2px] text-ink">
               {mode === "amount"
                 ? formatBRLReais(stats.totalAmount)
                 : `${stats.totalCount} ${stats.totalCount === 1 ? "doação" : "doações"}`}
@@ -92,24 +92,24 @@ export function SummaryCard({ stats, mode, onModeChange, range, onRangeChange, l
             />
           </div>
 
-          <p className="mt-2 text-sm font-medium text-ink-secondary leading-relaxed">
+          <p className="mt-2 text-sm font-medium text-ink/50 leading-relaxed">
             {mode === "amount" ? (
               <>
-                <strong className="font-bold text-ink-heading">
+                <strong className="font-semibold text-ink">
                   {stats.totalCount} {stats.totalCount === 1 ? "doação" : "doações"}
                 </strong>
                 {" · "}ticket médio{" "}
-                <strong className="font-bold text-ink-heading">
+                <strong className="font-semibold text-ink">
                   {formatBRLReais(stats.average)}
                 </strong>
               </>
             ) : (
               <>
-                <strong className="font-bold text-ink-heading">
+                <strong className="font-semibold text-ink">
                   {formatBRLReais(stats.totalAmount)}
                 </strong>
                 {" · "}ticket médio{" "}
-                <strong className="font-bold text-ink-heading">
+                <strong className="font-semibold text-ink">
                   {formatBRLReais(stats.average)}
                 </strong>
               </>
@@ -117,7 +117,7 @@ export function SummaryCard({ stats, mode, onModeChange, range, onRangeChange, l
             {stats.largest && (
               <>
                 {" · "}maior{" "}
-                <strong className="font-bold text-ink-heading">
+                <strong className="font-semibold text-ink">
                   {formatBRLReais(stats.largest.amount)} de {stats.largest.donorName}
                 </strong>
               </>
@@ -132,7 +132,7 @@ export function SummaryCard({ stats, mode, onModeChange, range, onRangeChange, l
 
           <Link
             to="/doacoes"
-            className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-bold text-info hover:underline outline-none"
+            className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink underline-offset-4 hover:underline outline-none"
           >
             Ver histórico completo
             <Icon name="alt-arrow-right" size={14} strokeWidth={2} />

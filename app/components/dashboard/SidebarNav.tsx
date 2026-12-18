@@ -3,7 +3,7 @@ import { Icon } from "~/components/ui/Icon";
 import { menuItems, type MenuItem } from "./menu";
 
 const rowBase =
-  "flex w-full items-center rounded-2xl py-2.5 text-left text-[13px] font-bold outline-none transition-[padding-left,padding-right,gap,background-color,color] duration-300";
+  "flex w-full items-center rounded-[16px] py-2.5 text-left text-[14px] font-medium tracking-[-0.4px] outline-none transition-[padding-left,padding-right,gap,background-color,color] duration-300";
 
 function InternalRow({
   item,
@@ -27,8 +27,8 @@ function InternalRow({
         const active = isActive || forceActive;
         return `${rowBase} ${compact ? "gap-0 pr-0 pl-[calc((88px-32px-20px)/2)]" : "gap-3 px-4"} ${
           active
-            ? "bg-brand-button text-on-brand"
-            : "text-ink-muted hover:bg-white/5 hover:text-white"
+            ? "bg-on-inverse text-inverse"
+            : "text-white/50 hover:bg-white/5 hover:text-white"
         }`;
       }}
     >

@@ -1,8 +1,9 @@
 import { useNavigate } from "react-router";
 import { StatusPage } from "~/components/ui/StatusPage";
+import { pageTitle } from "~/util/page-title";
 
 export function meta() {
-  return [{ title: "Serviço indisponível — LinkPix" }];
+  return [{ title: pageTitle("Serviço indisponível") }];
 }
 
 export default function Indisponivel() {

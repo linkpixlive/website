@@ -24,17 +24,17 @@ export function AccountPanel({
     <div>
       <section
         aria-label="Autenticação em dois fatores"
-        className="rounded-[28px] bg-hero border border-line text-on-hero p-6 sm:p-8"
+        className="rounded-[28px] bg-rail text-white p-6 sm:p-8"
       >
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_auto] md:items-center">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-on-hero/60">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/60">
               Segunda camada
             </p>
-            <p className="mt-2 text-2xl sm:text-[28px] font-extrabold tracking-tight leading-tight">
+            <p className="mt-2 text-2xl sm:text-[28px] font-medium tracking-[-1.2px] leading-tight">
               {has2fa ? "Proteção extra ativa" : "Proteção extra desligada"}
             </p>
-            <p className="mt-2 max-w-md text-[13px] font-medium leading-relaxed text-on-hero/70">
+            <p className="mt-2 max-w-md text-[13px] font-medium leading-relaxed text-white/70">
               {has2fa
                 ? "Pedimos um código do seu app a cada login. É o que protege seus saques."
                 : "Ao ativar, toda ação crítica exigirá um código do seu app autenticador."}
@@ -44,8 +44,8 @@ export function AccountPanel({
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold ${
                 has2fa
-                  ? "bg-on-hero text-hero"
-                  : "bg-error-solid text-white"
+                  ? "bg-on-inverse text-inverse"
+                  : "bg-error-fill text-white"
               }`}
             >
               <span
@@ -56,7 +56,7 @@ export function AccountPanel({
             </span>
             <Button
               type="button"
-              variant="primary"
+              variant="on-ink"
               size="sm"
               onClick={onToggleTwoFactor}
               className="px-6"
@@ -69,14 +69,14 @@ export function AccountPanel({
 
       <section aria-label="Credenciais" className="mt-10">
         <h2 className={SECTION_HEADING_CLASS}>Credenciais</h2>
-        <dl className="mt-2 divide-y divide-line/60 border-y border-line/60">
+        <dl className="mt-2 divide-y divide-ink/10 border-y border-ink/10">
           <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <div className="min-w-0">
-              <dt className="text-xs font-medium text-ink-muted">E-mail</dt>
-              <dd className="mt-0.5 truncate text-[15px] font-bold tracking-tight text-ink-heading">
+              <dt className="text-xs font-medium text-muted">E-mail</dt>
+              <dd className="mt-0.5 truncate text-[15px] font-bold tracking-tight text-ink">
                 {email}{" "}
                 <span
-                  className={`ml-1 text-xs font-bold ${verified ? "text-success" : "text-warning"}`}
+                  className={`ml-1 text-xs font-bold ${verified ? "text-success-solid" : "text-muted"}`}
                 >
                   · {verified ? "Verificado" : "Pendente"}
                 </span>
@@ -92,8 +92,8 @@ export function AccountPanel({
           </div>
           <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <div className="min-w-0">
-              <dt className="text-xs font-medium text-ink-muted">Senha</dt>
-              <dd className="mt-0.5 text-[15px] font-bold tracking-tight text-ink-heading">
+              <dt className="text-xs font-medium text-muted">Senha</dt>
+              <dd className="mt-0.5 text-[15px] font-bold tracking-tight text-ink">
                 ••••••••
               </dd>
             </div>
@@ -110,13 +110,13 @@ export function AccountPanel({
 
       <section
         aria-label="Zona de risco"
-        className="mt-10 rounded-[28px] border border-error/30 bg-error/[0.06] p-5 sm:p-6"
+        className="mt-10 rounded-[28px] border border-error-solid/30 bg-error-solid/[0.06] p-5 sm:p-6"
       >
-        <h2 className="flex items-center gap-2 text-sm font-extrabold text-error">
+        <h2 className="flex items-center gap-2 text-sm font-extrabold text-error-solid">
           <Icon name="danger-circle" size={16} strokeWidth={2} />
           Zona de risco
         </h2>
-        <ul className="mt-2 max-w-md list-disc space-y-1 pl-5 text-xs font-medium leading-relaxed text-ink-secondary">
+        <ul className="mt-2 max-w-md list-disc space-y-1 pl-5 text-xs font-medium leading-relaxed text-ink/50">
           <li>Widgets e links param de funcionar.</li>
           <li>Todas as sessões são encerradas.</li>
           <li>Reativação fazendo login novamente.</li>

@@ -51,38 +51,44 @@ Exemplos:
 
 ### Cor de marca
 
-A cor principal é **azul**.
+A identidade é **monocromática**: tinta quase preta `#111216` sobre superfícies claras.
 
-Usar o azul principalmente em:
+Usar a tinta principalmente em:
 
-- CTAs primários;
-- links;
+- CTAs primários (pill preta com texto branco);
+- títulos e valores financeiros;
 - estados ativos;
-- elementos de destaque;
-- indicadores importantes.
+- texto principal.
 
-Não transformar toda a interface em azul. A maior parte deve usar neutros.
+O resto da interface vive em neutros claros (`#FCFCFC` página, `#FFFFFF` card,
+`#F1F1F1` superfície). O amarelo `#FED130` é reservado a pendência/destaque
+pontual e o azul `#007AFF` a informação.
 
 ### Cores semânticas
 
-- verde → sucesso/concluído;
-- amarelo/âmbar → pendente/atenção;
-- vermelho → erro/perigo;
-- azul → ação, informação ou identidade.
+- verde escuro → sucesso/concluído (`success-solid`);
+- amarelo/âmbar → pendente/atenção (`highlight`);
+- vermelho → erro/perigo (`error-solid`);
+- azul → informação (`info`).
 
 Cores semânticas não devem ser usadas apenas como decoração.
 
 ## 4. Tipografia
 
-A tipografia deve criar uma hierarquia forte e simples.
+A tipografia deve criar uma hierarquia forte e simples com uma única fonte:
+**Inter** (fonte variável via `@fontsource-variable/inter`, pesos 100–900).
 
-**Títulos:** grandes, pesados, curtos e de alto contraste.
+**Títulos:** médios (500) a semibold (600), curtos, com tracking negativo
+(-1 a -3px em displays). Evitar extrabold como padrão.
 
-**Subtítulos:** menores e usados para contextualizar.
+**Subtítulos:** menores e usados para contextualizar, em `ink/50`–`ink/60`.
 
-**Corpo:** confortável para leitura e com contraste suficiente.
+**Corpo:** 13–16px, confortável para leitura e com contraste suficiente.
 
-**Valores financeiros:** podem receber destaque tipográfico significativo quando forem a informação principal.
+**Rótulos de seção:** 11px uppercase, extrabold, tracking largo, em `muted`.
+
+**Valores financeiros:** recebem destaque tipográfico (48–72px, medium,
+tracking apertado, `tabular-nums`) quando forem a informação principal.
 
 ## 5. Layout
 
@@ -299,23 +305,25 @@ Não depender exclusivamente de cor para comunicar estados.
 
 ## 11. Dark mode
 
-O dark mode não deve ser uma simples inversão das cores.
+Existe tema claro e escuro (`light`/`dark`, persistido em `localStorage` e
+aplicado pela classe `.dark` no `<html>`). A landing e as páginas legais ficam
+fora: são sempre claras.
 
-Adaptar:
+O escuro não é inversão mecânica: só os tokens de "superfície e texto"
+mudam de valor; sólidos ficam fixos.
 
-- fundo;
-- superfícies;
-- bordas;
-- contraste;
-- texto;
-- cores semânticas;
-- azul de marca.
-
-Evitar preto puro em toda a interface.
-
-Usar diferentes níveis de superfícies escuras para preservar a hierarquia.
-
-A composição e a hierarquia do light mode devem continuar reconhecíveis.
+- Canvas `#0C0D10`, card `#141519`, superfície `#1A1B1F`, field `#1E1F24`.
+- Tinta vira clara (`#F3F3F4`) e `muted` acompanha - então texto, hairlines
+  (`ink/10`) e ninhos (`ink/5`) invertem juntos.
+- A ação primária inverte: pill clara (`inverse #F3F3F4`) com texto escuro
+  (`on-inverse #111216`).
+- O rail lateral continua escuro (`#08090B`) nos dois temas.
+- Chips claros fixos (pill branca do menu ativo, selos) usam texto fixo
+  (`on-light #111216`).
+- Sólidos semânticos (`success-fill`, `error-fill`) e o amarelo de destaque
+  não mudam; para texto sobre tint usam-se `success-solid`/`error-solid`, que
+  clareiam no escuro.
+- Contraste mínimo 4.5:1 para texto; controles ≥3:1 (WCAG 1.4.11).
 
 ## 12. Responsividade
 
@@ -352,7 +360,7 @@ Ao criar uma nova página:
 6. aplicar a identidade visual;
 7. revisar espaçamento e alinhamento;
 8. revisar responsividade;
-9. revisar dark mode;
+9. revisar contraste e estados nos dois temas;
 10. eliminar elementos decorativos sem função.
 
 A IA deve preservar a linguagem visual do sistema, mas não repetir mecanicamente a mesma estrutura.
@@ -372,7 +380,7 @@ Uma nova página pode ter composição diferente quando isso melhorar a experiê
 - [ ] A página parece específica para o LinkPix?
 - [ ] A composição funciona sem depender de efeitos visuais?
 - [ ] O layout funciona em telas menores?
-- [ ] O dark mode preserva a hierarquia?
+- [ ] O contraste é suficiente nos dois temas?
 - [ ] As ações principais são imediatamente identificáveis?
 - [ ] O resultado parece uma interface de produto real, e não uma coleção de componentes de demonstração?
 
@@ -397,56 +405,53 @@ A composição deve mudar de acordo com o conteúdo.
 
 **Consistência não significa repetição.**
 
-## 16. Tokens normativos (extraídos do protótipo `/novo`)
+## 16. Tokens normativos (extraídos da landing)
 
 Valores exatos. Componentes usam os tokens semânticos (`app/app.css @theme`),
-nunca estes hex literais — exceto o `/novo`, que é protótipo isolado de arquivo
-único e referência visual desta tabela.
+nunca estes hex literais. A referência visual é a landing
+(`app/routes/public/landing.tsx` + `app/components/landing/`).
 
-### Light
+### Cores
 
 | Token | Hex | Uso |
 |---|---|---|
-| Canvas / wash / ninho | `#FBF8EF` | fundo da página e preenchimentos aninhados |
+| Canvas | `#FCFCFC` | fundo da página |
 | Card | `#FFFFFF` | superfícies |
-| Rail / shell | `#111111` | navegação (fixo nos dois temas) |
-| Borda hairline | `#E8E4DB` | divisórias e molduras quietas |
-| Borda de controle | `#9A8B6F` (dark `#8C8271`) | inputs, selects, datas, OTP, anéis de rádio — ≥3:1 (WCAG 1.4.11) |
-| Tinta título / forte | `#111111` | headings, valores, ênfases |
-| Tinta corpo | `#6B6558` | parágrafos, secundário |
-| Tinta muda | `#8F887C` | meta, labels, ícones idle do rail |
-| Marca azul | `#AEC6E8` | item ativo, logo, avatar, dot |
-| CTA amarelo | `#F5D85D` | só ação primária e badge pendente |
-| Info | `#2B4B7A` (fundo `#DCE8FA`, dot `#5B8DEF`) | links, processando |
-| Success | `#4C5E27` (fundo `#DDE6C3`, dot `#7A9150`) | concluído, confirmações |
-| Error | `#A02A2A` (fundo `#FAD9D9`) | perigo, falhas |
-| Warning | `#D9A400` | dot pendente |
+| Surface / ninho | `#F1F1F1` | painéis suaves, tiles, leitura aninhada |
+| Field | `#F5F5F5` | preenchimento de inputs, selects, datas, OTP |
+| Tinta | `#111216` | títulos, valores, ênfases, sidebar e ação primária |
+| Muted | `#A4A4A5` | meta, labels, placeholder, ícones idle |
+| Info | `#007AFF` | informação, processando |
+| Highlight | `#FED130` | pendência/destaque pontual |
+| Success sólido | `#4C5E27` | concluído, confirmações (texto branco) |
+| Error sólido | `#A02A2A` | perigo, falhas (texto branco) |
 
-Sólidos com texto branco (`error-solid`, `success-solid`) não mudam no dark.
+No dark, só os tokens que invertem mudam: canvas `#0C0D10`, card `#141519`,
+surface `#1A1B1F`, field `#1E1F24`, ink `#F3F3F4`, muted `#8D8E93`,
+inverse `#F3F3F4`, on-inverse `#111216`, rail `#08090B`, info `#5AA7FF`,
+success-solid `#A9C47A`, error-solid `#E79A9A`. Fills semânticos e
+`on-light`/`highlight` ficam fixos.
 
-### Dark (sem inversão mecânica)
+### Layout
 
-Fundo `#1D1913`, superfície `#292420`, borda `#3B342A`, textos
-`#F6F5EE` / `#B7AB97` / `#8C8271`, hero `#0C0A07`. Marca azul `#AEC6E8`
-inalterada. Badges com fundo escuro e texto claro da mesma família
-(`#2A3A55`/`#AEC6E8`, `#333D24`/`#C2D197`, `#472425`/`#F0A6A6`). Botão
-primário escuro vira claro (`#F6F5EE` + tinta `#111111`).
+`--spacing-header: 81px` (header fixo da landing) · `--spacing-section: 160px`
+(respiro entre seções) · `--container-page: 1248px` (`max-w-page`).
 
 ### Raios
 
-Card/seção/modal `28px`, linha `rounded-2xl`, tile `rounded-xl`, resto pill
+Card/seção `24px`–`32px`, linha `rounded-2xl`, tile `rounded-xl`, resto pill
 `rounded-full`. Card sem sombra. Shell desktop com `rounded-l-[24px]` ("pontas")
 e scroll interno (shell travado).
 
 ### Regra de fills (interativo × leitura)
 
-`wash` é tinta de ninho, só para leitura: badges, tiles, contadores, resumos.
-Elemento interativo (input, select, textarea, OTP, trigger de data) usa o fundo
-do pai + `border-line-input` — a borda define o controle, não o preenchimento.
-Opções selecionáveis em lista usam divisória (`divide-line`), não uma caixa por
-item: nem todo conteúdo precisa estar dentro de uma caixa.
-Divisórias de lista recuam (`divide-line/60`); bordas de controle ficam
-sempre a 100% — duas gramaturas distintas para o olho não misturar linha de
-lista com borda de campo. Hairlines nunca escurecem para "compensar": se a
-compreensão depende de enxergar a divisória, o layout está errado — usa-se
-respiro + tipografia.
+Leitura usa ninho de tinta: `ink/5` ou `surface` para badges, tiles,
+contadores, resumos. Elemento interativo usa `field` como preenchimento, sem
+borda; foco é `ring-ink/15`. Seleção e ação usam a tinta: pill preta
+(`bg-ink text-white`) para o item ativo, `ink` para o radio/indicador.
+Opções selecionáveis em lista usam divisória (`divide-ink/10`), não uma caixa
+por item: nem todo conteúdo precisa estar dentro de uma caixa.
+Hairlines sempre em `ink/10`; bordas de card e divisórias compartilham a mesma
+gramatura. Hairlines nunca escurecem para "compensar": se a compreensão
+depende de enxergar a divisória, o layout está errado — usa-se respiro +
+tipografia.

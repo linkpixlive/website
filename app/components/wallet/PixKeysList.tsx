@@ -15,13 +15,13 @@ export function PixKeysList({ pixKeys, onDelete }: PixKeysListProps) {
       </h4>
 
       {pixKeys.length === 0 ? (
-        <div className="text-center py-6 bg-wash rounded-2xl">
-          <p className="text-xs font-medium text-ink-secondary">
+        <div className="text-center py-6 bg-ink/5 rounded-2xl">
+          <p className="text-xs font-medium text-ink/50">
             Você ainda não possui chaves Pix cadastradas.
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-line/60 max-h-60 overflow-y-auto scrollbar-thin pr-1">
+        <div className="divide-y divide-ink/10 max-h-60 overflow-y-auto scrollbar-thin pr-1">
           {pixKeys.map((pk) => (
             <PixKeyRow key={pk.id} pixKey={pk} onDelete={onDelete} />
           ))}

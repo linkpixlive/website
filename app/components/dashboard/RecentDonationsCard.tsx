@@ -32,7 +32,7 @@ export function RecentDonationsCard({ items, token, loading = false }: RecentDon
           className="py-8"
         />
       ) : (
-        <ul className="mt-1 divide-y divide-line/60">
+        <ul className="mt-1 divide-y divide-ink/10">
           {items.map((item) => (
             <RecentDonationRow key={item.id} item={item} token={token} />
           ))}

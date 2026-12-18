@@ -1,4 +1,3 @@
-import { useLocation } from "react-router";
 import {
   createContext,
   useCallback,
@@ -6,14 +5,29 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useLocation } from "react-router";
 
 export type Theme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "linkpix:theme";
 
-// Runs before the first paint to avoid a flash of light theme on dark mode users.
-// The landing ("/") is always light: pre-paint never engages dark there.
-export const themePrePaintScript = `(function(){try{var d=location.pathname!=="/"&&localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})==="dark";document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
+const LIGHT_ONLY_PATHS = [
+  "/",
+  "/termos",
+  "/privacidade",
+  "/auth/login",
+  "/auth/register",
+  "/auth/register/complete",
+  "/auth/forgot-password",
+  "/auth/verify-email",
+  "/overlay",
+];
+
+export function isLightOnlyRoute(pathname: string): boolean {
+  return LIGHT_ONLY_PATHS.includes(pathname);
+}
+
+export const themePrePaintScript = `(function(){try{var p=location.pathname,l=${JSON.stringify(LIGHT_ONLY_PATHS)}.indexOf(p)>=0,d=!l&&localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})==="dark";document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
 
 export interface ThemeContextValue {
   theme: Theme;
@@ -53,14 +67,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    applyThemeToDom(pathname === "/" ? "light" : theme);
-  }, [pathname, theme]);
+    applyThemeToDom(isLightOnlyRoute(pathname) ? "light" : readStoredTheme());
+  }, [pathname]);
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key !== THEME_STORAGE_KEY) return;
       if (event.newValue !== "light" && event.newValue !== "dark") return;
       setThemeState(event.newValue);
+      // O estado sozinho não aplica o tema ao DOM; aplica aqui para refletir na aba.
+      applyThemeToDom(
+        isLightOnlyRoute(window.location.pathname) ? "light" : event.newValue,
+      );
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);

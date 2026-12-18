@@ -42,21 +42,21 @@ export function DonationLedgerRow({
   return (
     <li
       className={
-        isCurrent ? "-mx-3 rounded-2xl bg-wash px-3 py-4" : "py-4"
+        isCurrent ? "-mx-3 rounded-2xl bg-ink/5 px-3 py-4" : "py-4"
       }
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="min-w-0 flex-1 truncate text-[15px] font-bold text-ink-heading">
+        <p className="min-w-0 flex-1 truncate text-[15px] font-bold text-ink">
           {item.name}
         </p>
-        <span className="shrink-0 text-base font-extrabold tabular-nums text-ink-heading">
+        <span className="shrink-0 text-base font-extrabold tabular-nums text-ink">
           {formatBRLReais(item.amount)}
         </span>
       </div>
 
       <div className="mt-1 flex items-center gap-2">
         {time && (
-          <span className="shrink-0 text-xs font-semibold whitespace-nowrap text-ink-muted">
+          <span className="shrink-0 text-xs font-semibold whitespace-nowrap text-muted">
             {time}
           </span>
         )}
@@ -66,7 +66,7 @@ export function DonationLedgerRow({
             type="button"
             onClick={() => onReplay(item.id)}
             disabled={replayLoading}
-            className="ml-auto inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-bold text-ink-secondary transition-colors outline-none hover:text-ink-heading focus-visible:ring-2 focus-visible:ring-brand/40 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60"
+            className="ml-auto inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-bold text-ink/50 transition-colors outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-ink/20 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60"
           >
             <Icon name="repeat-one" size={16} strokeWidth={2} />
             {replayLoading ? "Repetindo…" : "Repetir"}
@@ -75,7 +75,7 @@ export function DonationLedgerRow({
       </div>
 
       {item.message && (
-        <p className="mt-1.5 text-sm font-medium leading-relaxed whitespace-pre-line wrap-anywhere text-ink-secondary">
+        <p className="mt-1.5 text-sm font-medium leading-relaxed whitespace-pre-line wrap-anywhere text-ink/50">
           {item.message}
         </p>
       )}

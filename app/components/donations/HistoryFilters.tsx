@@ -90,7 +90,7 @@ export function HistoryFilters() {
       <div className="flex flex-col gap-1.5">
         <span
           id="history-status-label"
-          className="text-[13px] font-medium text-ink-secondary"
+          className="text-[13px] font-medium text-ink/50"
         >
           Status
         </span>

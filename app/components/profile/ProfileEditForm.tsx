@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useFetcher } from "react-router";
-import { PUBLIC_PAGE_BASE } from "~/components/dashboard/menu";
 import type { LayoutUser } from "~/components/dashboard/ProfilePopover";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { Button } from "~/components/ui/Button";
@@ -22,12 +21,14 @@ export function ProfileEditForm({
   setName,
   username,
   setUsername,
+  pageBase,
 }: {
   user: LayoutUser;
   name: string;
   setName: (value: string) => void;
   username: string;
   setUsername: (value: string) => void;
+  pageBase: string;
 }) {
   const saver = useFetcher<ProfileActionResult>();
   const saving = saver.state === "submitting";
@@ -98,13 +99,13 @@ export function ProfileEditForm({
           onChange={(e) => setName(e.target.value)}
         />
 
-        <div className="h-px bg-line" aria-hidden="true" />
+        <div className="h-px bg-ink/15" aria-hidden="true" />
 
         <div className="flex flex-col gap-3">
           <FormField
             name="username"
             label="Username"
-            prefix={PUBLIC_PAGE_BASE}
+            prefix={pageBase}
             value={username}
             maxLength={30}
             autoCapitalize="none"
@@ -120,7 +121,7 @@ export function ProfileEditForm({
               message={`Você trocou de username recentemente. A próxima troca fica disponível em ${availableLabel} (${cooldown.remainingDays} ${cooldown.remainingDays === 1 ? "dia" : "dias"}).`}
             />
           ) : (
-            <p className="-mt-1 text-xs font-medium leading-relaxed text-ink-muted">
+            <p className="-mt-1 text-xs font-medium leading-relaxed text-muted">
               Letras, números e underline (_), 3 a 30 caracteres. Após a troca
               há uma carência de 15 dias e seu @ antigo fica reservado.
             </p>
@@ -128,7 +129,7 @@ export function ProfileEditForm({
         </div>
 
         <div className="flex items-center justify-between gap-3 pt-1">
-          <p aria-live="polite" className="min-h-4 text-xs font-medium text-ink-muted">
+          <p aria-live="polite" className="min-h-4 text-xs font-medium text-muted">
             {hasChanges ? "Alterações não salvas" : ""}
           </p>
           <Button

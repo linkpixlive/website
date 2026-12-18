@@ -31,7 +31,7 @@ export function OtpField({
   return (
     <div className="flex flex-col gap-1.5 w-full">
       {label && (
-        <span className="text-[13px] font-medium text-ink-secondary">{label}</span>
+        <span className="text-[13px] font-medium text-ink/50">{label}</span>
       )}
 
       <OtpInput

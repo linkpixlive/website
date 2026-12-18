@@ -3,17 +3,19 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigation, useSubmit } from "react-router";
 import { z } from "zod";
 import { authApi } from "~/api/modules/auth";
-import { AuthShell } from "~/components/auth/AuthShell";
+import { AuthModal } from "~/components/auth/AuthModal";
 import { AuthSuccess } from "~/components/auth/AuthSuccess";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { FormField } from "~/components/ui/FormField";
 import { SubmitButton } from "~/components/ui/SubmitButton";
+import { LINK_INK_CLASS } from "~/components/ui/classes";
 import { useActionError } from "~/hooks/useActionError";
 import { forgotPasswordSchema } from "~/validators/auth-validator";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/forgot-password";
 
 export function meta({}: Route.MetaArgs) {
-  return [{ title: "Esqueci minha senha — LinkPix" }];
+  return [{ title: pageTitle("Esqueci minha senha") }];
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -61,19 +63,17 @@ export default function ForgotPassword({ actionData }: Route.ComponentProps) {
 
   if (success) {
     return (
-      <AuthShell
-        eyebrow="Recuperação"
+      <AuthModal
         title="Cheque seu e-mail"
-        aside={{ to: "/auth/login", label: "Entrar" }}
       >
         <AuthSuccess
           message={
             <>
               <p>
                 Enviamos um link de redefinição para{" "}
-                <span className="font-semibold text-ink-heading">{submittedEmail}</span>.
+                <span className="font-semibold text-ink">{submittedEmail}</span>.
               </p>
-              <p className="text-ink-secondary">
+              <p className="text-ink/40">
                 Abra o link para escolher sua nova senha. Não achou? Confira o spam.
               </p>
             </>
@@ -81,16 +81,14 @@ export default function ForgotPassword({ actionData }: Route.ComponentProps) {
           ctaTo="/auth/login"
           ctaLabel="Voltar para o login"
         />
-      </AuthShell>
+      </AuthModal>
     );
   }
 
   return (
-    <AuthShell
-      eyebrow="Recuperação"
+    <AuthModal
       title="Esqueceu a senha?"
-      lede="Sem pressa — enviamos um link para você criar uma nova."
-      aside={{ to: "/auth/login", label: "Entrar" }}
+      lede="Sem pressa: enviamos um link para você criar uma nova."
     >
       <form
         onSubmit={handleSubmit(onSubmit)}
@@ -111,17 +109,16 @@ export default function ForgotPassword({ actionData }: Route.ComponentProps) {
         />
 
         <div className="mt-6">
-          <SubmitButton loading={loading}>Enviar link</SubmitButton>
+          <SubmitButton loading={loading}>
+            Enviar link
+          </SubmitButton>
           <p className="pt-4 text-center">
-            <Link
-              to="/auth/login"
-              className="text-[13px] font-semibold text-info hover:text-info-hover transition-colors duration-150"
-            >
+            <Link to="/auth/login" className={`text-[13px] ${LINK_INK_CLASS}`}>
               Voltar para Login
             </Link>
           </p>
         </div>
       </form>
-    </AuthShell>
+    </AuthModal>
   );
 }

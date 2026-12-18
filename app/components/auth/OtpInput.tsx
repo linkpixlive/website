@@ -32,12 +32,12 @@ export function OtpInput({ length = 6, onComplete, onChange, disabled, error }: 
           ref={index === 0 ? firstRef : undefined}
           inputMode="numeric"
           className={`
-            w-11 h-12 text-center text-lg font-mono font-semibold bg-card rounded-full text-ink-heading
-            border transition-colors duration-150 outline-none
+            w-11 h-12 text-center text-lg font-semibold bg-field rounded-full text-ink
+            transition-shadow duration-150 outline-none
             ${
               error
-                ? "border-error focus:border-error focus:ring-2 focus:ring-error/20"
-                : "border-line-input focus:border-border-focus focus:ring-2 focus:ring-brand/30"
+                ? "ring-2 ring-error-solid/30"
+                : "focus:ring-2 focus:ring-ink/15"
             }
             ${disabled ? "opacity-50 cursor-not-allowed" : ""}
           `}

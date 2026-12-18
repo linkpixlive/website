@@ -83,6 +83,15 @@ export function formatCentsToInput(cents: number): string {
   return (cents / 100).toFixed(2).replace(".", ",");
 }
 
+/** Centavos → "R$ 50" (sem centavos), para chips e resumos compactos. */
+export function formatCentsBRLCompact(cents: number): string {
+  return (cents / 100).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    maximumFractionDigits: 0,
+  });
+}
+
 /** Keeps only digits and inserts thousand/decimal separators as the user types. */
 export function maskCurrencyInput(raw: string): string {
   const digits = raw.replace(/\D/g, "").slice(0, 9);

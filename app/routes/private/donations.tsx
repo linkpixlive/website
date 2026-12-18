@@ -9,11 +9,12 @@ import { useIsPopoutOpen } from "~/hooks/usePopoutPresence";
 import { DEFAULT_HISTORY_DAYS } from "~/util/history-filters";
 import { getPageParam } from "~/util/search-params";
 import { getAuthToken } from "~/util/session.server";
+import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/donations";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Doações — LinkPix" },
+    { title: pageTitle("Doações") },
     { name: "description", content: "Histórico de doações com ao vivo" },
   ];
 }

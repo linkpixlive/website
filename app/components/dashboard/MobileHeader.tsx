@@ -11,18 +11,18 @@ export function MobileHeader({ onOpenMenu }: MobileHeaderProps) {
         type="button"
         onClick={onOpenMenu}
         aria-label="Abrir menu"
-        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-ink-heading outline-none transition-colors duration-150 hover:border-ink-heading active:scale-95"
+        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-ink/10 bg-card text-ink outline-none transition-colors duration-150 hover:border-ink/30 active:scale-95"
       >
         <Icon name="hamburger-menu" size={20} strokeWidth={1.9} />
       </button>
       <img
-        src="/icon-dark.svg"
+        src="/brand/icon.svg"
         alt=""
         aria-hidden="true"
         draggable={false}
         className="h-7 w-auto shrink-0 select-none"
       />
-      <span className="text-[16px] font-extrabold tracking-tight text-ink-heading">
+      <span className="text-[16px] font-extrabold tracking-tight text-ink">
         LinkPix
       </span>
     </div>

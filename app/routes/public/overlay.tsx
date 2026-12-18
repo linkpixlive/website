@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 import { useOverlayAlerts } from "~/hooks/useOverlayAlerts";
 import { DonationAlertCard } from "~/components/overlay/DonationAlertCard";
+import { pageTitle } from "~/util/page-title";
 
 export function meta() {
   return [
-    { title: "Overlay — LinkPix" },
+    { title: pageTitle("Overlay") },
     { name: "description", content: "Overlay de alertas de doação" },
   ];
 }
@@ -29,7 +30,7 @@ export default function Overlay() {
   if (!token) {
     return (
       <div className="fixed inset-0 flex items-center justify-center">
-        <p className="rounded-full bg-[#111216] text-white text-sm font-bold px-5 py-2.5">
+        <p className="rounded-full bg-ink text-white text-sm font-bold px-5 py-2.5">
           Token não informado — configure o widget para gerar a URL do overlay.
         </p>
       </div>
@@ -39,7 +40,7 @@ export default function Overlay() {
   if (tokenInvalid) {
     return (
       <div className="fixed inset-0 flex items-center justify-center">
-        <p className="rounded-full bg-[#111216] text-white text-sm font-bold px-5 py-2.5">
+        <p className="rounded-full bg-ink text-white text-sm font-bold px-5 py-2.5">
           Link inválido ou expirado — gere uma nova URL em /widgets/overlay.
         </p>
       </div>
@@ -47,7 +48,7 @@ export default function Overlay() {
   }
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center overflow-hidden">
+    <div className="@container fixed inset-0 flex items-center justify-center overflow-hidden">
       {current && !settings?.audioOnly && <DonationAlertCard donation={current} />}
     </div>
   );

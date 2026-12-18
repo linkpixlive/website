@@ -31,21 +31,21 @@ export function ConnectionSecret({
       <p className={SECTION_HEADING_CLASS}>01 · Conexão</p>
       <h2
         id="widgets-connection-heading"
-        className="mt-1.5 text-lg font-extrabold tracking-tight text-ink-heading"
+        className="mt-1.5 text-lg font-extrabold tracking-tight text-ink"
       >
         Sua URL secreta do overlay
       </h2>
-      <p className="mt-1 text-sm font-medium text-ink-secondary">
+      <p className="mt-1 text-sm font-medium text-ink/50">
         Cole no OBS como fonte de navegador.
       </p>
 
       <div className="mt-4 flex items-center gap-2">
-        <div className="min-w-0 flex-1 rounded-2xl border border-line-input bg-card px-4 py-3">
+        <div className="min-w-0 flex-1 rounded-2xl border border-ink/15 bg-card px-4 py-3">
           <span
             className={`block truncate font-mono text-[13px] font-medium ${
               showUrl
-                ? "text-ink-heading select-all"
-                : "text-ink-body blur-[3px] select-none"
+                ? "text-ink select-all"
+                : "text-ink/60 blur-[3px] select-none"
             }`}
           >
             {widgetUrl}
@@ -85,7 +85,7 @@ export function ConnectionSecret({
       <p
         aria-live="polite"
         className={`mt-1.5 text-xs font-bold ${
-          urlCopied ? "text-success" : "invisible"
+          urlCopied ? "text-success-solid" : "invisible"
         }`}
       >
         Copiado!
@@ -127,7 +127,7 @@ export function ConnectionSecret({
             type="button"
             onClick={() => setConfirmingReset(true)}
             disabled={loading}
-            className="text-[13px] font-semibold text-error outline-none hover:underline hover:underline-offset-2 disabled:opacity-50 disabled:no-underline cursor-pointer"
+            className="text-[13px] font-semibold text-error-solid outline-none hover:underline hover:underline-offset-2 disabled:opacity-50 disabled:no-underline cursor-pointer"
           >
             Resetar token
           </button>
@@ -135,13 +135,13 @@ export function ConnectionSecret({
       </div>
 
       {confirmingReset && (
-        <p className="mt-2 text-[13px] font-semibold text-ink-body">
+        <p className="mt-2 text-[13px] font-semibold text-ink/60">
           A URL atual{" "}
-          <span className="text-error">deixará de funcionar</span> no OBS.
+          <span className="text-error-solid">deixará de funcionar</span> no OBS.
           Só confirme se consegue colar a nova URL na cena.
         </p>
       )}
-      <p className="mt-1.5 text-xs font-medium text-ink-muted">
+      <p className="mt-1.5 text-xs font-medium text-muted">
         Se o alerta chegar no OBS, a conexão está certa de ponta a ponta.
       </p>
     </section>

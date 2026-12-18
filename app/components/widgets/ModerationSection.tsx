@@ -25,13 +25,13 @@ function MaxLengthField({
       <div className="flex items-center justify-between gap-3">
         <label
           htmlFor="donation-max-length"
-          className="text-[13px] font-medium text-ink-secondary"
+          className="text-[13px] font-medium text-ink/50"
         >
           Tamanho máximo
         </label>
         <span
           aria-live="polite"
-          className="text-sm font-bold text-ink-heading"
+          className="text-sm font-bold text-ink"
         >
           {maxLength} caracteres
         </span>
@@ -51,7 +51,7 @@ function MaxLengthField({
       />
       <p
         id="donation-max-length-hint"
-        className="text-xs font-medium text-ink-muted"
+        className="text-xs font-medium text-muted"
       >
         Limite aplicado à mensagem na página de doação, na fila e no
         overlay (máximo de 250 caracteres).
@@ -125,7 +125,7 @@ export function ModerationSection({
       <p className={SECTION_HEADING_CLASS}>02 · O que é barrado</p>
       <h2
         id="donation-moderation-heading"
-        className="mt-1.5 text-lg font-extrabold tracking-tight text-ink-heading"
+        className="mt-1.5 text-lg font-extrabold tracking-tight text-ink"
       >
         Mensagem e moderação
       </h2>
@@ -138,7 +138,7 @@ export function ModerationSection({
         />
       </div>
 
-      <div className="mt-6 border-t border-line pt-2">
+      <div className="mt-6 border-t border-ink/10 pt-2">
         <ToggleRow
           label="Moderação por IA"
           description="Desligada, nada é filtrado — nem as regras personalizadas"
@@ -173,11 +173,11 @@ export function ModerationSection({
           <div className="pb-1 pt-1">
             <label
               htmlFor="donation-custom-rules"
-              className="block text-[13px] font-semibold text-ink-body leading-tight"
+              className="block text-[13px] font-semibold text-ink/60 leading-tight"
             >
               Regras personalizadas
             </label>
-            <p className="block text-xs font-medium text-ink-muted mt-0.5 mb-2">
+            <p className="block text-xs font-medium text-muted mt-0.5 mb-2">
               Uma palavra por linha e/ou instruções livres. Variações com
               acento, números ou letras repetidas também são detectadas.
             </p>

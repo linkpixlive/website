@@ -9,8 +9,8 @@ interface AlertMessageProps {
 }
 
 const variantStyles = {
-  success: "bg-success/10 border-success/20 text-success",
-  error: "bg-error/10 border-error/20 text-error",
+  success: "bg-success-solid/10 border-success-solid/20 text-success-solid",
+  error: "bg-error-solid/10 border-error-solid/20 text-error-solid",
   info: "bg-info/10 border-info/20 text-info",
 };
 

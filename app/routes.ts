@@ -7,16 +7,18 @@ import {
 
 export default [
   layout("routes/public/layout.tsx", [
-    index("routes/public/landing.tsx"),
+    route("", "routes/public/landing.tsx", [
+      index("routes/public/landing-index.tsx"),
+      route("auth/login", "routes/public/auth/login.tsx"),
+      route("auth/register", "routes/public/auth/register.tsx"),
+      route("auth/register/complete", "routes/public/auth/register-complete.tsx"),
+      route("auth/forgot-password", "routes/public/auth/forgot-password.tsx"),
+      route("auth/verify-email", "routes/public/auth/verify-email.tsx"),
+    ]),
     route(":username", "routes/public/$username.tsx"),
     route("doacao/:id", "routes/public/donation-confirmation.tsx"),
     route("indisponivel", "routes/public/indisponivel.tsx"),
-    route("auth/login", "routes/public/auth/login.tsx"),
-    route("auth/register", "routes/public/auth/register.tsx"),
-    route("auth/register/complete", "routes/public/auth/register-complete.tsx"),
-    route("auth/forgot-password", "routes/public/auth/forgot-password.tsx"),
     route("auth/reset-password", "routes/public/auth/reset-password.tsx"),
-    route("auth/verify-email", "routes/public/auth/verify-email.tsx"),
     route("privacidade", "routes/public/privacidade.tsx"),
     route("termos", "routes/public/termos.tsx"),
   ]),

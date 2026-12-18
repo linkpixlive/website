@@ -107,7 +107,7 @@ export function PixKeyCreateForm({ isOpen, onError }: PixKeyCreateFormProps) {
   };
 
   return (
-    <div className="border-t border-line pt-4">
+    <div className="border-t border-ink/10 pt-4">
       <h4 className={`mb-3 ${SECTION_HEADING_CLASS}`}>
         Cadastrar nova chave
       </h4>

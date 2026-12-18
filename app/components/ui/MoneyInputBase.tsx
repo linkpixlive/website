@@ -20,10 +20,10 @@ export function MoneyInputBase({
   children,
 }: MoneyInputBaseProps) {
   const inputClassName = cn(
-    "w-full bg-card rounded-full py-2.5 pl-10 pr-4 text-sm font-medium text-ink-heading placeholder:text-ink-placeholder border transition-colors duration-150 outline-none",
+    "w-full bg-field rounded-full py-2.5 pl-10 pr-4 text-sm font-medium text-ink placeholder:text-muted transition-colors duration-150 outline-none",
     error
-      ? "border-error focus:border-error focus:ring-2 focus:ring-error/20"
-      : "border-line-input focus:border-border-focus focus:ring-2 focus:ring-brand/30",
+      ? "ring-2 ring-error-solid/30"
+      : "focus:ring-2 focus:ring-ink/15",
     disabled && "opacity-50 cursor-not-allowed",
   );
 
@@ -32,7 +32,7 @@ export function MoneyInputBase({
       {label && (
         <label
           htmlFor={id}
-          className="text-[13px] font-medium text-ink-secondary"
+          className="text-[13px] font-medium text-ink/50"
         >
           {label}
         </label>
@@ -40,14 +40,14 @@ export function MoneyInputBase({
       <div className="relative flex items-center">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-4 text-sm font-medium text-ink-secondary"
+          className="pointer-events-none absolute left-4 text-sm font-medium text-muted"
         >
           R$
         </span>
         {children(inputClassName)}
       </div>
       {hint && (
-        <p className="text-xs font-medium text-ink-muted leading-snug">
+        <p className="text-xs font-medium text-muted leading-snug">
           {hint}
         </p>
       )}

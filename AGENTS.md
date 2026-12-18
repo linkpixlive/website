@@ -10,7 +10,7 @@ Frontend da plataforma **LinkPix**: doações via Pix, overlay OBS, carteira e s
 - **Dinheiro**: centavos no front, reais no wire — mappers em `api/modules/*` (`reaisToCents`).
 - **Tipos**: `api/generated/api-schema.d.ts` (`pnpm update:apischema`); tipos client-only só em `types/` com prefixo `Client-only`.
 - **Forms**: RHF + zod no cliente **e** `safeParse` no `action`; mutação via `intent` + `useFetcherFeedback`.
-- **UI**: só tokens semânticos (`bg-card`, `text-ink-*`) + `ui/classes.ts`; ícones só via `ui/Icon`.
+- **UI**: só tokens semânticos (`bg-card`, `text-ink`, `text-muted`) + `ui/classes.ts`; ícones só via `ui/Icon`.
 - **Comentários**: só `porquê`/armadilha/divergência de contrato. O que/seção, apague.
 - **Verificação**: `pnpm typecheck` + `pnpm build` (`vitest run` se tocar hook/util).
 
