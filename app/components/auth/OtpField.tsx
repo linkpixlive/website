@@ -10,6 +10,7 @@ interface OtpFieldProps {
   onComplete?: (code: string) => void;
   onChange?: (code: string) => void;
   isOpen?: boolean;
+  autoFocus?: boolean;
 }
 
 export function OtpField({
@@ -20,6 +21,7 @@ export function OtpField({
   onComplete,
   onChange,
   isOpen = true,
+  autoFocus,
 }: OtpFieldProps) {
   const [code, setCode] = useState("");
 
@@ -43,6 +45,7 @@ export function OtpField({
         onChange={setCode}
         disabled={disabled}
         error={error}
+        autoFocus={autoFocus}
       />
 
       {name && <input type="hidden" name={name} value={code} />}

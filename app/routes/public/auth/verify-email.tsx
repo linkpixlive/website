@@ -152,6 +152,7 @@ export default function VerifyEmail({ actionData }: Route.ComponentProps) {
     >
       <div className="space-y-6">
         <OtpField
+          autoFocus
           onComplete={handleComplete}
           onChange={() => {
             setClientError(null);

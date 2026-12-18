@@ -35,14 +35,12 @@ export function useTwoFactorSetup({
   const loading = fetcher.state === "submitting";
   const { toast } = useToast();
   const [localError, setLocalError] = useState<string | null>(null);
+  const [setupPayload, setSetupPayload] = useState<SetupPayload>();
   const tokenRef = useRef("");
 
   const data = fetcher.data as FetcherData;
 
   const setupSucceeded = isAction(data, "2faSetup") && data.success;
-  const setupPayload = setupSucceeded
-    ? (data as { data?: SetupPayload }).data
-    : undefined;
   const setupError =
     isAction(data, "2faSetup") && !data.success ? data.error : null;
   const submitError =
@@ -58,6 +56,12 @@ export function useTwoFactorSetup({
       setLocalError(null);
     }
   }, [fetcher.state]);
+
+  useEffect(() => {
+    if (setupSucceeded) {
+      setSetupPayload((data as { data?: SetupPayload }).data);
+    }
+  }, [data, setupSucceeded]);
 
   useFetcherFeedback({
     data,
@@ -79,6 +83,7 @@ export function useTwoFactorSetup({
   useResetOnOpen(isOpen, () => {
     tokenRef.current = "";
     setLocalError(null);
+    setSetupPayload(undefined);
   });
 
   const submitIntent = (intent: string, values: Record<string, string>) => {
@@ -115,6 +120,8 @@ export function useTwoFactorSetup({
     submitIntent("2faSetup", { password });
   };
 
+  const handleBackToSetup = () => setSetupPayload(undefined);
+
   return {
     loading,
     error,
@@ -124,5 +131,6 @@ export function useTwoFactorSetup({
     handleCodeComplete,
     handleDisable,
     handleStartSetup,
+    handleBackToSetup,
   };
 }

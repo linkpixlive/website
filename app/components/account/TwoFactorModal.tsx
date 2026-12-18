@@ -4,6 +4,7 @@ import { OtpField } from "~/components/auth/OtpField";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { Icon } from "~/components/ui/Icon";
 import { Modal } from "~/components/ui/Modal";
+import { ModalSteps } from "~/components/ui/ModalSteps";
 import { PasswordField } from "~/components/auth/PasswordField";
 import { SubmitButton } from "~/components/ui/SubmitButton";
 import { CopyButton } from "~/components/ui/CopyButton";
@@ -81,6 +82,7 @@ function TwoFactorSetupView({
   setupError,
   onCodeComplete,
   onStartSetup,
+  onBackToSetup,
 }: {
   isOpen: boolean;
   loading: boolean;
@@ -89,6 +91,7 @@ function TwoFactorSetupView({
   setupError: string | null;
   onCodeComplete: (code: string) => void;
   onStartSetup: (password: string) => void;
+  onBackToSetup: () => void;
 }) {
   const [password, setPassword] = useState("");
 
@@ -97,9 +100,13 @@ function TwoFactorSetupView({
   if (setupPayload) {
     return (
       <div className="space-y-4">
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
-          Etapa 2 de 2 · vincule o app
-        </p>
+        <ModalSteps
+          step={2}
+          total={2}
+          label="vincule o app"
+          onBack={onBackToSetup}
+          backDisabled={loading}
+        />
         <p className="text-[13px] font-medium text-ink/50 leading-relaxed">
           Aponte a câmera do seu app autenticador para o código abaixo.
         </p>
@@ -141,6 +148,7 @@ function TwoFactorSetupView({
         <OtpField
           label="Digite o código de 6 dígitos do app para confirmar."
           isOpen={isOpen}
+          autoFocus
           onComplete={onCodeComplete}
           disabled={loading}
           error={Boolean(error)}
@@ -159,9 +167,7 @@ function TwoFactorSetupView({
     >
       {setupError && <AlertMessage variant="error" message={setupError} />}
 
-      <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
-        Etapa 1 de 2 · prove que é você
-      </p>
+      <ModalSteps step={1} total={2} label="prove que é você" />
       <p className="text-[13px] font-medium text-ink/50 leading-relaxed">
         Confirme sua senha para gerar o código de configuração do app
         autenticador.
@@ -194,6 +200,7 @@ export function TwoFactorModal({ isOpen, onClose, enabled }: TwoFactorModalProps
     handleCodeComplete,
     handleDisable,
     handleStartSetup,
+    handleBackToSetup,
   } = useTwoFactorSetup({ isOpen, enabled, onClose });
 
   return (
@@ -220,6 +227,7 @@ export function TwoFactorModal({ isOpen, onClose, enabled }: TwoFactorModalProps
           setupError={setupError}
           onCodeComplete={handleCodeComplete}
           onStartSetup={handleStartSetup}
+          onBackToSetup={handleBackToSetup}
         />
       )}
     </Modal>

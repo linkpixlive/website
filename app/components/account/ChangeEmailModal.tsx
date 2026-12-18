@@ -7,6 +7,7 @@ import { PasswordField } from "~/components/auth/PasswordField";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { FormField } from "~/components/ui/FormField";
 import { Modal } from "~/components/ui/Modal";
+import { ModalSteps } from "~/components/ui/ModalSteps";
 import { SubmitButton } from "~/components/ui/SubmitButton";
 import { SECTION_HEADING_CLASS } from "~/components/ui/classes";
 import { useToast } from "~/contexts/useToast";
@@ -124,9 +125,17 @@ export function ChangeEmailModal({
             <AlertMessage variant="error" message={confirmError} />
           )}
 
-          <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
-            Etapa 2 de 2 · confirmação
-          </p>
+          <ModalSteps
+            step={2}
+            total={2}
+            label="confirmação"
+            onBack={() => {
+              setPending(false);
+              setCode("");
+              setConfirmError(null);
+            }}
+            backDisabled={confirming}
+          />
           <p className="text-[13px] font-medium leading-relaxed text-ink/50">
             Enviamos um código de 6 dígitos para o novo endereço. Informe o
             código para concluir a alteração.
@@ -134,6 +143,7 @@ export function ChangeEmailModal({
 
           <OtpField
             isOpen={isOpen}
+            autoFocus
             disabled={confirming}
             error={Boolean(confirmError)}
             onChange={setCode}
@@ -159,9 +169,7 @@ export function ChangeEmailModal({
           <AlertMessage variant="error" message={requestError} />
         )}
 
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
-          Etapa 1 de 2 · provas
-        </p>
+        <ModalSteps step={1} total={2} label="provas" />
         {currentEmail && (
           <div className="rounded-2xl bg-ink/5 px-4 py-3">
             <span className={`block ${SECTION_HEADING_CLASS}`}>

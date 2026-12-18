@@ -7,16 +7,24 @@ interface OtpInputProps {
   onChange?: (code: string) => void;
   disabled?: boolean;
   error?: boolean;
+  autoFocus?: boolean;
 }
 
-export function OtpInput({ length = 6, onComplete, onChange, disabled, error }: OtpInputProps) {
+export function OtpInput({
+  length = 6,
+  onComplete,
+  onChange,
+  disabled,
+  error,
+  autoFocus = false,
+}: OtpInputProps) {
   const firstRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (!disabled) {
+    if (autoFocus && !disabled) {
       firstRef.current?.focus();
     }
-  }, [disabled]);
+  }, [autoFocus, disabled]);
 
   return (
     <OTPField.Root

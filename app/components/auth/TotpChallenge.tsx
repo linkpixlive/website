@@ -38,6 +38,7 @@ export function TotpChallenge({
   return (
     <div className="space-y-6">
       <OtpField
+        autoFocus
         onComplete={handleTotpComplete}
         onChange={onClearError}
         disabled={loading}
