@@ -5,7 +5,7 @@ import {
   LegalPage,
   LegalSection,
 } from "~/components/landing/LegalPage";
-import { getEmailDomain } from "~/util/page-base";
+import { getContactEmail, getEmailDomain } from "~/util/page-base";
 import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/termos";
 
@@ -100,7 +100,8 @@ export default function Termos({ loaderData }: Route.ComponentProps) {
         <LegalSection title="Legislação e contato">
           <p>
             Estes termos são regidos pelas leis do Brasil, e eventuais disputas serão resolvidas
-            no foro do domicílio do usuário. Dúvidas sobre estes termos: suporte@{loaderData.emailDomain}.
+            no foro do domicílio do usuário. Dúvidas sobre estes termos:{" "}
+            {getContactEmail(loaderData.emailDomain)}.
           </p>
         </LegalSection>
       </LegalPage>

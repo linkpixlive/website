@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { LogoTile } from "~/components/ui/LogoTile";
+import { getContactEmail } from "~/util/page-base";
 
 const LEGAL_LINKS = [
   ["/termos", "Termos de uso", "termos"],
@@ -14,6 +15,7 @@ interface LegalShellProps {
 }
 
 export function LegalShell({ emailDomain, current, children }: LegalShellProps) {
+  const contactEmail = getContactEmail(emailDomain);
   return (
     <div className="landing-root flex min-h-dvh flex-col bg-canvas text-ink antialiased">
       <header className="flex h-header items-center justify-between px-6 md:px-12 lg:px-[120px]">
@@ -39,8 +41,8 @@ export function LegalShell({ emailDomain, current, children }: LegalShellProps) 
       <footer className="mx-auto w-full max-w-[760px] px-6 pb-10">
         <div className="flex flex-col gap-2 border-t border-ink/10 pt-6 text-[14px] tracking-[-0.6px] text-ink/40 md:flex-row md:items-center md:justify-between">
           <p>© 2026 LinkPix. Todos os direitos reservados.</p>
-          <a href={`mailto:suporte@${emailDomain}`} className="hover:text-ink">
-            suporte@{emailDomain}
+          <a href={`mailto:${contactEmail}`} className="hover:text-ink">
+            {contactEmail}
           </a>
         </div>
       </footer>

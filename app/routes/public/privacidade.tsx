@@ -1,6 +1,6 @@
 import { LegalShell } from "~/components/landing/LegalShell";
 import { LegalPage, LegalSection } from "~/components/landing/LegalPage";
-import { getEmailDomain } from "~/util/page-base";
+import { getContactEmail, getEmailDomain } from "~/util/page-base";
 import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/privacidade";
 
@@ -74,7 +74,7 @@ export default function Privacidade({ loaderData }: Route.ComponentProps) {
             Mantemos seus dados enquanto sua conta existir e pelo prazo exigido por obrigações
             legais e fiscais, como registros de transações. Você pode solicitar correção ou
             exclusão dos seus dados a qualquer momento pelo seu perfil ou escrevendo para
-            suporte@{loaderData.emailDomain}.
+            {getContactEmail(loaderData.emailDomain)}.
           </p>
         </LegalSection>
 
@@ -91,7 +91,7 @@ export default function Privacidade({ loaderData }: Route.ComponentProps) {
         </LegalSection>
 
         <LegalSection title="Contato">
-          <p>Dúvidas sobre esta política: suporte@{loaderData.emailDomain}.</p>
+          <p>Dúvidas sobre esta política: {getContactEmail(loaderData.emailDomain)}.</p>
         </LegalSection>
       </LegalPage>
     </LegalShell>

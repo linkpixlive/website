@@ -7,3 +7,8 @@ export function getPageBase(request: Request): string {
 export function getEmailDomain(request: Request): string {
   return new URL(request.url).hostname;
 }
+
+/** E-mail de contato público, com o domínio do ambiente atual. */
+export function getContactEmail(emailDomain: string): string {
+  return `contato@${emailDomain}`;
+}
