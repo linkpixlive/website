@@ -5,6 +5,7 @@ import { z } from "zod";
 import { authApi } from "~/api/modules/auth";
 import { AuthModal } from "~/components/auth/AuthModal";
 import { AlertMessage } from "~/components/ui/AlertMessage";
+import { FieldError } from "~/components/ui/FieldError";
 import { FormField } from "~/components/ui/FormField";
 import { SubmitButton } from "~/components/ui/SubmitButton";
 import { LINK_INK_CLASS } from "~/components/ui/classes";
@@ -52,7 +53,14 @@ export async function action({ request }: Route.ActionArgs) {
   return redirect(`/auth/verify-email?${params.toString()}`);
 }
 
-type RegisterFormValues = z.infer<typeof registerInitSchema>;
+const registerFormSchema = registerInitSchema.extend({
+  acceptedTerms: z.boolean().refine((v) => v, {
+    message:
+      "Aceite os Termos de Uso e a Política de Privacidade para continuar",
+  }),
+});
+
+type RegisterFormValues = z.infer<typeof registerFormSchema>;
 
 export default function Register({ loaderData, actionData }: Route.ComponentProps) {
   const { initialUsername, pageBase } = loaderData;
@@ -66,8 +74,8 @@ export default function Register({ loaderData, actionData }: Route.ComponentProp
     handleSubmit,
     formState: { errors },
   } = useForm<RegisterFormValues>({
-    resolver: zodResolver(registerInitSchema),
-    defaultValues: { email: "" },
+    resolver: zodResolver(registerFormSchema),
+    defaultValues: { email: "", acceptedTerms: false },
   });
 
   const onSubmit = (data: RegisterFormValues) => {
@@ -111,6 +119,37 @@ export default function Register({ loaderData, actionData }: Route.ComponentProp
           disabled={loading}
           autoFocus
         />
+
+        <div className="space-y-1.5">
+          <label className="flex cursor-pointer items-start gap-2.5 text-[13px] font-medium leading-snug text-ink/60">
+            <input
+              type="checkbox"
+              {...register("acceptedTerms")}
+              disabled={loading}
+              className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[var(--color-ink)]"
+            />
+            <span>
+              Li e aceito os{" "}
+              <Link
+                to="/termos"
+                onClick={(e) => e.stopPropagation()}
+                className={LINK_INK_CLASS}
+              >
+                Termos de Uso
+              </Link>{" "}
+              e a{" "}
+              <Link
+                to="/privacidade"
+                onClick={(e) => e.stopPropagation()}
+                className={LINK_INK_CLASS}
+              >
+                Política de Privacidade
+              </Link>
+              .
+            </span>
+          </label>
+          <FieldError message={errors.acceptedTerms?.message} />
+        </div>
 
         <SubmitButton loading={loading}>
           Continuar

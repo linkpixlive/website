@@ -40,7 +40,6 @@ export async function loader({ request }: Route.LoaderArgs) {
     usernameCandidate,
   );
   return {
-    email: parsedEmail.data,
     initialUsername: parsedUsername.success ? parsedUsername.data : "",
   };
 }
@@ -191,20 +190,7 @@ export default function RegisterComplete({
   const emailConfirmationError = apiError?.includes("Confirme seu e-mail");
 
   return (
-    <AuthModal
-      title="Finalize seu cadastro"
-      lede={
-        <>
-          E-mail confirmado:{" "}
-          <span className="font-semibold text-ink">{loaderData.email}</span>{" "}
-          ·{" "}
-          <Link to="/auth/register" className={LINK_INK_CLASS}>
-            usar outro e-mail
-          </Link>
-        </>
-      }
-      aside={{ to: "/auth/login", label: "Entrar" }}
-    >
+    <AuthModal title="Finalize seu cadastro">
       <form
         onSubmit={handleFormSubmit}
         onChange={() => {
@@ -273,30 +259,23 @@ export default function RegisterComplete({
               disabled={loading}
             />
 
-            <div className="space-y-1.5">
-              <FormField
-                label="CPF"
-                {...register("cpf")}
-                value={formatCpf(cpfValue)}
-                onChange={(e) => {
-                  const val = e.target.value.replace(/\D/g, "").slice(0, 11);
-                  setValue("cpf", val, {
-                    shouldDirty: true,
-                    shouldValidate: val.length === 11,
-                  });
-                }}
-                error={errors.cpf?.message}
-                icon="card"
-                placeholder="000.000.000-00"
-                inputMode="numeric"
-                disabled={loading}
-              />
-              {!errors.cpf?.message && (
-                <p className="text-xs font-medium text-muted">
-                  Usado para liberar seus saques via Pix.
-                </p>
-              )}
-            </div>
+            <FormField
+              label="CPF"
+              {...register("cpf")}
+              value={formatCpf(cpfValue)}
+              onChange={(e) => {
+                const val = e.target.value.replace(/\D/g, "").slice(0, 11);
+                setValue("cpf", val, {
+                  shouldDirty: true,
+                  shouldValidate: val.length === 11,
+                });
+              }}
+              error={errors.cpf?.message}
+              icon="user-id"
+              placeholder="000.000.000-00"
+              inputMode="numeric"
+              disabled={loading}
+            />
 
             <div className="mt-6 space-y-3">
               <SubmitButton type="button" onClick={() => handleNext(STEP_FIELDS[2])}>
