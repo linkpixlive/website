@@ -211,12 +211,7 @@ export default function RegisterComplete({
           </div>
         </div>
 
-        {(apiError || availabilityError) && (
-          <AlertMessage
-            variant="error"
-            message={availabilityError ?? apiError ?? ""}
-          />
-        )}
+        {apiError && <AlertMessage variant="error" message={apiError} />}
 
         {emailConfirmationError && (
           <div className="text-center">
@@ -228,14 +223,21 @@ export default function RegisterComplete({
 
         {step === 1 && (
           <div key="step-1" className="space-y-4 animate-fade-in">
-            <FormField
-              label="Usuário"
-              {...register("username")}
-              error={errors.username?.message ?? availabilityError ?? undefined}
-              prefix={hostPrefix || undefined}
-              disabled={loading || validatingUsername}
-              autoFocus
-            />
+            <div className="space-y-1.5">
+              <FormField
+                label="Usuário"
+                {...register("username")}
+                error={errors.username?.message ?? availabilityError ?? undefined}
+                prefix={hostPrefix || undefined}
+                disabled={loading || validatingUsername}
+                autoFocus
+              />
+              {!errors.username?.message && !availabilityError && (
+                <p className="text-xs font-medium text-muted">
+                  3 a 30 caracteres. Use letras, números e underscore.
+                </p>
+              )}
+            </div>
 
             <div className="mt-6">
               <SubmitButton

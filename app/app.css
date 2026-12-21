@@ -51,6 +51,7 @@
   --animate-slide-left: slide-left 0.26s ease-out;
   --animate-confirmed-pop: confirmed-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-confirmed-ring: confirmed-ring 0.9s ease-out 0.05s both;
+  --animate-check-pop: check-pop 0.18s ease-out;
   --animate-audio-play: audio-play 4s linear;
   --animate-echo-out: echo-out 5s ease-in forwards;
   --animate-equalizer: equalizer 0.9s ease-in-out infinite;
@@ -150,6 +151,17 @@
     to {
       opacity: 0;
       transform: scale(1.4);
+    }
+  }
+
+  @keyframes check-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
     }
   }
 

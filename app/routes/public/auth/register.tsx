@@ -1,11 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { Link, redirect, useNavigation, useSubmit } from "react-router";
 import { z } from "zod";
 import { authApi } from "~/api/modules/auth";
 import { AuthModal } from "~/components/auth/AuthModal";
 import { AlertMessage } from "~/components/ui/AlertMessage";
-import { FieldError } from "~/components/ui/FieldError";
+import { Checkbox } from "~/components/ui/Checkbox";
 import { FormField } from "~/components/ui/FormField";
 import { SubmitButton } from "~/components/ui/SubmitButton";
 import { LINK_INK_CLASS } from "~/components/ui/classes";
@@ -71,6 +71,7 @@ export default function Register({ loaderData, actionData }: Route.ComponentProp
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<RegisterFormValues>({
@@ -120,36 +121,45 @@ export default function Register({ loaderData, actionData }: Route.ComponentProp
           autoFocus
         />
 
-        <div className="space-y-1.5">
-          <label className="flex cursor-pointer items-start gap-2.5 text-[13px] font-medium leading-snug text-ink/60">
-            <input
-              type="checkbox"
-              {...register("acceptedTerms")}
-              disabled={loading}
-              className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[var(--color-ink)]"
-            />
-            <span>
-              Li e aceito os{" "}
-              <Link
-                to="/termos"
-                onClick={(e) => e.stopPropagation()}
-                className={LINK_INK_CLASS}
-              >
-                Termos de Uso
-              </Link>{" "}
-              e a{" "}
-              <Link
-                to="/privacidade"
-                onClick={(e) => e.stopPropagation()}
-                className={LINK_INK_CLASS}
-              >
-                Política de Privacidade
-              </Link>
-              .
-            </span>
-          </label>
-          <FieldError message={errors.acceptedTerms?.message} />
-        </div>
+        <label
+          className={`flex cursor-pointer items-start gap-2.5 text-xs font-medium leading-5 ${
+            errors.acceptedTerms
+              ? "animate-[shake_0.4s_ease-in-out] text-error-solid"
+              : "text-ink/50"
+          }`}
+        >
+          <Controller
+            control={control}
+            name="acceptedTerms"
+            render={({ field }) => (
+              <Checkbox
+                checked={field.value}
+                onCheckedChange={field.onChange}
+                disabled={loading}
+                invalid={!!errors.acceptedTerms}
+              />
+            )}
+          />
+          <span>
+            Aceito os{" "}
+            <Link
+              to="/termos"
+              onClick={(e) => e.stopPropagation()}
+              className="underline underline-offset-2"
+            >
+              Termos de Uso
+            </Link>{" "}
+            e a{" "}
+            <Link
+              to="/privacidade"
+              onClick={(e) => e.stopPropagation()}
+              className="underline underline-offset-2"
+            >
+              Política de Privacidade
+            </Link>
+            .
+          </span>
+        </label>
 
         <SubmitButton loading={loading}>
           Continuar
