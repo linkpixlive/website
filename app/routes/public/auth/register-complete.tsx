@@ -287,7 +287,7 @@ export default function RegisterComplete({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className={`text-[13px] ${LINK_INK_CLASS}`}
+                  className={`cursor-pointer text-[13px] ${LINK_INK_CLASS}`}
                 >
                   Voltar
                 </button>
@@ -326,7 +326,7 @@ export default function RegisterComplete({
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className={`text-[13px] ${LINK_INK_CLASS}`}
+                  className={`cursor-pointer text-[13px] ${LINK_INK_CLASS}`}
                 >
                   Voltar
                 </button>

@@ -144,6 +144,8 @@ export default function Register({ loaderData, actionData }: Route.ComponentProp
             Aceito os{" "}
             <Link
               to="/termos"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               className="underline underline-offset-2"
             >
@@ -152,6 +154,8 @@ export default function Register({ loaderData, actionData }: Route.ComponentProp
             e a{" "}
             <Link
               to="/privacidade"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               className="underline underline-offset-2"
             >
