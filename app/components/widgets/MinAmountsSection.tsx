@@ -33,20 +33,20 @@ export function MinAmountsSection({
       <div className="mt-5 divide-y divide-ink/10 border-t border-ink/10">
         <div className="py-4">
           <MoneyField
-            label="Mensagem de texto"
+            label="Mensagem com TTS"
             name="minTextAmount"
             defaultValue={String(settings.minTextAmount)}
-            hint="Abaixo desse valor, doações de texto serão bloqueadas."
+            hint="Abaixo desse valor, doações com mensagem e TTS serão bloqueadas."
             disabled={loading}
             onChange={() => onDirtyChange?.()}
           />
         </div>
         <div className="py-4">
           <MoneyField
-            label="Narração em áudio"
+            label="Voz gravada"
             name="minAudioAmount"
             defaultValue={String(settings.minAudioAmount)}
-            hint="Abaixo desse valor, doações por áudio serão bloqueadas."
+            hint="Abaixo desse valor, doações com voz gravada serão bloqueadas."
             disabled={loading}
             onChange={() => onDirtyChange?.()}
           />

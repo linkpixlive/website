@@ -26,6 +26,7 @@ import { ListIcon as ListLinear } from "@solar-icons/react/linear/list";
 import { LockIcon as LockLinear } from "@solar-icons/react/linear/lock";
 import { LogoutIcon as LogoutLinear } from "@solar-icons/react/linear/logout";
 import { MentionCircleIcon as MentionCircleLinear } from "@solar-icons/react/linear/mention-circle";
+import { MicrophoneIcon as MicrophoneLinear } from "@solar-icons/react/linear/microphone";
 import { MoonIcon as MoonLinear } from "@solar-icons/react/linear/moon";
 import { PauseIcon as PauseLinear } from "@solar-icons/react/linear/pause";
 import { PenNewRoundIcon as PenNewRoundLinear } from "@solar-icons/react/linear/pen-new-round";
@@ -36,6 +37,7 @@ import { SettingsIcon as SettingsLinear } from "@solar-icons/react/linear/settin
 import { SettingsMinimalisticIcon as SettingsMinimalisticLinear } from "@solar-icons/react/linear/settings-minimalistic";
 import { SkipNextIcon as SkipNextLinear } from "@solar-icons/react/linear/skip-next";
 import { SquareArrowRightUpIcon as SquareArrowRightUpLinear } from "@solar-icons/react/linear/square-arrow-right-up";
+import { StopCircleIcon as StopCircleLinear } from "@solar-icons/react/linear/stop-circle";
 import { SunIcon as SunLinear } from "@solar-icons/react/linear/sun";
 import { TestTubeMinimalisticIcon as TestTubeMinimalisticLinear } from "@solar-icons/react/linear/test-tube-minimalistic";
 import { TestTubeIcon as TestTubeLinear } from "@solar-icons/react/linear/test-tube";
@@ -75,6 +77,7 @@ import { ListIcon as ListOutline } from "@solar-icons/react/outline/list";
 import { LockIcon as LockOutline } from "@solar-icons/react/outline/lock";
 import { LogoutIcon as LogoutOutline } from "@solar-icons/react/outline/logout";
 import { MentionCircleIcon as MentionCircleOutline } from "@solar-icons/react/outline/mention-circle";
+import { MicrophoneIcon as MicrophoneOutline } from "@solar-icons/react/outline/microphone";
 import { MoonIcon as MoonOutline } from "@solar-icons/react/outline/moon";
 import { PauseIcon as PauseOutline } from "@solar-icons/react/outline/pause";
 import { PenNewRoundIcon as PenNewRoundOutline } from "@solar-icons/react/outline/pen-new-round";
@@ -85,6 +88,7 @@ import { SettingsIcon as SettingsOutline } from "@solar-icons/react/outline/sett
 import { SettingsMinimalisticIcon as SettingsMinimalisticOutline } from "@solar-icons/react/outline/settings-minimalistic";
 import { SkipNextIcon as SkipNextOutline } from "@solar-icons/react/outline/skip-next";
 import { SquareArrowRightUpIcon as SquareArrowRightUpOutline } from "@solar-icons/react/outline/square-arrow-right-up";
+import { StopCircleIcon as StopCircleOutline } from "@solar-icons/react/outline/stop-circle";
 import { SunIcon as SunOutline } from "@solar-icons/react/outline/sun";
 import { TestTubeMinimalisticIcon as TestTubeMinimalisticOutline } from "@solar-icons/react/outline/test-tube-minimalistic";
 import { TestTubeIcon as TestTubeOutline } from "@solar-icons/react/outline/test-tube";
@@ -124,6 +128,7 @@ import { ListIcon as ListBold } from "@solar-icons/react/bold/list";
 import { LockIcon as LockBold } from "@solar-icons/react/bold/lock";
 import { LogoutIcon as LogoutBold } from "@solar-icons/react/bold/logout";
 import { MentionCircleIcon as MentionCircleBold } from "@solar-icons/react/bold/mention-circle";
+import { MicrophoneIcon as MicrophoneBold } from "@solar-icons/react/bold/microphone";
 import { MoonIcon as MoonBold } from "@solar-icons/react/bold/moon";
 import { PauseIcon as PauseBold } from "@solar-icons/react/bold/pause";
 import { PenNewRoundIcon as PenNewRoundBold } from "@solar-icons/react/bold/pen-new-round";
@@ -134,6 +139,7 @@ import { SettingsIcon as SettingsBold } from "@solar-icons/react/bold/settings";
 import { SettingsMinimalisticIcon as SettingsMinimalisticBold } from "@solar-icons/react/bold/settings-minimalistic";
 import { SkipNextIcon as SkipNextBold } from "@solar-icons/react/bold/skip-next";
 import { SquareArrowRightUpIcon as SquareArrowRightUpBold } from "@solar-icons/react/bold/square-arrow-right-up";
+import { StopCircleIcon as StopCircleBold } from "@solar-icons/react/bold/stop-circle";
 import { SunIcon as SunBold } from "@solar-icons/react/bold/sun";
 import { TestTubeMinimalisticIcon as TestTubeMinimalisticBold } from "@solar-icons/react/bold/test-tube-minimalistic";
 import { TestTubeIcon as TestTubeBold } from "@solar-icons/react/bold/test-tube";
@@ -200,6 +206,7 @@ const REGISTRY = {
   lock: entry(LockLinear, LockOutline, LockBold),
   logout: entry(LogoutLinear, LogoutOutline, LogoutBold),
   "mention-circle": entry(MentionCircleLinear, MentionCircleOutline, MentionCircleBold),
+  microphone: entry(MicrophoneLinear, MicrophoneOutline, MicrophoneBold),
   moon: entry(MoonLinear, MoonOutline, MoonBold),
   pause: entry(PauseLinear, PauseOutline, PauseBold),
   "pen-new-round": entry(PenNewRoundLinear, PenNewRoundOutline, PenNewRoundBold),
@@ -218,6 +225,7 @@ const REGISTRY = {
     SquareArrowRightUpOutline,
     SquareArrowRightUpBold,
   ),
+  "stop-circle": entry(StopCircleLinear, StopCircleOutline, StopCircleBold),
   sun: entry(SunLinear, SunOutline, SunBold),
   "test-tube": entry(TestTubeLinear, TestTubeOutline, TestTubeBold),
   "test-tube-minimalistic": entry(

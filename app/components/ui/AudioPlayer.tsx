@@ -8,6 +8,7 @@ interface AudioPlayerProps {
   src: string;
   downloadName?: string;
   getDownloadBlob?: () => Promise<Blob>;
+  showDownload?: boolean;
 }
 
 function formatTime(seconds: number) {
@@ -21,6 +22,7 @@ export function AudioPlayer({
   src,
   downloadName,
   getDownloadBlob,
+  showDownload = true,
 }: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const { toast } = useToast();
@@ -146,20 +148,22 @@ export function AudioPlayer({
       <span className="text-[11px] font-semibold text-muted tabular-nums whitespace-nowrap">
         {formatTime(duration)}
       </span>
-      <button
-        type="button"
-        onClick={handleDownload}
-        disabled={downloading}
-        title="Baixar áudio"
-        aria-label={downloading ? "Baixando áudio" : "Baixar áudio"}
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink/60 transition-colors duration-150 outline-none hover:bg-ink/10 focus-visible:ring-2 focus-visible:ring-ink/20 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
-      >
-        {downloading ? (
-          <span className="h-4 w-4 rounded-full border-2 border-current/30 border-t-current animate-spin" />
-        ) : (
-          <Icon name="download-minimalistic" size={16} strokeWidth={2} />
-        )}
-      </button>
+      {showDownload && (
+        <button
+          type="button"
+          onClick={handleDownload}
+          disabled={downloading}
+          title="Baixar áudio"
+          aria-label={downloading ? "Baixando áudio" : "Baixar áudio"}
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink/60 transition-colors duration-150 outline-none hover:bg-ink/10 focus-visible:ring-2 focus-visible:ring-ink/20 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+        >
+          {downloading ? (
+            <span className="h-4 w-4 rounded-full border-2 border-current/30 border-t-current animate-spin" />
+          ) : (
+            <Icon name="download-minimalistic" size={16} strokeWidth={2} />
+          )}
+        </button>
+      )}
     </div>
   );
 }

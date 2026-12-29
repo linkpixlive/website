@@ -1,25 +1,43 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, FormProvider, type UseFormReturn } from "react-hook-form";
+import { FormProvider, type UseFormReturn } from "react-hook-form";
 import type { z } from "zod";
 import { FormField } from "~/components/ui/FormField";
 import { FieldError } from "~/components/ui/FieldError";
 import { SubmitButton } from "~/components/ui/SubmitButton";
 import { AutoGrowTextarea } from "~/components/ui/AutoGrowTextarea";
 import { CurrencyInput } from "~/components/ui/CurrencyInput";
+import { SegmentedControl } from "~/components/ui/SegmentedControl";
 import { AmountPresetPills } from "./AmountPresetPills";
+import { VoiceRecorder } from "./VoiceRecorder";
 import { VoiceSelectField } from "./VoiceSelectField";
-import { createDonationSchema, type DonationFormValues } from "~/validators/donation-validator";
+import {
+  createDonationSchema,
+  type DonationDraft,
+  type DonationMode,
+} from "~/validators/donation-validator";
 import { DEFAULT_VOICE_VALUE } from "./VoiceSelectField";
+import type { VoiceRecorderController } from "~/hooks/useVoiceRecorder";
 import type { StreamerProfile, TtsVoice } from "~/types/donation";
-import { formatCentsBRL, formatCentsToInput, parseCurrencyToCents } from "~/util/currency";
+import {
+  formatCentsBRL,
+  formatCentsToInput,
+  parseCurrencyToCents,
+} from "~/util/currency";
 import { SECTION_HEADING_CLASS } from "~/components/ui/classes";
 
 const AMOUNT_PRESET_MULTIPLIERS = [1, 1.2, 1.5, 2];
 const LOW_AMOUNT_PRESETS_CENTS = [500, 1000, 2000, 5000, 10000];
 const MIN_PRESET_GAP_CENTS = 200;
+const DONATION_MODE_OPTIONS = [
+  { value: "tts", label: "Mensagem com TTS" },
+  { value: "voice", label: "Gravar voz" },
+] as const satisfies readonly { value: DonationMode; label: string }[];
 
-export type DonationFormInput = z.input<ReturnType<typeof createDonationSchema>>;
-export type DonationFormOutput = z.output<ReturnType<typeof createDonationSchema>>;
+export type DonationFormInput = z.input<
+  ReturnType<typeof createDonationSchema>
+>;
+export type DonationFormOutput = z.output<
+  ReturnType<typeof createDonationSchema>
+>;
 
 export type DonationFormInstance = UseFormReturn<
   DonationFormInput,
@@ -32,7 +50,10 @@ interface DonationFormProps {
   voices: TtsVoice[];
   loading: boolean;
   form: DonationFormInstance;
-  onSubmit: (values: DonationFormValues) => void;
+  mode: DonationMode;
+  onModeChange: (mode: DonationMode) => void;
+  recorder: VoiceRecorderController;
+  onSubmit: (values: DonationDraft) => void;
 }
 
 export function DonationFormInner({
@@ -40,6 +61,9 @@ export function DonationFormInner({
   voices,
   loading,
   form,
+  mode,
+  onModeChange,
+  recorder,
   onSubmit,
 }: DonationFormProps) {
   const {
@@ -50,10 +74,13 @@ export function DonationFormInner({
     formState: { errors },
   } = form;
 
+  const isVoiceMode = mode === "voice";
   const watchedAmount = watch("amountText") ?? "";
   const watchedMessage = watch("message") ?? "";
   const watchedVoiceId = watch("voiceId") ?? null;
-  const minCents = Math.round(profile.minTextAmount * 100);
+  const minCents = Math.round(
+    (isVoiceMode ? profile.minAudioAmount : profile.minTextAmount) * 100,
+  );
   const amountPresets =
     minCents <= 1000
       ? [
@@ -67,15 +94,23 @@ export function DonationFormInner({
         );
 
   const handleAmountSelect = (cents: number) => {
-    setValue("amountText", formatCentsToInput(cents), { shouldValidate: true, shouldDirty: true });
+    setValue("amountText", formatCentsToInput(cents), {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
   };
 
   const submitHandler = handleSubmit((values) => {
     onSubmit({
+      mode,
       name: values.name,
-      message: values.message,
+      message: isVoiceMode ? "" : values.message,
       amount: values.amountText,
-      voiceId: values.voiceId && values.voiceId !== DEFAULT_VOICE_VALUE ? values.voiceId : null,
+      voiceId: isVoiceMode
+        ? null
+        : values.voiceId && values.voiceId !== DEFAULT_VOICE_VALUE
+          ? values.voiceId
+          : null,
     });
   });
 
@@ -89,6 +124,17 @@ export function DonationFormInner({
           Fazer uma doação
         </span>
 
+        {profile.voiceRecordingEnabled && (
+          <div className="flex">
+            <SegmentedControl
+              options={DONATION_MODE_OPTIONS}
+              value={mode}
+              onChange={onModeChange}
+              label="Tipo de mensagem"
+            />
+          </div>
+        )}
+
         <FormField
           label="Seu nome (opcional)"
           {...register("name")}
@@ -97,31 +143,51 @@ export function DonationFormInner({
           disabled={loading}
         />
 
-        <div className="flex flex-col gap-1.5 w-full">
-          <label htmlFor="donation-message" className="text-[13px] font-medium text-ink/60">
-            Mensagem
-          </label>
-          <AutoGrowTextarea
-            id="donation-message"
-            value={watchedMessage}
-            onChange={(value) => form.setValue("message", value, { shouldValidate: true, shouldDirty: true })}
-            maxLength={profile.maxLength}
-            placeholder="Mande um carinho (ou um desafio) para o streamer..."
+        {isVoiceMode ? (
+          <VoiceRecorder
+            recorder={recorder}
+            maxDurationSeconds={profile.maxVoiceDuration}
             disabled={loading}
-            showCounter
-            minRows={3}
-            maxRows={6}
-            className={
-              messageError
-                ? "border-error-solid focus:border-error-solid focus:ring-2 focus:ring-error-solid/20"
-                : undefined
-            }
+            error={errors.audioReady?.message}
           />
-          <FieldError message={messageError} />
-        </div>
+        ) : (
+          <div className="flex flex-col gap-1.5 w-full">
+            <label
+              htmlFor="donation-message"
+              className="text-[13px] font-medium text-ink/60"
+            >
+              Mensagem
+            </label>
+            <AutoGrowTextarea
+              id="donation-message"
+              value={watchedMessage}
+              onChange={(value) =>
+                setValue("message", value, {
+                  shouldValidate: true,
+                  shouldDirty: true,
+                })
+              }
+              maxLength={profile.maxLength}
+              placeholder="Mande um carinho (ou um desafio) para o streamer..."
+              disabled={loading}
+              showCounter
+              minRows={3}
+              maxRows={6}
+              className={
+                messageError
+                  ? "border-error-solid focus:border-error-solid focus:ring-2 focus:ring-error-solid/20"
+                  : undefined
+              }
+            />
+            <FieldError message={messageError} />
+          </div>
+        )}
 
         <div className="-mt-2 flex flex-col gap-2">
-          <label htmlFor="donation-amount" className="text-[13px] font-medium text-ink/60">
+          <label
+            htmlFor="donation-amount"
+            className="text-[13px] font-medium text-ink/60"
+          >
             Valor
           </label>
           <CurrencyInput
@@ -144,17 +210,23 @@ export function DonationFormInner({
           />
         </div>
 
-        <VoiceSelectField
-          voices={voices}
-          value={watchedVoiceId && watchedVoiceId !== DEFAULT_VOICE_VALUE ? watchedVoiceId : null}
-          onChange={(voiceId) =>
-            form.setValue("voiceId", voiceId ?? DEFAULT_VOICE_VALUE, {
-              shouldValidate: false,
-              shouldDirty: true,
-            })
-          }
-          disabled={loading}
-        />
+        {!isVoiceMode && (
+          <VoiceSelectField
+            voices={voices}
+            value={
+              watchedVoiceId && watchedVoiceId !== DEFAULT_VOICE_VALUE
+                ? watchedVoiceId
+                : null
+            }
+            onChange={(voiceId) =>
+              setValue("voiceId", voiceId ?? DEFAULT_VOICE_VALUE, {
+                shouldValidate: false,
+                shouldDirty: true,
+              })
+            }
+            disabled={loading}
+          />
+        )}
 
         <SubmitButton loading={loading}>
           Doar
