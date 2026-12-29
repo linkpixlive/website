@@ -10,6 +10,7 @@ import { pageTitle } from "~/util/page-title";
 import { normalizeUsername } from "~/util/username";
 import { UnifiedDonationCard } from "~/components/donate/UnifiedDonationCard";
 import { DonationFooter } from "~/components/donate/DonationFooter";
+import { ToastProvider } from "~/contexts/ToastProvider";
 import type { DonationRequest } from "~/validators/donation-validator";
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -68,16 +69,18 @@ export default function DonationPage() {
   }
 
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-6 sm:py-10">
-      <div className="w-full max-w-md flex flex-col gap-5 animate-fade-in">
-        <UnifiedDonationCard
-          profile={streamer}
-          voices={voices}
-          onCreateDonation={handleCreateDonation}
-        />
+    <ToastProvider>
+      <main className="flex flex-1 items-center justify-center px-4 py-6 sm:py-10">
+        <div className="w-full max-w-md flex flex-col gap-5 animate-fade-in">
+          <UnifiedDonationCard
+            profile={streamer}
+            voices={voices}
+            onCreateDonation={handleCreateDonation}
+          />
 
-        <DonationFooter />
-      </div>
-    </main>
+          <DonationFooter />
+        </div>
+      </main>
+    </ToastProvider>
   );
 }
