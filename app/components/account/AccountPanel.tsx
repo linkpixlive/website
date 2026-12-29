@@ -1,24 +1,77 @@
+import { useState } from "react";
+import type {
+  AccountSession,
+  AccountSessions,
+} from "~/api/modules/account-sessions";
+import type { AccountSettings } from "~/api/modules/account-settings";
+import { AlertMessage } from "~/components/ui/AlertMessage";
 import { Button } from "~/components/ui/Button";
+import { EyeToggleButton } from "~/components/ui/EyeToggleButton";
 import { Icon } from "~/components/ui/Icon";
 import { LINK_CLASS, SECTION_HEADING_CLASS } from "~/components/ui/classes";
-import type { AccountSettings } from "~/api/modules/account-settings";
+import { useToast } from "~/contexts/useToast";
+import {
+  formatSessionDateTime,
+  getRevokeLockMessage,
+} from "~/util/session-format";
 
 export function AccountPanel({
   settings,
+  sessions,
+  sessionsError,
+  sessionsLoading,
   onChangePassword,
   onChangeEmail,
   onToggleTwoFactor,
   onDeactivate,
+  onRevokeSession,
+  onRevokeOthers,
+  onReloadSessions,
 }: {
   settings?: AccountSettings;
+  sessions?: AccountSessions | null;
+  sessionsError?: string | null;
+  sessionsLoading?: boolean;
   onChangePassword: () => void;
   onChangeEmail: () => void;
   onToggleTwoFactor: () => void;
   onDeactivate: () => void;
+  onRevokeSession: (session: AccountSession) => void;
+  onRevokeOthers: () => void;
+  onReloadSessions: () => void;
 }) {
+  const { toast } = useToast();
+  const [showSensitive, setShowSensitive] = useState(false);
   const has2fa = settings?.has2fa ?? false;
   const email = settings?.email || "Carregando...";
   const verified = settings?.verifiedEmail ?? false;
+
+  const otherSessionsCount = sessions
+    ? sessions.sessions.filter((session) => !session.isCurrent).length
+    : 0;
+  const revokeLocked = sessions ? !sessions.canRevokeOthers : true;
+  const lockMessage = sessions
+    ? getRevokeLockMessage(
+        sessions.canRevokeOthers,
+        sessions.revokeAvailableAt,
+      )
+    : null;
+
+  const handleRevokeOthers = () => {
+    if (lockMessage) {
+      toast(lockMessage, "info");
+      return;
+    }
+    onRevokeOthers();
+  };
+
+  const handleRevokeSession = (session: AccountSession) => {
+    if (lockMessage) {
+      toast(lockMessage, "info");
+      return;
+    }
+    onRevokeSession(session);
+  };
 
   return (
     <div>
@@ -106,6 +159,107 @@ export function AccountPanel({
             </button>
           </div>
         </dl>
+      </section>
+
+      <section aria-label="Sessões ativas" className="mt-10">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5">
+            <h2 className={SECTION_HEADING_CLASS}>Sessões ativas</h2>
+            {sessions && sessions.sessions.length > 0 && (
+              <EyeToggleButton
+                visible={showSensitive}
+                onToggle={() => setShowSensitive((v) => !v)}
+                showLabel="Mostrar localização e IP"
+                hideLabel="Ocultar localização e IP"
+              />
+            )}
+          </div>
+          {sessions && (
+            <Button
+              type="button"
+              variant="danger-soft"
+              size="sm"
+              disabled={otherSessionsCount === 0}
+              aria-disabled={revokeLocked || undefined}
+              onClick={handleRevokeOthers}
+            >
+              Encerrar outras sessões
+            </Button>
+          )}
+        </div>
+
+        {sessionsError ? (
+          <div className="mt-3 space-y-3">
+            <AlertMessage variant="error" message={sessionsError} />
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              loading={sessionsLoading}
+              onClick={onReloadSessions}
+            >
+              Tentar novamente
+            </Button>
+          </div>
+        ) : sessions ? (
+          <>
+            <ul className="mt-2 divide-y divide-ink/10 border-y border-ink/10">
+              {sessions.sessions.map((session) => (
+                <li
+                  key={session.id}
+                  className="flex flex-col gap-3 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+                >
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-2 text-[15px] font-bold tracking-tight text-ink">
+                      <span className="break-words">
+                        {session.device ?? "Dispositivo não identificado"}
+                      </span>
+                      {session.isCurrent && (
+                        <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[11px] font-extrabold text-muted">
+                          Este dispositivo
+                        </span>
+                      )}
+                    </p>
+                    {session.createdAt ? (
+                      <>
+                        <p
+                          className={`mt-1 break-words text-xs font-medium text-muted ${
+                            showSensitive ? "" : "blur-[3px] select-none"
+                          }`}
+                        >
+                          {session.location ?? "Localização indisponível"} · IP{" "}
+                          {session.ip ?? "não identificado"}
+                        </p>
+                        <p className="mt-0.5 text-xs font-medium text-muted">
+                          Sessão iniciada em{" "}
+                          {formatSessionDateTime(session.createdAt)}
+                        </p>
+                      </>
+                    ) : (
+                      <p className="mt-1 text-xs font-medium text-muted">
+                        Dados de acesso indisponíveis
+                      </p>
+                    )}
+                  </div>
+                  {!session.isCurrent && (
+                    <button
+                      type="button"
+                      onClick={() => handleRevokeSession(session)}
+                      aria-disabled={revokeLocked || undefined}
+                      className={`shrink-0 self-start text-sm font-bold sm:self-auto ${
+                        revokeLocked
+                          ? "cursor-not-allowed text-muted no-underline"
+                          : "cursor-pointer text-error-solid underline underline-offset-4 transition-colors hover:text-error-solid/70"
+                      }`}
+                    >
+                      Sair
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
       </section>
 
       <section

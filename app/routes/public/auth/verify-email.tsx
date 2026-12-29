@@ -15,6 +15,7 @@ import { Spinner } from "~/components/ui/Spinner";
 import { LINK_INK_CLASS } from "~/components/ui/classes";
 import { useActionError } from "~/hooks/useActionError";
 import { useCountdown } from "~/hooks/useCountdown";
+import { getClientContextHeaders } from "~/util/client-context.server";
 import { createAuthCookie } from "~/util/session.server";
 import {
   registerInitSchema,
@@ -54,7 +55,10 @@ export async function action({ request }: Route.ActionArgs) {
     return { error: parsed.error.issues[0].message };
   }
 
-  const result = await authApi.verifyOtp({ otp, email });
+  const result = await authApi.verifyOtp(
+    { otp, email },
+    getClientContextHeaders(request),
+  );
 
   if (!result.success) {
     return { error: result.error.message };
