@@ -11,6 +11,8 @@ export type LoginResult =
   | string
   | components["schemas"]["Pending2faDto"];
 export type Login2faPayload = components["schemas"]["Login2faDto"];
+export type RevokeSessionsPayload = components["schemas"]["RevokeSessionsDto"];
+export type MessageResponse = components["schemas"]["MessageDto"];
 
 /** Resposta do verify-otp: JWT (conta existente), conclusão pendente (e-mail novo) ou 2FA */
 export type VerifyOtpResult =
@@ -39,4 +41,12 @@ export const authApi = {
     fetchApi<string>(api.post("/auth/forgot-password", body)),
   resetPassword: (body: ResetPasswordPayload) =>
     fetchApi<string>(api.post("/auth/reset-password", body)),
+  logout: (token: string | null) =>
+    fetchApi<MessageResponse>(
+      api.post("/auth/logout", undefined, { headers: authHeaders(token) }),
+    ),
+  logoutAll: (token: string | null, body: RevokeSessionsPayload) =>
+    fetchApi<MessageResponse>(
+      api.post("/auth/logout-all", body, { headers: authHeaders(token) }),
+    ),
 };

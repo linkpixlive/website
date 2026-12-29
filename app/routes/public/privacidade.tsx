@@ -12,7 +12,7 @@ export function meta() {
   return [{ title: pageTitle("Política de Privacidade") }];
 }
 
-const ULTIMA_ATUALIZACAO = "23/10/2026";
+const ULTIMA_ATUALIZACAO = "29/12/2026";
 
 export default function Privacidade({ loaderData }: Route.ComponentProps) {
   return (
@@ -29,7 +29,9 @@ export default function Privacidade({ loaderData }: Route.ComponentProps) {
           <p>
             <strong className="font-semibold text-ink">De creators:</strong> nome, e-mail, CPF,
             nome de usuário, chaves Pix cadastradas para saque e o histórico de doações e saques da
-            carteira.
+            carteira. Também registramos dados de acesso e sessão: endereço IP, dispositivo e
+            navegador, localização aproximada (cidade, estado e país, estimada a partir do IP) e
+            horários de login e de início de sessão.
           </p>
           <p>
             <strong className="font-semibold text-ink">De doadores:</strong> nome ou apelido, o
@@ -42,15 +44,18 @@ export default function Privacidade({ loaderData }: Route.ComponentProps) {
           <p>
             Usamos os dados coletados para criar e autenticar sua conta, operar a plataforma,
             processar saques, registrar o histórico de doações, fornecer suporte e gerar a narração
-            das mensagens de doação por voz com IA.
+            das mensagens de doação por voz com IA. Os dados de acesso e sessão são usados para
+            proteger sua conta: listar e encerrar dispositivos conectados e enviar alertas de novo
+            login por e-mail.
           </p>
         </LegalSection>
 
         <LegalSection title="Compartilhamento">
           <p>
             Não vendemos, alugamos ou compartilhamos dados pessoais com terceiros, exceto com
-            prestadores de serviço essenciais à operação (como hospedagem e o serviço de narração
-            por IA), quando necessário para processar um pagamento ou para cumprir obrigação legal.
+            prestadores de serviço essenciais à operação (como hospedagem, o serviço de narração
+            por IA, o provedor de envio de e-mails e o serviço de geolocalização aproximada por
+            IP), quando necessário para processar um pagamento ou para cumprir obrigação legal.
           </p>
         </LegalSection>
 
@@ -72,9 +77,11 @@ export default function Privacidade({ loaderData }: Route.ComponentProps) {
         <LegalSection title="Retenção e exclusão">
           <p>
             Mantemos seus dados enquanto sua conta existir e pelo prazo exigido por obrigações
-            legais e fiscais, como registros de transações. Você pode solicitar correção ou
-            exclusão dos seus dados a qualquer momento pelo seu perfil ou escrevendo para
-            {getContactEmail(loaderData.emailDomain)}.
+            legais e fiscais, como registros de transações. Os dados de acesso das sessões (IP,
+            dispositivo, localização aproximada e horário de login) são mantidos apenas enquanto a
+            sessão estiver ativa, por até 20 dias, e são removidos quando você encerra a sessão ou
+            ela expira. Você pode solicitar correção ou exclusão dos seus dados a qualquer momento
+            pelo seu perfil ou escrevendo para {getContactEmail(loaderData.emailDomain)}.
           </p>
         </LegalSection>
 

@@ -1,13 +1,27 @@
 import { useState } from "react";
-import { redirect, useActionData, useLoaderData } from "react-router";
+import {
+  redirect,
+  useActionData,
+  useLoaderData,
+  useRevalidator,
+} from "react-router";
+import {
+  accountSessionsApi,
+  type AccountSessions,
+} from "~/api/modules/account-sessions";
 import {
   accountSettingsApi,
   type AccountSettings,
 } from "~/api/modules/account-settings";
 import { AccountPanel } from "~/components/account/AccountPanel";
-import { PageHeader } from "~/components/dashboard/PageHeader";import { ChangeEmailModal } from "~/components/account/ChangeEmailModal";
+import { PageHeader } from "~/components/dashboard/PageHeader";
+import { ChangeEmailModal } from "~/components/account/ChangeEmailModal";
 import { ChangePasswordModal } from "~/components/account/ChangePasswordModal";
 import { DeactivateAccountModal } from "~/components/account/DeactivateAccountModal";
+import {
+  RevokeSessionsModal,
+  type RevokeTarget,
+} from "~/components/account/RevokeSessionsModal";
 import { TwoFactorModal } from "~/components/account/TwoFactorModal";
 import { clearAuthCookie, getAuthToken } from "~/util/session.server";
 import {
@@ -15,6 +29,7 @@ import {
   changePasswordActionSchema,
   confirmEmailChangeSchema,
   deactivateAccountSchema,
+  revokeSessionsSchema,
   setup2faSchema,
 } from "~/validators/account-validator";
 import { pageTitle } from "~/util/page-title";
@@ -42,15 +57,36 @@ export function meta() {
 export async function loader({ request }: Route.LoaderArgs) {
   const token = getAuthToken(request);
 
+  const [settingsResult, sessionsResult] = await Promise.allSettled([
+    accountSettingsApi.getSettings(token),
+    accountSessionsApi.listSessions(token),
+  ]);
+
   let settings = FALLBACK_SETTINGS;
-  try {
-    const res = await accountSettingsApi.getSettings(token);
-    if (res.success) settings = res.data;
-  } catch (err) {
-    console.error("Failed to load account settings:", err);
+  if (settingsResult.status === "rejected") {
+    console.error("Failed to load account settings:", settingsResult.reason);
+  } else if (settingsResult.value.success) {
+    settings = settingsResult.value.data;
+  } else {
+    console.error(
+      "Failed to load account settings:",
+      settingsResult.value.error.message,
+    );
   }
 
-  return { settings };
+  let sessions: AccountSessions | null = null;
+  let sessionsError: string | null = null;
+  if (sessionsResult.status === "rejected") {
+    sessionsError = "Não foi possível carregar as sessões ativas.";
+    console.error("Failed to load account sessions:", sessionsResult.reason);
+  } else if (sessionsResult.value.success) {
+    sessions = sessionsResult.value.data;
+  } else {
+    sessionsError = sessionsResult.value.error.message;
+    console.error("Failed to load account sessions:", sessionsError);
+  }
+
+  return { settings, sessions, sessionsError };
 }
 
 type AccountActionResult =
@@ -84,6 +120,12 @@ const optStr = (formData: FormData, key: string) => {
   const value = formData.get(key);
   return value ? String(value) : undefined;
 };
+
+const parseRevokeSessionsForm = (formData: FormData) =>
+  revokeSessionsSchema.safeParse({
+    password: str(formData, "password"),
+    totp: optStr(formData, "totp"),
+  });
 
 type IntentHandler = (
   token: string | null,
@@ -172,6 +214,33 @@ const intentHandlers: Record<string, IntentHandler> = {
       headers: { "Set-Cookie": clearAuthCookie() },
     });
   },
+  revokeSession: async (token, formData, intent) => {
+    const sid = str(formData, "sid");
+    if (!sid) return fail(intent, "Sessão inválida.");
+    const parsed = parseRevokeSessionsForm(formData);
+    if (!parsed.success) {
+      return fail(intent, parsed.error.issues[0]?.message ?? "Dados inválidos");
+    }
+    const res = await accountSessionsApi.revokeSession(
+      token,
+      sid,
+      parsed.data,
+    );
+    if (!res.success) return fail(intent, res.error.message);
+    return okMessage(intent, res.data.message);
+  },
+  revokeOthers: async (token, formData, intent) => {
+    const parsed = parseRevokeSessionsForm(formData);
+    if (!parsed.success) {
+      return fail(intent, parsed.error.issues[0]?.message ?? "Dados inválidos");
+    }
+    const res = await accountSessionsApi.revokeOtherSessions(
+      token,
+      parsed.data,
+    );
+    if (!res.success) return fail(intent, res.error.message);
+    return okMessage(intent, res.data.message);
+  },
 };
 
 export async function action({ request }: Route.ActionArgs) {
@@ -184,11 +253,13 @@ export async function action({ request }: Route.ActionArgs) {
 }
 
 export default function AccountPage() {
-  const { settings } = useLoaderData<typeof loader>();
+  const { settings, sessions, sessionsError } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
+  const revalidator = useRevalidator();
   const [modal, setModal] = useState<
     "password" | "email" | "2fa" | "deactivate" | null
   >(null);
+  const [revokeTarget, setRevokeTarget] = useState<RevokeTarget | null>(null);
 
   const deactivateActionError =
     actionData && "error" in actionData && actionData.action === "deactivate"
@@ -204,11 +275,31 @@ export default function AccountPage() {
 
       <AccountPanel
         settings={settings}
+        sessions={sessions}
+        sessionsError={sessionsError}
+        sessionsLoading={revalidator.state === "loading"}
         onChangePassword={() => setModal("password")}
         onChangeEmail={() => setModal("email")}
         onToggleTwoFactor={() => setModal("2fa")}
         onDeactivate={() => setModal("deactivate")}
+        onRevokeSession={(session) =>
+          setRevokeTarget({
+            kind: "session",
+            sid: session.id,
+            device: session.device,
+          })
+        }
+        onRevokeOthers={() => setRevokeTarget({ kind: "others" })}
+        onReloadSessions={() => revalidator.revalidate()}
       />
+      {revokeTarget && (
+        <RevokeSessionsModal
+          isOpen
+          has2fa={settings.has2fa}
+          target={revokeTarget}
+          onClose={() => setRevokeTarget(null)}
+        />
+      )}
       {modal === "deactivate" && (
         <DeactivateAccountModal
           isOpen
