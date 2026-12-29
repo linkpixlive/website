@@ -28,8 +28,8 @@ const AMOUNT_PRESET_MULTIPLIERS = [1, 1.2, 1.5, 2];
 const LOW_AMOUNT_PRESETS_CENTS = [500, 1000, 2000, 5000, 10000];
 const MIN_PRESET_GAP_CENTS = 200;
 const DONATION_MODE_OPTIONS = [
-  { value: "tts", label: "Mensagem com TTS" },
-  { value: "voice", label: "Gravar voz" },
+  { value: "tts", label: "Texto" },
+  { value: "voice", label: "Áudio" },
 ] as const satisfies readonly { value: DonationMode; label: string }[];
 
 export type DonationFormInput = z.input<
@@ -125,14 +125,13 @@ export function DonationFormInner({
         </span>
 
         {profile.voiceRecordingEnabled && (
-          <div className="flex">
-            <SegmentedControl
-              options={DONATION_MODE_OPTIONS}
-              value={mode}
-              onChange={onModeChange}
-              label="Tipo de mensagem"
-            />
-          </div>
+          <SegmentedControl
+            options={DONATION_MODE_OPTIONS}
+            value={mode}
+            onChange={onModeChange}
+            label="Tipo de mensagem"
+            fullWidth
+          />
         )}
 
         <FormField
