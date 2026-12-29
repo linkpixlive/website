@@ -61,6 +61,10 @@ export function DonationsView({
   const current =
     queue.find((d) => d.isCurrent) ?? (queue.length > 0 ? queue[0] : null);
   const currentId = current?.id ?? null;
+  const queuedIds = useMemo(
+    () => new Set(queue.filter((d) => !d.isTest).map((d) => d.id)),
+    [queue],
+  );
 
   const displayItemsWithCurrent = useMemo(() => {
     if (!current || current.isTest) return displayItems;
@@ -183,6 +187,7 @@ export function DonationsView({
             onReplay={handleReplay}
             replayLoading={replayLoading}
             currentId={currentId}
+            queuedIds={queuedIds}
             token={token}
           />
         </div>

@@ -9,7 +9,7 @@ export const ACCEPTED_AVATAR_TYPES = [
   "image/webp",
 ] as const;
 
-export const MAX_ORIGINAL_AVATAR_BYTES = 10 * 1024 * 1024;
+export const MAX_ORIGINAL_AVATAR_BYTES = 3 * 1024 * 1024;
 export const AVATAR_EXPORT_SIZE = 512;
 
 export function validateAvatarFile(file: {
@@ -20,7 +20,7 @@ export function validateAvatarFile(file: {
     return "Use uma imagem JPG, PNG ou WebP.";
   }
   if (file.size > MAX_ORIGINAL_AVATAR_BYTES) {
-    return "A imagem deve ter no máximo 10 MB.";
+    return "A imagem deve ter no máximo 3 MB.";
   }
   return null;
 }

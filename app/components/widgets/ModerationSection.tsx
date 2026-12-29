@@ -75,7 +75,12 @@ function MaxVoiceDurationField({
   );
 
   return (
-    <div className="flex max-w-sm flex-col gap-2">
+    <div
+      className={cn(
+        "mt-1 flex max-w-sm flex-col gap-2",
+        disabled && "opacity-50",
+      )}
+    >
       <div className="flex items-center justify-between gap-3">
         <label
           htmlFor="donation-max-voice-duration"
@@ -179,7 +184,7 @@ export function ModerationSection({
   ];
 
   return (
-    <section aria-labelledby="donation-moderation-heading">
+    <section aria-labelledby="donation-moderation-heading" className="mt-10">
       <p className={SECTION_HEADING_CLASS}>02 · O que é barrado</p>
       <h2
         id="donation-moderation-heading"
@@ -196,7 +201,7 @@ export function ModerationSection({
         />
       </div>
 
-      <div className="mt-4 border-t border-ink/10 pt-2">
+      <div className="mt-6">
         <ToggleRow
           label="Gravar voz"
           description="Permite que doadores enviem uma mensagem de voz gravada"
@@ -208,22 +213,14 @@ export function ModerationSection({
           }}
           disabled={loading}
         />
-        <div
-          aria-disabled={!voiceRecordingEnabled}
-          className={cn(
-            "ml-4 pl-2",
-            !voiceRecordingEnabled && "opacity-50",
-          )}
-        >
-          <MaxVoiceDurationField
-            defaultValue={settings.maxVoiceDuration ?? 60}
-            disabled={loading || !voiceRecordingEnabled}
-            onDirtyChange={markDirty}
-          />
-        </div>
+        <MaxVoiceDurationField
+          defaultValue={settings.maxVoiceDuration ?? 60}
+          disabled={loading || !voiceRecordingEnabled}
+          onDirtyChange={markDirty}
+        />
       </div>
 
-      <div className="mt-6 border-t border-ink/10 pt-2">
+      <div className="mt-8">
         <ToggleRow
           label="Moderação por IA"
           description="Desligada, nada é filtrado — nem as regras personalizadas"
@@ -237,11 +234,8 @@ export function ModerationSection({
         />
 
         <div
-          aria-disabled={filtersDisabled}
-          className={cn(
-            "ml-4 pl-2",
-            filtersDisabled && "opacity-50",
-          )}
+          aria-disabled={filtersDisabled || undefined}
+          className={cn(filtersDisabled && "opacity-50")}
         >
           {filterToggles.map((toggle) => (
             <ToggleRow

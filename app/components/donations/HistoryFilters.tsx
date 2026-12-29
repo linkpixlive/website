@@ -9,7 +9,7 @@ import { setParamOrDelete, updateParams } from "~/util/search-params";
 
 const statusOptions = [
   { value: "all", label: "Todos" },
-  { value: "paid", label: "Na fila" },
+  { value: "paid", label: "Não exibidos" },
   { value: "displayed", label: "Exibidos" },
 ] as const;
 

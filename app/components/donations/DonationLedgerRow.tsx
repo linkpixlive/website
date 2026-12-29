@@ -16,27 +16,34 @@ import {
 interface DonationLedgerRowProps {
   item: DonationHistory;
   isCurrent?: boolean;
+  inQueue?: boolean;
   onReplay?: (id: string) => void;
   replayLoading?: boolean;
   token?: string | null;
   now?: number | null;
 }
 
-function toneOf(item: DonationHistory, isCurrent: boolean): DonationStatusTone {
+function toneOf(
+  item: DonationHistory,
+  isCurrent: boolean,
+  inQueue: boolean,
+): DonationStatusTone {
   if (isCurrent) return "current";
   if (item.status === "displayed") return "displayed";
-  return "queued";
+  if (inQueue) return "queued";
+  return "notShown";
 }
 
 export function DonationLedgerRow({
   item,
   isCurrent = false,
+  inQueue = false,
   onReplay,
   replayLoading = false,
   token = null,
   now = null,
 }: DonationLedgerRowProps) {
-  const tone = toneOf(item, isCurrent);
+  const tone = toneOf(item, isCurrent, inQueue);
   const time = item.approvedAt ? formatTimestamp(item.approvedAt, now) : null;
 
   return (

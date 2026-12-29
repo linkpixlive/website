@@ -12,6 +12,7 @@ interface DonationLedgerProps {
   onReplay?: (id: string) => void;
   replayLoading?: string | null;
   currentId?: string | null;
+  queuedIds?: ReadonlySet<string>;
   token?: string | null;
 }
 
@@ -21,6 +22,7 @@ export function DonationLedger({
   onReplay,
   replayLoading,
   currentId,
+  queuedIds,
   token = null,
 }: DonationLedgerProps) {
   const now = useNow();
@@ -61,6 +63,7 @@ export function DonationLedger({
                 key={item.id}
                 item={item}
                 isCurrent={currentId === item.id}
+                inQueue={queuedIds?.has(item.id) ?? false}
                 onReplay={onReplay}
                 replayLoading={replayLoading === item.id}
                 token={token}

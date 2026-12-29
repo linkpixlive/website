@@ -49,7 +49,6 @@ export function AccountPanel({
   const otherSessionsCount = sessions
     ? sessions.sessions.filter((session) => !session.isCurrent).length
     : 0;
-  const revokeLocked = sessions ? !sessions.canRevokeOthers : true;
   const lockMessage = sessions
     ? getRevokeLockMessage(
         sessions.canRevokeOthers,
@@ -60,6 +59,10 @@ export function AccountPanel({
   const handleRevokeOthers = () => {
     if (lockMessage) {
       toast(lockMessage, "info");
+      return;
+    }
+    if (otherSessionsCount === 0) {
+      toast("Nenhuma outra sessão ativa.", "info");
       return;
     }
     onRevokeOthers();
@@ -179,8 +182,6 @@ export function AccountPanel({
               type="button"
               variant="danger-soft"
               size="sm"
-              disabled={otherSessionsCount === 0}
-              aria-disabled={revokeLocked || undefined}
               onClick={handleRevokeOthers}
             >
               Encerrar outras sessões
@@ -245,12 +246,7 @@ export function AccountPanel({
                     <button
                       type="button"
                       onClick={() => handleRevokeSession(session)}
-                      aria-disabled={revokeLocked || undefined}
-                      className={`shrink-0 self-start text-sm font-bold sm:self-auto ${
-                        revokeLocked
-                          ? "cursor-not-allowed text-muted no-underline"
-                          : "cursor-pointer text-error-solid underline underline-offset-4 transition-colors hover:text-error-solid/70"
-                      }`}
+                      className="shrink-0 self-start text-sm font-bold sm:self-auto cursor-pointer text-error-solid underline underline-offset-4 transition-colors hover:text-error-solid/70"
                     >
                       Sair
                     </button>

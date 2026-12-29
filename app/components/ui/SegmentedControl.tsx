@@ -37,20 +37,21 @@ export function SegmentedControl<T extends string>({
       <Tabs.List
         aria-label={label}
         className={cn(
-          "items-center gap-1 rounded-full border border-ink/10 bg-card p-1",
+          "relative items-center gap-1 rounded-full border border-ink/10 bg-card p-1",
           fullWidth ? "flex w-full" : "inline-flex",
         )}
       >
+        <Tabs.Indicator className="pointer-events-none absolute top-1 bottom-1 left-[var(--active-tab-left)] w-[var(--active-tab-width)] rounded-full bg-inverse shadow-xs transition-[left,width] duration-200 ease-out motion-reduce:transition-none" />
         {options.map((opt) => (
           <Tabs.Tab
             key={opt.value}
             value={opt.value}
             className={cn(
-              "rounded-full outline-none transition-all duration-150 cursor-pointer active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ink/20",
+              "relative z-10 rounded-full outline-none transition-colors duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-ink/20",
               SIZES[size].button,
               fullWidth && "flex-1",
               "text-ink/50 hover:text-ink",
-              "data-active:bg-inverse data-active:text-on-inverse data-active:shadow-xs data-active:hover:text-on-inverse",
+              "data-active:text-on-inverse data-active:hover:text-on-inverse",
             )}
           >
             {opt.label}

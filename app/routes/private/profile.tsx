@@ -206,7 +206,6 @@ export default function Profile() {
         displayName={displayName}
         displayUsername={displayUsername}
         photoUrl={photoUrl}
-        pageBase={pageBase}
       />
 
       <div className="my-8 h-px bg-ink/15" aria-hidden="true" />

@@ -18,13 +18,11 @@ export function ProfileShowcaseHeader({
   displayName,
   displayUsername,
   photoUrl,
-  pageBase,
 }: {
   user: LayoutUser;
   displayName: string;
   displayUsername: string;
   photoUrl: string | null;
-  pageBase: string;
 }) {
   const photoFetcher = useFetcher<ProfileActionResult>();
   const uploading = photoFetcher.state === "submitting";
@@ -101,12 +99,6 @@ export function ProfileShowcaseHeader({
           <p className="truncate text-sm font-medium text-muted mt-1">
             {displayUsername ? `@${displayUsername}` : user.email}
           </p>
-          {displayUsername && (
-            <p className="truncate font-mono text-xs text-muted mt-0.5">
-              {pageBase}
-              {displayUsername}
-            </p>
-          )}
         </div>
       </div>
 
@@ -179,7 +171,7 @@ export function ProfileShowcaseHeader({
       )}
 
       <p className="mt-3 text-xs font-medium leading-relaxed text-muted">
-        JPG, PNG ou WebP · até 10 MB · você ajusta o enquadramento antes de
+        JPG, PNG ou WebP · até 3 MB · você ajusta o enquadramento antes de
         salvar.
       </p>
 

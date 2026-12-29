@@ -1,6 +1,11 @@
 import { cn } from "~/util/cn";
 
-export type DonationStatusTone = "current" | "displayed" | "queued" | "test";
+export type DonationStatusTone =
+  | "current"
+  | "displayed"
+  | "queued"
+  | "notShown"
+  | "test";
 
 const TONES: Record<
   DonationStatusTone,
@@ -21,6 +26,11 @@ const TONES: Record<
     pill: "bg-highlight/15 text-ink",
     dot: "bg-highlight",
     label: "Na fila",
+  },
+  notShown: {
+    pill: "bg-ink/5 text-muted",
+    dot: "bg-muted",
+    label: "Não exibido",
   },
   test: { pill: "bg-ink/5 text-ink/50", label: "Teste" },
 };

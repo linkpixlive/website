@@ -128,8 +128,6 @@ export default function DonationSettingsPage() {
         onDirtyChange={() => setDirty(true)}
       />
 
-      <div aria-hidden="true" className="my-8 border-t border-ink/10" />
-
       <ModerationSection
         settings={settings}
         loading={loading}
@@ -137,7 +135,7 @@ export default function DonationSettingsPage() {
         onDirtyChange={() => setDirty(true)}
       />
 
-        <div className="mt-2 flex flex-col gap-2 border-t border-ink/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-8 flex flex-col gap-2 border-t border-ink/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <p
             aria-live="polite"
             className={`text-xs font-semibold ${dirty ? "text-ink/50" : "invisible"}`}
