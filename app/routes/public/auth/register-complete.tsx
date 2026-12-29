@@ -18,6 +18,7 @@ import {
   registerSchema,
 } from "~/validators/auth-validator";
 import { getPasswordStrength } from "~/validators/password";
+import { getClientContextHeaders } from "~/util/client-context.server";
 import { createAuthCookie } from "~/util/session.server";
 import { pageTitle } from "~/util/page-title";
 import type { Route } from "./+types/register-complete";
@@ -67,10 +68,13 @@ export async function action({ request }: Route.ActionArgs) {
 
   const { confirmPassword: _confirmPassword, ...registration } = parsed.data;
 
-  const result = await authApi.register({
-    ...registration,
-    email: parsedEmail.data,
-  });
+  const result = await authApi.register(
+    {
+      ...registration,
+      email: parsedEmail.data,
+    },
+    getClientContextHeaders(request),
+  );
 
   if (!result.success) {
     return { error: result.error.message };

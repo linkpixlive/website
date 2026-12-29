@@ -7,6 +7,7 @@ import { AlertMessage } from "~/components/ui/AlertMessage";
 import { Button } from "~/components/ui/Button";
 import { Icon } from "~/components/ui/Icon";
 import { LINK_CLASS, SECTION_HEADING_CLASS } from "~/components/ui/classes";
+import { useToast } from "~/contexts/useToast";
 import {
   formatSessionDateTime,
   getRevokeLockMessage,
@@ -37,6 +38,7 @@ export function AccountPanel({
   onRevokeOthers: () => void;
   onReloadSessions: () => void;
 }) {
+  const { toast } = useToast();
   const has2fa = settings?.has2fa ?? false;
   const email = settings?.email || "Carregando...";
   const verified = settings?.verifiedEmail ?? false;
@@ -51,6 +53,22 @@ export function AccountPanel({
         sessions.revokeAvailableAt,
       )
     : null;
+
+  const handleRevokeOthers = () => {
+    if (lockMessage) {
+      toast(lockMessage, "info");
+      return;
+    }
+    onRevokeOthers();
+  };
+
+  const handleRevokeSession = (session: AccountSession) => {
+    if (lockMessage) {
+      toast(lockMessage, "info");
+      return;
+    }
+    onRevokeSession(session);
+  };
 
   return (
     <div>
@@ -148,8 +166,9 @@ export function AccountPanel({
               type="button"
               variant="danger-soft"
               size="sm"
-              disabled={revokeLocked || otherSessionsCount === 0}
-              onClick={onRevokeOthers}
+              disabled={otherSessionsCount === 0}
+              aria-disabled={revokeLocked || undefined}
+              onClick={handleRevokeOthers}
             >
               Encerrar outras sessões
             </Button>
@@ -171,11 +190,6 @@ export function AccountPanel({
           </div>
         ) : sessions ? (
           <>
-            {lockMessage && (
-              <div className="mt-3">
-                <AlertMessage variant="info" message={lockMessage} />
-              </div>
-            )}
             <ul className="mt-2 divide-y divide-ink/10 border-y border-ink/10">
               {sessions.sessions.map((session) => (
                 <li
@@ -213,9 +227,13 @@ export function AccountPanel({
                   {!session.isCurrent && (
                     <button
                       type="button"
-                      onClick={() => onRevokeSession(session)}
-                      disabled={revokeLocked}
-                      className="shrink-0 self-start text-sm font-bold text-error-solid underline underline-offset-4 transition-colors hover:text-error-solid/70 disabled:cursor-not-allowed disabled:text-muted disabled:no-underline sm:self-auto cursor-pointer"
+                      onClick={() => handleRevokeSession(session)}
+                      aria-disabled={revokeLocked || undefined}
+                      className={`shrink-0 self-start text-sm font-bold sm:self-auto ${
+                        revokeLocked
+                          ? "cursor-not-allowed text-muted no-underline"
+                          : "cursor-pointer text-error-solid underline underline-offset-4 transition-colors hover:text-error-solid/70"
+                      }`}
                     >
                       Sair
                     </button>

@@ -27,7 +27,7 @@ export function getRevokeLockMessage(
   if (canRevokeOthers) return null;
 
   const base =
-    "Por segurança, encerrar outras sessões fica disponível 24 horas após o login.";
+    "Por segurança, encerrar sessões fica disponível 24 horas após o login.";
   return revokeAvailableAt
     ? `${base} Disponível em ${formatSessionDateTime(revokeAvailableAt)}.`
     : base;

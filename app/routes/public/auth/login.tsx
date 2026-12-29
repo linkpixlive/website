@@ -8,6 +8,7 @@ import {
 import { AuthModal } from "~/components/auth/AuthModal";
 import { LoginForm } from "~/components/auth/LoginForm";
 import { TotpChallenge } from "~/components/auth/TotpChallenge";
+import { getClientContextHeaders } from "~/util/client-context.server";
 import { createAuthCookie, getAuthToken } from "~/util/session.server";
 import { loginSchema } from "~/validators/auth-validator";
 import { pageTitle } from "~/util/page-title";
@@ -27,6 +28,7 @@ export async function action({ request }: Route.ActionArgs) {
   const intent = formData.get("intent");
   const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
+  const clientContext = getClientContextHeaders(request);
 
   if (intent === "totp") {
     const totp = String(formData.get("totp") ?? "");
@@ -34,7 +36,7 @@ export async function action({ request }: Route.ActionArgs) {
     if (totp.length !== 6 || !nonce) {
       return { error: "Código de verificação inválido." };
     }
-    return handleLogin2fa({ email, password, totp, nonce });
+    return handleLogin2fa({ email, password, totp, nonce }, clientContext);
   }
 
   const parsed = loginSchema.safeParse({ email, password });
@@ -42,7 +44,7 @@ export async function action({ request }: Route.ActionArgs) {
     return { error: parsed.error.issues[0].message };
   }
 
-  const result = await authApi.login({ email, password });
+  const result = await authApi.login({ email, password }, clientContext);
 
   if (!result.success) {
     const msg = result.error.message;
@@ -61,8 +63,11 @@ export async function action({ request }: Route.ActionArgs) {
   });
 }
 
-async function handleLogin2fa(body: Login2faPayload) {
-  const result = await authApi.login2fa(body);
+async function handleLogin2fa(
+  body: Login2faPayload,
+  clientContext: Record<string, string>,
+) {
+  const result = await authApi.login2fa(body, clientContext);
 
   if (!result.success) {
     return { error: result.error.message, requires2fa: true, nonce: body.nonce };

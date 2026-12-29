@@ -24,10 +24,10 @@ describe("session-format", () => {
 
   it("monta o aviso de bloqueio com e sem horário de liberação", () => {
     expect(getRevokeLockMessage(false, "2026-12-29T17:32:00.000Z")).toBe(
-      "Por segurança, encerrar outras sessões fica disponível 24 horas após o login. Disponível em 29/12/2026 às 14:32.",
+      "Por segurança, encerrar sessões fica disponível 24 horas após o login. Disponível em 29/12/2026 às 14:32.",
     );
     expect(getRevokeLockMessage(false, null)).toBe(
-      "Por segurança, encerrar outras sessões fica disponível 24 horas após o login.",
+      "Por segurança, encerrar sessões fica disponível 24 horas após o login.",
     );
   });
 });
