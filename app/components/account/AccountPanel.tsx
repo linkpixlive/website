@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type {
   AccountSession,
   AccountSessions,
@@ -5,6 +6,7 @@ import type {
 import type { AccountSettings } from "~/api/modules/account-settings";
 import { AlertMessage } from "~/components/ui/AlertMessage";
 import { Button } from "~/components/ui/Button";
+import { EyeToggleButton } from "~/components/ui/EyeToggleButton";
 import { Icon } from "~/components/ui/Icon";
 import { LINK_CLASS, SECTION_HEADING_CLASS } from "~/components/ui/classes";
 import { useToast } from "~/contexts/useToast";
@@ -39,6 +41,7 @@ export function AccountPanel({
   onReloadSessions: () => void;
 }) {
   const { toast } = useToast();
+  const [showSensitive, setShowSensitive] = useState(false);
   const has2fa = settings?.has2fa ?? false;
   const email = settings?.email || "Carregando...";
   const verified = settings?.verifiedEmail ?? false;
@@ -160,7 +163,17 @@ export function AccountPanel({
 
       <section aria-label="Sessões ativas" className="mt-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className={SECTION_HEADING_CLASS}>Sessões ativas</h2>
+          <div className="flex items-center gap-1.5">
+            <h2 className={SECTION_HEADING_CLASS}>Sessões ativas</h2>
+            {sessions && sessions.sessions.length > 0 && (
+              <EyeToggleButton
+                visible={showSensitive}
+                onToggle={() => setShowSensitive((v) => !v)}
+                showLabel="Mostrar localização e IP"
+                hideLabel="Ocultar localização e IP"
+              />
+            )}
+          </div>
           {sessions && (
             <Button
               type="button"
@@ -209,7 +222,11 @@ export function AccountPanel({
                     </p>
                     {session.createdAt ? (
                       <>
-                        <p className="mt-1 break-words text-xs font-medium text-muted">
+                        <p
+                          className={`mt-1 break-words text-xs font-medium text-muted ${
+                            showSensitive ? "" : "blur-[3px] select-none"
+                          }`}
+                        >
                           {session.location ?? "Localização indisponível"} · IP{" "}
                           {session.ip ?? "não identificado"}
                         </p>
