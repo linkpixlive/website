@@ -1,11 +1,16 @@
 import { useLoaderData, useParams } from "react-router";
 import type { Route } from "./+types/$username";
-import { createDonation, getStreamerByUsername, listVoices } from "~/api/modules/public-donations";
+import {
+  createDonation,
+  createVoiceDonation,
+  getStreamerByUsername,
+  listVoices,
+} from "~/api/modules/public-donations";
 import { pageTitle } from "~/util/page-title";
 import { normalizeUsername } from "~/util/username";
 import { UnifiedDonationCard } from "~/components/donate/UnifiedDonationCard";
 import { DonationFooter } from "~/components/donate/DonationFooter";
-import type { DonationFormValues } from "~/validators/donation-validator";
+import type { DonationRequest } from "~/validators/donation-validator";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   return [
@@ -35,9 +40,22 @@ export default function DonationPage() {
   const { streamer, voices } = useLoaderData<typeof loader>();
   const { username } = useParams();
 
-  async function handleCreateDonation(values: DonationFormValues) {
+  async function handleCreateDonation(values: DonationRequest) {
     const safeUsername = normalizeUsername(username);
     if (!safeUsername) throw new Error("Streamer inválido.");
+    if (values.mode === "voice") {
+      if (!values.audio) {
+        throw new Error("Grave uma mensagem de voz antes de enviar.");
+      }
+      return createVoiceDonation(
+        {
+          name: values.name,
+          amount: values.amount,
+          audio: values.audio,
+        },
+        safeUsername,
+      );
+    }
     return createDonation(
       {
         name: values.name,

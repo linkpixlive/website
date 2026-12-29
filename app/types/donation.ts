@@ -7,6 +7,8 @@ export interface StreamerProfile {
   minAudioAmount: number;
   minTextAmount: number;
   maxLength: number;
+  voiceRecordingEnabled: boolean;
+  maxVoiceDuration: number;
 }
 
 export interface TtsVoice {

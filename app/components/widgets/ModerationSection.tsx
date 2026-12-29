@@ -27,7 +27,7 @@ function MaxLengthField({
           htmlFor="donation-max-length"
           className="text-[13px] font-medium text-ink/50"
         >
-          Tamanho máximo
+          Tamanho máximo (TTS)
         </label>
         <span
           aria-live="polite"
@@ -53,10 +53,65 @@ function MaxLengthField({
         id="donation-max-length-hint"
         className="text-xs font-medium text-muted"
       >
-        Limite aplicado à mensagem na página de doação, na fila e no
-        overlay (máximo de 250 caracteres).
+        Limite da mensagem com TTS na página de doação, na fila e no
+        overlay (máximo de 250 caracteres). Não vale para voz gravada.
       </p>
       <input type="hidden" name="maxLength" value={String(maxLength)} />
+    </div>
+  );
+}
+
+function MaxVoiceDurationField({
+  defaultValue,
+  disabled,
+  onDirtyChange,
+}: {
+  defaultValue: number;
+  disabled: boolean;
+  onDirtyChange?: () => void;
+}) {
+  const [maxVoiceDuration, setMaxVoiceDuration] = useState<number>(
+    Math.min(Math.max(defaultValue, 5), 60),
+  );
+
+  return (
+    <div className="flex max-w-sm flex-col gap-2">
+      <div className="flex items-center justify-between gap-3">
+        <label
+          htmlFor="donation-max-voice-duration"
+          className="text-[13px] font-medium text-ink/50"
+        >
+          Duração máxima da gravação
+        </label>
+        <span aria-live="polite" className="text-sm font-bold text-ink">
+          {maxVoiceDuration} segundos
+        </span>
+      </div>
+      <RangeSlider
+        id="donation-max-voice-duration"
+        min={5}
+        max={60}
+        step={1}
+        value={maxVoiceDuration}
+        onChange={(value) => {
+          setMaxVoiceDuration(value);
+          onDirtyChange?.();
+        }}
+        disabled={disabled}
+        aria-describedby="donation-max-voice-duration-hint"
+      />
+      <p
+        id="donation-max-voice-duration-hint"
+        className="text-xs font-medium text-muted"
+      >
+        Tempo máximo que o doador pode gravar no modo de voz (entre 5 e 60
+        segundos).
+      </p>
+      <input
+        type="hidden"
+        name="maxVoiceDuration"
+        value={String(maxVoiceDuration)}
+      />
     </div>
   );
 }
@@ -83,6 +138,9 @@ export function ModerationSection({
     settings.filterHateSpeech ?? false,
   );
   const [customRules, setCustomRules] = useState(settings.customRules ?? "");
+  const [voiceRecordingEnabled, setVoiceRecordingEnabled] = useState(
+    settings.voiceRecordingEnabled ?? true,
+  );
 
   const filtersDisabled = loading || !aiModeration;
   const markDirty = () => onDirtyChange?.();
@@ -136,6 +194,33 @@ export function ModerationSection({
           disabled={loading}
           onDirtyChange={markDirty}
         />
+      </div>
+
+      <div className="mt-4 border-t border-ink/10 pt-2">
+        <ToggleRow
+          label="Gravar voz"
+          description="Permite que doadores enviem uma mensagem de voz gravada"
+          name="voiceRecordingEnabled"
+          checked={voiceRecordingEnabled}
+          onToggle={() => {
+            setVoiceRecordingEnabled((v) => !v);
+            markDirty();
+          }}
+          disabled={loading}
+        />
+        <div
+          aria-disabled={!voiceRecordingEnabled}
+          className={cn(
+            "ml-4 pl-2",
+            !voiceRecordingEnabled && "opacity-50",
+          )}
+        >
+          <MaxVoiceDurationField
+            defaultValue={settings.maxVoiceDuration ?? 60}
+            disabled={loading || !voiceRecordingEnabled}
+            onDirtyChange={markDirty}
+          />
+        </div>
       </div>
 
       <div className="mt-6 border-t border-ink/10 pt-2">

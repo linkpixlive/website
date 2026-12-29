@@ -277,6 +277,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/donations/donation/voice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Criar uma nova doação com voz gravada */
+        post: operations["DonationsController_voiceDonation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/donations/donation/{id}": {
         parameters: {
             query?: never;
@@ -1205,6 +1222,13 @@ export interface components {
             maxDonationAmount: number;
             /** @example 250 */
             maxLength: number;
+            /**
+             * @description Se doadores podem enviar mensagem de voz gravada
+             * @example true
+             */
+            voiceRecordingEnabled: boolean;
+            /** @example 60 */
+            maxVoiceDuration: number;
         };
         DonationDto: {
             /** @example John Doe */
@@ -1220,6 +1244,19 @@ export interface components {
             voiceId?: string | null;
             /** @example streamer_username */
             username: string;
+        };
+        VoiceDonationDto: {
+            /** @example John Doe */
+            name?: string;
+            /** @example 10 */
+            amount: number;
+            /** @example streamer_username */
+            username: string;
+            /**
+             * Format: binary
+             * @description Áudio WAV mono 16 kHz 16 bits (máx. 2 MiB)
+             */
+            audio?: string;
         };
         Decimal2: Record<string, never>;
         DonationEntity: {
@@ -1582,6 +1619,10 @@ export interface components {
             minAudioAmount: number;
             /** @example 1 */
             minTextAmount: number;
+            /** @example true */
+            voiceRecordingEnabled: boolean;
+            /** @example 60 */
+            maxVoiceDuration: number;
             /** @example false */
             aiModeration: boolean;
             /** @example true */
@@ -1609,6 +1650,13 @@ export interface components {
             minAudioAmount?: number;
             /** @example 1 */
             minTextAmount?: number;
+            /**
+             * @description Se doadores podem enviar mensagem de voz gravada
+             * @example true
+             */
+            voiceRecordingEnabled?: boolean;
+            /** @example 60 */
+            maxVoiceDuration?: number;
             /**
              * @description Toggle mestre da moderação IA — off desativa todos os filtros
              * @example false
@@ -2337,6 +2385,65 @@ export interface operations {
             };
             /** @description Muitas requisições (Limite de taxa). */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DonationsController_voiceDonation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["VoiceDonationDto"];
+            };
+        };
+        responses: {
+            /** @description Doação criada, retorna código Pix e informações da doação. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DonationEntity"];
+                };
+            };
+            /** @description Dados ou áudio inválidos */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Usuário não encontrado ou indisponível */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Áudio maior que 2 MiB */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Muitas requisições (Limite de taxa). */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Falha ao armazenar o áudio */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

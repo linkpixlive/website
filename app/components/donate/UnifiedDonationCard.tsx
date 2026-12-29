@@ -4,7 +4,7 @@ import type {
   StreamerProfile,
   TtsVoice,
 } from "~/types/donation";
-import type { DonationFormValues } from "~/validators/donation-validator";
+import type { DonationRequest } from "~/validators/donation-validator";
 import { DonationFormInner } from "./DonationForm";
 import { PaymentStep } from "./PaymentStep";
 import { StreamerProfileCard } from "./StreamerProfileCard";
@@ -14,7 +14,7 @@ import { cn } from "~/util/cn";
 interface UnifiedDonationCardProps {
   profile: StreamerProfile;
   voices: TtsVoice[];
-  onCreateDonation: (values: DonationFormValues) => Promise<DonationPayment>;
+  onCreateDonation: (values: DonationRequest) => Promise<DonationPayment>;
   className?: string;
 }
 
@@ -32,6 +32,9 @@ export function UnifiedDonationCard({
     error,
     status,
     connectionLost,
+    mode,
+    recorder,
+    handleModeChange,
     handleSubmit,
     handleRegenerate,
     handleEditDonation,
@@ -69,6 +72,9 @@ export function UnifiedDonationCard({
             voices={voices}
             loading={submitting || regenerating}
             form={form}
+            mode={mode}
+            onModeChange={handleModeChange}
+            recorder={recorder}
             onSubmit={handleSubmit}
           />
         ) : (

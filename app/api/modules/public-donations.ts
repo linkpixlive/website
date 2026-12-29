@@ -92,6 +92,8 @@ export function mapStreamerProfile(
     minAudioAmount: data.minAudioAmount,
     minTextAmount: data.minTextAmount,
     maxLength: Math.min(data.maxLength, 250),
+    voiceRecordingEnabled: data.voiceRecordingEnabled ?? false,
+    maxVoiceDuration: Math.min(data.maxVoiceDuration ?? 60, 60),
   };
 }
 
@@ -155,6 +157,50 @@ export async function createDonation(
 ): Promise<DonationPayment> {
   const res = await fetchApi<DonationApiResponse>(
     api.post("/donations/donation", buildDonationBody(input, username)),
+  );
+  if (!res.success) {
+    throw new DonationRequestError(
+      res.error.message || DEFAULT_ERROR_MESSAGE,
+      res.error.code,
+    );
+  }
+  return mapDonationPayment(res.data);
+}
+
+export interface CreateVoiceDonationInput {
+  name?: string;
+  amount: number;
+  audio: Blob;
+}
+
+export function buildVoiceDonationFormData(
+  input: CreateVoiceDonationInput,
+  username: string,
+): FormData {
+  if (!Number.isInteger(input.amount) || input.amount <= 0) {
+    throw new DonationRequestError("Valor da doação inválido.");
+  }
+  if ((input.name?.length ?? 0) > 100) {
+    throw new DonationRequestError("Dados da doação inválidos.");
+  }
+  const name = input.name?.trim();
+
+  const formData = new FormData();
+  if (name) formData.append("name", name);
+  formData.append("amount", (input.amount / 100).toFixed(2));
+  formData.append("username", username);
+  formData.append("audio", input.audio, "voice.wav");
+  return formData;
+}
+
+export async function createVoiceDonation(
+  input: CreateVoiceDonationInput,
+  username: string,
+): Promise<DonationPayment> {
+  const res = await fetchApi<DonationApiResponse>(
+    api.post("/donations/donation/voice", buildVoiceDonationFormData(input, username), {
+      timeout: 45_000,
+    }),
   );
   if (!res.success) {
     throw new DonationRequestError(

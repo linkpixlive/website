@@ -1,14 +1,19 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { useDonationStatus } from "~/hooks/useDonationStatus";
+import { useVoiceRecorder } from "~/hooks/useVoiceRecorder";
 import { DonationRequestError } from "~/api/modules/public-donations";
 import type {
   DonationPayment,
   StreamerProfile,
 } from "~/types/donation";
-import type { DonationFormValues } from "~/validators/donation-validator";
+import type {
+  DonationDraft,
+  DonationMode,
+  DonationRequest,
+} from "~/validators/donation-validator";
 import { createDonationSchema } from "~/validators/donation-validator";
 import {
   type DonationFormInput,
@@ -44,35 +49,69 @@ export function useDonationPayment({
   onCreateDonation,
 }: {
   profile: StreamerProfile;
-  onCreateDonation: (values: DonationFormValues) => Promise<DonationPayment>;
+  onCreateDonation: (values: DonationRequest) => Promise<DonationPayment>;
 }) {
   const navigate = useNavigate();
   const [payment, setPayment] = useState<DonationPayment | null>(null);
-  const [donation, setDonation] = useState<DonationFormValues | null>(null);
+  const [donation, setDonation] = useState<DonationRequest | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [regenerating, setRegenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [mode, setMode] = useState<DonationMode>("tts");
+  const recorder = useVoiceRecorder(profile.maxVoiceDuration);
   const { status, connectionLost } = useDonationStatus(payment?.id ?? null, {
     enabled: !!payment,
   });
 
+  const minAmountCents = Math.round(
+    (mode === "voice" ? profile.minAudioAmount : profile.minTextAmount) * 100,
+  );
+  const resolver = useMemo(
+    () =>
+      zodResolver(
+        createDonationSchema(mode, profile.maxLength, minAmountCents),
+      ),
+    [mode, profile.maxLength, minAmountCents],
+  );
+
   const form = useForm<DonationFormInput, unknown, DonationFormOutput>({
-    resolver: zodResolver(
-      createDonationSchema(profile.maxLength, profile.minTextAmount * 100),
-    ),
+    resolver,
     defaultValues: {
       name: "",
       message: "",
       amountText: "",
       voiceId: DEFAULT_VOICE_VALUE,
+      audioReady: false,
     },
   });
+
+  useEffect(() => {
+    form.setValue("audioReady", recorder.status === "ready");
+    if (recorder.status === "ready") {
+      form.clearErrors("audioReady");
+    }
+  }, [recorder.status, form]);
 
   useEffect(() => {
     if (payment && status === "paid") {
       navigate(`/doacao/${payment.id}`);
     }
   }, [payment, status, navigate]);
+
+  function handleModeChange(nextMode: DonationMode) {
+    if (nextMode === mode) return;
+    if (nextMode === "voice" && !profile.voiceRecordingEnabled) return;
+    setMode(nextMode);
+    form.clearErrors();
+    if (
+      nextMode === "tts" &&
+      (recorder.status === "requesting" ||
+        recorder.status === "recording" ||
+        recorder.status === "processing")
+    ) {
+      recorder.reset();
+    }
+  }
 
   async function runDonationTask(
     task: () => Promise<DonationPayment>,
@@ -95,13 +134,21 @@ export function useDonationPayment({
     }
   }
 
-  async function handleSubmit(values: DonationFormValues) {
+  async function handleSubmit(values: DonationDraft) {
+    const audio = values.mode === "voice" ? recorder.blob : null;
+    if (values.mode === "voice" && !audio) {
+      form.setError("audioReady", {
+        message: "Grave uma mensagem de voz antes de enviar.",
+      });
+      return;
+    }
+    const request: DonationRequest = { ...values, audio };
     const result = await runDonationTask(
-      () => onCreateDonation(values),
+      () => onCreateDonation(request),
       "Não foi possível criar a doação. Tente novamente.",
       setSubmitting,
     );
-    if (result) setDonation(values);
+    if (result) setDonation(request);
   }
 
   async function handleRegenerate() {
@@ -125,6 +172,9 @@ export function useDonationPayment({
     error,
     status,
     connectionLost,
+    mode,
+    recorder,
+    handleModeChange,
     handleSubmit,
     handleRegenerate,
     handleEditDonation,
