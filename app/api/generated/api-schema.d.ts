@@ -183,7 +183,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Sair de todos os dispositivos */
+        /** Encerrar todas as outras sessões */
         post: operations["AuthController_logoutAll"];
         delete?: never;
         options?: never;
@@ -221,108 +221,6 @@ export interface paths {
         post?: never;
         /** Remover a foto de perfil */
         delete: operations["ProfileController_removeProfilePhoto"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/dashboard/stats": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Obter estatísticas de doações do período (padrão 7 dias) */
-        get: operations["DashboardController_getStats"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/donations/user/{username}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Obter informações públicas do usuário */
-        get: operations["DonationsController_getUser"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/donations/donation": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Criar uma nova doação */
-        post: operations["DonationsController_donation"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/donations/donation/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Obter status de pagamento de uma doação */
-        get: operations["DonationsController_getDonation"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/donations/history": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Obter histórico de doações paginado */
-        get: operations["DonationsController_getHistory"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/donations/history/{id}/audio": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Baixar áudio da doação como anexo */
-        get: operations["DonationsController_downloadAudio"];
-        put?: never;
-        post?: never;
-        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -476,6 +374,108 @@ export interface paths {
         put?: never;
         /** Readicionar doação à fila de alertas para repetir */
         post: operations["OverlayController_replay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/dashboard/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter estatísticas de doações do período (padrão 7 dias) */
+        get: operations["DashboardController_getStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/donations/user/{username}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter informações públicas do usuário */
+        get: operations["DonationsController_getUser"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/donations/donation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Criar uma nova doação */
+        post: operations["DonationsController_donation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/donations/donation/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter status de pagamento de uma doação */
+        get: operations["DonationsController_getDonation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/donations/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter histórico de doações paginado */
+        get: operations["DonationsController_getHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/donations/history/{id}/audio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Baixar áudio da doação como anexo */
+        get: operations["DonationsController_downloadAudio"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -754,6 +754,40 @@ export interface paths {
         get: operations["AccountController_getSettings"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/account/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar sessões ativas (dispositivos conectados) */
+        get: operations["AccountController_getSessions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/account/sessions/{sid}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Encerrar uma sessão específica */
+        post: operations["AccountController_revokeSession"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1061,12 +1095,41 @@ export interface components {
             /** @example false */
             totpEnabled: boolean;
         };
+        RevokeSessionsDto: {
+            /** @example P@ssword123 */
+            password: string;
+            /** @example 123456 */
+            totp?: string;
+        };
+        MessageDto: {
+            /** @example Operação realizada com sucesso. */
+            message: string;
+        };
         UpdateUsernameDto: {
             newUsername: string;
         };
         UploadProfilePhotoDto: {
             /** Format: binary */
             file: string;
+        };
+        PublicWidgetEntity: {
+            /** @enum {string} */
+            type: "overlay" | "qrcode";
+            active: boolean;
+            settings: Record<string, never>;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        Object: Record<string, never>;
+        WidgetEntity: {
+            /** @example a1b2c3d4-e5f6-g7h8-i9j0-k1l2m3n4o5p6 */
+            token: string;
+            /** @enum {string} */
+            type: "overlay" | "qrcode";
+            active: boolean;
+            settings: Record<string, never>;
+            /** Format: date-time */
+            updatedAt: string;
         };
         DashboardLargestDonation: {
             /**
@@ -1343,25 +1406,6 @@ export interface components {
         PaginatedDonationHistoryResponse: {
             items: components["schemas"]["DonationHistoryEntity"][];
             meta: components["schemas"]["PaginationMetaDto"];
-        };
-        PublicWidgetEntity: {
-            /** @enum {string} */
-            type: "overlay" | "qrcode";
-            active: boolean;
-            settings: Record<string, never>;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        Object: Record<string, never>;
-        WidgetEntity: {
-            /** @example a1b2c3d4-e5f6-g7h8-i9j0-k1l2m3n4o5p6 */
-            token: string;
-            /** @enum {string} */
-            type: "overlay" | "qrcode";
-            active: boolean;
-            settings: Record<string, never>;
-            /** Format: date-time */
-            updatedAt: string;
         };
         PublicVoiceEntity: {
             /** @example uuid-123 */
@@ -1646,6 +1690,36 @@ export interface components {
              */
             verifiedEmail: boolean;
         };
+        AccountSessionEntity: {
+            /**
+             * Format: uuid
+             * @example a1b2c3d4-e5f6-7890-abcd-ef1234567890
+             */
+            id: string;
+            /** @example Chrome no Windows */
+            device: string | null;
+            /** @example 203.0.113.10 */
+            ip: string | null;
+            /** @example Sao Paulo, SP, Brasil */
+            location: string | null;
+            /**
+             * @description Data/hora do login; null em sessões criadas antes do registro de metadados.
+             * @example 2026-12-28T17:32:00.000Z
+             */
+            createdAt: string | null;
+            /** @example true */
+            isCurrent: boolean;
+        };
+        AccountSessionsEntity: {
+            sessions: components["schemas"]["AccountSessionEntity"][];
+            /** @example false */
+            canRevokeOthers: boolean;
+            /**
+             * @description Horário em que a sessão atual completa 24 horas; null quando já pode revogar outras sessões.
+             * @example 2026-12-29T17:32:00.000Z
+             */
+            revokeAvailableAt: string | null;
+        };
         UpdateProfileDto: {
             /** @example John Doe */
             name?: string;
@@ -1664,10 +1738,6 @@ export interface components {
             password: string;
             /** @example 123456 */
             totp?: string;
-        };
-        MessageDto: {
-            /** @example Operação realizada com sucesso. */
-            message: string;
         };
         ConfirmEmailChangeDto: {
             /** @example 123456 */
@@ -2119,10 +2189,44 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevokeSessionsDto"];
+            };
+        };
         responses: {
-            /** @description Sessão encerrada em todos os dispositivos. */
+            /** @description Outras sessões encerradas; a sessão atual foi mantida. */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDto"];
+                };
+            };
+            /** @description Dados inválidos. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Reautenticação inválida. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sessão atual com menos de 24 horas: gerenciamento de outras sessões indisponível. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Muitas solicitações. */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2220,6 +2324,204 @@ export interface operations {
             };
             /** @description Não autorizado. */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    WidgetsController_getPublicSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicWidgetEntity"];
+                };
+            };
+        };
+    };
+    WidgetsController_getSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                type: components["schemas"]["Object"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetEntity"];
+                };
+            };
+        };
+    };
+    WidgetsController_upsertSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                type: components["schemas"]["Object"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetEntity"];
+                };
+            };
+        };
+    };
+    WidgetsController_resetToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                type: components["schemas"]["Object"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetEntity"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OverlayController_test: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OverlayController_togglePause: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    OverlayController_skip: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OverlayController_clearQueue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OverlayController_removeFromQueue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                donationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OverlayController_replay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                donationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2448,204 +2750,6 @@ export interface operations {
             };
             /** @description Áudio não disponível. */
             404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    WidgetsController_getPublicSettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                token: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PublicWidgetEntity"];
-                };
-            };
-        };
-    };
-    WidgetsController_getSettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                type: components["schemas"]["Object"];
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WidgetEntity"];
-                };
-            };
-        };
-    };
-    WidgetsController_upsertSettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                type: components["schemas"]["Object"];
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WidgetEntity"];
-                };
-            };
-        };
-    };
-    WidgetsController_resetToken: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                type: components["schemas"]["Object"];
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WidgetEntity"];
-                };
-            };
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    OverlayController_test: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    OverlayController_togglePause: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    OverlayController_skip: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    OverlayController_clearQueue: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    OverlayController_removeFromQueue: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                donationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    OverlayController_replay: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                donationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3301,6 +3405,94 @@ export interface operations {
             };
             /** @description Não autorizado. */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AccountController_getSessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sessões ativas retornadas com sucesso. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountSessionsEntity"];
+                };
+            };
+            /** @description Não autorizado. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AccountController_revokeSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevokeSessionsDto"];
+            };
+        };
+        responses: {
+            /** @description Sessão encerrada com sucesso. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDto"];
+                };
+            };
+            /** @description Sessão atual não pode ser revogada por este endpoint. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Reautenticação inválida. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sessão atual com menos de 24 horas: gerenciamento de outras sessões indisponível. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sessão não encontrada. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Muitas solicitações. */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

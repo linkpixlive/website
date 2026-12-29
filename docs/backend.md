@@ -21,4 +21,4 @@ Um arquivo por domínio; única porta de entrada do server. Contém chamadas + m
 
 ## Auth
 
-Cookie `auth_token` 7d `HttpOnly; SameSite=Strict; Path=/` (`util/session.server.ts`). `requireValidAuth` (`util/auth.server.ts`) valida via `GET /auth/me`: 401 → `/auth/login` (limpa cookie), resto → `/indisponivel`.
+Cookie `auth_token` 20d `HttpOnly; SameSite=Strict; Path=/` (`util/session.server.ts`; acompanha `JWT_EXPIRES_IN_DAYS` padrão do backend — mudar um exige ajustar o outro). `requireValidAuth` (`util/auth.server.ts`) valida via `GET /auth/me`: 401 → `/auth/login` (limpa cookie), resto → `/indisponivel`. O intent `logout` (`routes/private/wallet.tsx`) chama `POST /auth/logout` antes de limpar o cookie; falha na chamada ainda limpa o cookie e registra o erro.

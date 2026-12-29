@@ -1,5 +1,6 @@
 export function createAuthCookie(token: string): string {
-  const maxAge = 7 * 24 * 60 * 60; // 7 days
+  // Acompanha JWT_EXPIRES_IN_DAYS (padrão 20) do backend; mudar um exige ajustar o outro.
+  const maxAge = 20 * 24 * 60 * 60;
   const isProduction = process.env.NODE_ENV === "production";
 
   const parts = [

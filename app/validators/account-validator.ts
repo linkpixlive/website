@@ -64,3 +64,10 @@ export const confirmEmailChangeSchema = z.object({
 });
 
 export type ConfirmEmailChangeValues = z.infer<typeof confirmEmailChangeSchema>;
+
+export const revokeSessionsSchema = z.object({
+  password: z.string().min(1, "Confirme com sua senha"),
+  totp: totpField,
+});
+
+export type RevokeSessionsValues = z.infer<typeof revokeSessionsSchema>;

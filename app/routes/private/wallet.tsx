@@ -7,6 +7,7 @@ import {
   useSearchParams,
 } from "react-router";
 import { accountSettingsApi } from "~/api/modules/account-settings";
+import { authApi } from "~/api/modules/auth";
 import { pixKeysApi } from "~/api/modules/pix-keys";
 import { walletsApi } from "~/api/modules/wallets";
 import {
@@ -199,7 +200,11 @@ type WalletIntentHandler = (
 ) => Promise<WalletActionResult>;
 
 const intentHandlers: Record<string, WalletIntentHandler> = {
-  logout: async () => {
+  logout: async (token) => {
+    const res = await authApi.logout(token);
+    if (!res.success) {
+      console.error("Failed to revoke session on logout:", res.error.message);
+    }
     throw redirect("/auth/login", {
       headers: { "Set-Cookie": clearAuthCookie() },
     });
