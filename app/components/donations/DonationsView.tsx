@@ -13,7 +13,6 @@ import { useDonationsPage } from "~/components/queue/useDonationsPage";
 import { Button } from "~/components/ui/Button";
 import { Icon } from "~/components/ui/Icon";
 import { Pagination } from "~/components/ui/Pagination";
-import { SegmentedControl } from "~/components/ui/SegmentedControl";
 import { usePageParam } from "~/hooks/usePageParam";
 import { DEFAULT_HISTORY_DAYS } from "~/util/history-filters";
 
@@ -49,7 +48,6 @@ export function DonationsView({
     queue,
     isPaused,
     liveItems,
-    liveTotal,
     actionLoading,
     replayLoading,
     handleTogglePause,
@@ -61,7 +59,6 @@ export function DonationsView({
 
   const loadingData = navigation.state === "loading";
   const displayItems = liveItems;
-  const displayTotal = liveTotal;
 
   const current =
     queue.find((d) => d.isCurrent) ?? (queue.length > 0 ? queue[0] : null);
@@ -94,17 +91,6 @@ export function DonationsView({
       "width=1024,height=800,resizable=yes,scrollbars=yes",
     );
   };
-
-  const viewOptions = [
-    {
-      value: "history" as const,
-      label: displayTotal > 0 ? `Histórico (${displayTotal})` : "Histórico",
-    },
-    {
-      value: "queue" as const,
-      label: queue.length > 0 ? `Fila (${queue.length})` : "Fila",
-    },
-  ];
 
   return (
     <div>
@@ -176,34 +162,30 @@ export function DonationsView({
         }
         className="mt-8 border-t border-ink/10 pt-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 min-h-[40px]">
-          <SegmentedControl
-            options={viewOptions}
-            value={view}
-            onChange={setView}
-            label="Visualização das doações"
-          />
-
-          {view === "queue" && queue.length > 0 && (
-            <QueueControls
-              skipLoading={actionLoading.skip}
-              clearLoading={actionLoading.clear}
-              onSkip={handleSkip}
-              onClear={handleClear}
-            />
-          )}
-        </div>
+        <HistoryFilters
+          view={view}
+          onViewChange={setView}
+          queueCount={queue.length}
+        />
 
         {view === "queue" ? (
-          <div className="mt-4">
-            <QueueList queue={queue} token={token} />
-          </div>
+          <>
+            {queue.length > 0 && (
+              <div className="mt-4 flex justify-end">
+                <QueueControls
+                  skipLoading={actionLoading.skip}
+                  clearLoading={actionLoading.clear}
+                  onSkip={handleSkip}
+                  onClear={handleClear}
+                />
+              </div>
+            )}
+            <div className="mt-4">
+              <QueueList queue={queue} token={token} />
+            </div>
+          </>
         ) : (
           <>
-            <div className="mt-4">
-              <HistoryFilters />
-            </div>
-
             <div className="mt-4">
               <DonationLedger
                 items={displayItemsWithCurrent}

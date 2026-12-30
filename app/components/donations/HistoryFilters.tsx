@@ -15,6 +15,12 @@ const statusOptions = [
 
 type StatusValue = (typeof statusOptions)[number]["value"];
 
+interface HistoryFiltersProps {
+  view: "history" | "queue";
+  onViewChange: (view: "history" | "queue") => void;
+  queueCount: number;
+}
+
 const daysOptions = [
   { value: "today", label: "Hoje" },
   { value: "7", label: "Últimos 7 dias" },
@@ -27,7 +33,11 @@ const searchByOptions = [
   { value: "message", label: "Mensagem" },
 ];
 
-export function HistoryFilters() {
+export function HistoryFilters({
+  view,
+  onViewChange,
+  queueCount,
+}: HistoryFiltersProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -35,8 +45,22 @@ export function HistoryFilters() {
   const days = searchParams.get("days") || DEFAULT_HISTORY_DAYS;
   const searchBy = searchParams.get("searchBy") || "name";
   const searchParam = searchParams.get("search") || "";
+  const isQueue = view === "queue";
 
-  const handleStatusChange = (value: StatusValue) => {
+  const options = [
+    ...statusOptions,
+    {
+      value: "queue" as const,
+      label: queueCount > 0 ? `Fila (${queueCount})` : "Fila",
+    },
+  ];
+
+  const handleStatusChange = (value: StatusValue | "queue") => {
+    if (value === "queue") {
+      onViewChange("queue");
+      return;
+    }
+    onViewChange("history");
     updateParams(searchParams, setSearchParams, (params) => {
       setParamOrDelete(params, "status", value, "all");
     });
@@ -82,7 +106,7 @@ export function HistoryFilters() {
 
   return (
     <FilterShell
-      hasActiveFilters={hasActiveFilters}
+      hasActiveFilters={!isQueue && hasActiveFilters}
       onClearFilters={handleClearFilters}
       isOpen={isOpen}
       onToggleOpen={() => setIsOpen(!isOpen)}
@@ -95,38 +119,48 @@ export function HistoryFilters() {
           Status
         </span>
         <SegmentedControl
-          options={statusOptions}
-          value={statusOptions.some((o) => o.value === status) ? status : "all"}
+          options={options}
+          value={
+            isQueue
+              ? "queue"
+              : statusOptions.some((o) => o.value === status)
+                ? status
+                : "all"
+          }
           onChange={handleStatusChange}
           label="Status"
           size="sm"
         />
       </div>
 
-      <div className="w-full sm:w-44">
-        <SelectField
-          label="Período"
-          options={daysOptions}
-          value={days}
-          onChange={handleDaysChange}
-        />
-      </div>
+      {!isQueue && (
+        <>
+          <div className="w-full sm:w-44">
+            <SelectField
+              label="Período"
+              options={daysOptions}
+              value={days}
+              onChange={handleDaysChange}
+            />
+          </div>
 
-      <div className="w-full sm:w-80 sm:flex-none">
-        <FilterSearchField
-          label="Buscar"
-          options={searchByOptions}
-          value={searchBy}
-          onValueChange={handleSearchByChange}
-          searchValue={searchParam}
-          onSearchCommit={handleSearchCommit}
-          placeholder={
-            searchBy === "message"
-              ? "Buscar na mensagem (mín. 2 letras)"
-              : "Buscar por nome (mín. 2 letras)"
-          }
-        />
-      </div>
+          <div className="w-full sm:w-80 sm:flex-none">
+            <FilterSearchField
+              label="Buscar"
+              options={searchByOptions}
+              value={searchBy}
+              onValueChange={handleSearchByChange}
+              searchValue={searchParam}
+              onSearchCommit={handleSearchCommit}
+              placeholder={
+                searchBy === "message"
+                  ? "Buscar na mensagem (mín. 2 letras)"
+                  : "Buscar por nome (mín. 2 letras)"
+              }
+            />
+          </div>
+        </>
+      )}
     </FilterShell>
   );
 }
