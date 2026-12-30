@@ -55,7 +55,7 @@ export default function PrivateLayoutRoute() {
             isSidebarOpen ? "max-lg:translate-x-72" : ""
           }`}
         >
-          <div className="bg-canvas p-4 pb-10 sm:p-6 lg:h-dvh lg:overflow-y-auto lg:rounded-l-[24px] lg:p-8">
+          <div className="min-h-dvh bg-canvas p-4 pb-10 sm:p-6 lg:h-dvh lg:overflow-y-auto lg:rounded-l-[24px] lg:p-8">
             <MobileHeader onOpenMenu={() => setIsSidebarOpen(true)} />
             {/* Page contents container (light work surface) */}
             <main className="mx-auto w-full max-w-6xl">
