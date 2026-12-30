@@ -57,7 +57,7 @@ export default function QueuePopout() {
     <ToastProvider>
       <div className="min-h-screen bg-canvas text-ink">
         <div className="mx-auto w-full max-w-7xl p-4 sm:p-6">
-          <DonationsView loaderData={data} liveEnabled />
+          <DonationsView loaderData={data} liveEnabled initialView="queue" />
         </div>
       </div>
     </ToastProvider>

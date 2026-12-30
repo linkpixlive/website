@@ -28,8 +28,8 @@ const TONES: Record<
     label: "Na fila",
   },
   notShown: {
-    pill: "bg-ink/5 text-muted",
-    dot: "bg-muted",
+    pill: "bg-error-solid/10 text-error-solid",
+    dot: "bg-error-solid",
     label: "Não exibido",
   },
   test: { pill: "bg-ink/5 text-ink/50", label: "Teste" },

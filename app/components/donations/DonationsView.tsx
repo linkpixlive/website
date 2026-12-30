@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useNavigation } from "react-router";
 import type { PaginatedResponse } from "~/api/http/types";
 import {
@@ -7,11 +7,13 @@ import {
 import { HistoryFilters } from "~/components/donations/HistoryFilters";
 import { DonationLedger } from "~/components/donations/DonationLedger";
 import { QueueControls } from "~/components/donations/QueueControls";
+import { QueueList } from "~/components/donations/QueueList";
 import { PageHeader } from "~/components/dashboard/PageHeader";
 import { useDonationsPage } from "~/components/queue/useDonationsPage";
 import { Button } from "~/components/ui/Button";
 import { Icon } from "~/components/ui/Icon";
 import { Pagination } from "~/components/ui/Pagination";
+import { SegmentedControl } from "~/components/ui/SegmentedControl";
 import { usePageParam } from "~/hooks/usePageParam";
 import { DEFAULT_HISTORY_DAYS } from "~/util/history-filters";
 
@@ -25,13 +27,16 @@ interface DonationsViewData {
 interface DonationsViewProps {
   loaderData: DonationsViewData;
   liveEnabled?: boolean;
+  initialView?: "history" | "queue";
 }
 
 export function DonationsView({
   loaderData,
   liveEnabled = true,
+  initialView = "history",
 }: DonationsViewProps) {
   const { token, history, page, totalPages } = loaderData;
+  const [view, setView] = useState<"history" | "queue">(initialView);
   const { searchParams, handlePageChange } = usePageParam();
   const navigation = useNavigation();
   const filters = {
@@ -89,6 +94,17 @@ export function DonationsView({
       "width=1024,height=800,resizable=yes,scrollbars=yes",
     );
   };
+
+  const viewOptions = [
+    {
+      value: "history" as const,
+      label: displayTotal > 0 ? `Histórico (${displayTotal})` : "Histórico",
+    },
+    {
+      value: "queue" as const,
+      label: queue.length > 0 ? `Fila (${queue.length})` : "Fila",
+    },
+  ];
 
   return (
     <div>
@@ -154,49 +170,59 @@ export function DonationsView({
         </div>
       )}
 
-      <section aria-label="Histórico de doações" className="mt-8 border-t border-ink/10 pt-6">
+      <section
+        aria-label={
+          view === "queue" ? "Fila de exibição" : "Histórico de doações"
+        }
+        className="mt-8 border-t border-ink/10 pt-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 min-h-[40px]">
-          <h2 className="flex items-center gap-2 text-base font-bold text-ink">
-            Histórico
-            {displayTotal > 0 && (
-              <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[11px] font-extrabold text-ink/50">
-                {displayTotal}
-              </span>
-            )}
-          </h2>
-
-          <QueueControls
-            queue={queue}
-            token={token}
-            isPaused={isPaused}
-            skipLoading={actionLoading.skip}
-            clearLoading={actionLoading.clear}
-            onSkip={handleSkip}
-            onClear={handleClear}
+          <SegmentedControl
+            options={viewOptions}
+            value={view}
+            onChange={setView}
+            label="Visualização das doações"
           />
+
+          {view === "queue" && queue.length > 0 && (
+            <QueueControls
+              skipLoading={actionLoading.skip}
+              clearLoading={actionLoading.clear}
+              onSkip={handleSkip}
+              onClear={handleClear}
+            />
+          )}
         </div>
 
-        <div className="mt-4">
-          <HistoryFilters />
-        </div>
+        {view === "queue" ? (
+          <div className="mt-4">
+            <QueueList queue={queue} token={token} />
+          </div>
+        ) : (
+          <>
+            <div className="mt-4">
+              <HistoryFilters />
+            </div>
 
-        <div className="mt-4">
-          <DonationLedger
-            items={displayItemsWithCurrent}
-            loading={loadingData}
-            onReplay={handleReplay}
-            replayLoading={replayLoading}
-            currentId={currentId}
-            queuedIds={queuedIds}
-            token={token}
-          />
-        </div>
+            <div className="mt-4">
+              <DonationLedger
+                items={displayItemsWithCurrent}
+                loading={loadingData}
+                onReplay={handleReplay}
+                replayLoading={replayLoading}
+                currentId={currentId}
+                queuedIds={queuedIds}
+                token={token}
+              />
+            </div>
 
-        <Pagination
-          page={page}
-          totalPages={totalPages}
-          onPageChange={handlePageChange}
-        />
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
+          </>
+        )}
       </section>
     </div>
   );
