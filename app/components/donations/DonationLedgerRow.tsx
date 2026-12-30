@@ -44,6 +44,7 @@ export function DonationLedgerRow({
   now = null,
 }: DonationLedgerRowProps) {
   const tone = toneOf(item, isCurrent, inQueue);
+  const isNotShown = tone === "notShown";
   const time = item.approvedAt ? formatTimestamp(item.approvedAt, now) : null;
 
   return (
@@ -75,8 +76,14 @@ export function DonationLedgerRow({
             disabled={replayLoading}
             className="ml-auto inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-bold text-ink/50 transition-colors outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-ink/20 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60"
           >
-            <Icon name="repeat-one" size={16} strokeWidth={2} />
-            {replayLoading ? "Repetindo…" : "Repetir"}
+            <Icon name={isNotShown ? "eye" : "repeat-one"} size={16} strokeWidth={2} />
+            {isNotShown
+              ? replayLoading
+                ? "Exibindo…"
+                : "Exibir"
+              : replayLoading
+                ? "Repetindo…"
+                : "Repetir"}
           </button>
         )}
       </div>
